@@ -192,6 +192,7 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
 .mp-agree input{margin-top:0.25em;accent-color:var(--gold)}
 @media(max-width:620px){.mp-fields{grid-template-columns:1fr}}
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mp-agree[hidden],.mp-actions[hidden],.mp-fields:empty,.mp-note:empty{display:none}
 .mp-actions .mp-mail{
   display:inline-block;padding:11px 22px;font:inherit;font-size:0.875rem;font-weight:700;cursor:pointer;
   background:var(--ivory);color:var(--ink);border:1px solid var(--ivory)}
@@ -467,6 +468,8 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
           ? '월간 딴짓 발송을 위해 이메일 주소를 받고, 구독을 그만두시면 바로 지웁니다. 이에 동의합니다.'
           : '회신을 위해 이름·연락처를 받고, 문의 처리 후 1년 뒤 지웁니다. 이에 동의합니다.';
         agreeEl.checked = false;
+        agreeEl.parentNode.hidden = false;
+        sendEl.parentNode.hidden = false;
         fieldsEl.innerHTML = '';
         statusEl.textContent = '';
         sendEl.disabled = false;
@@ -546,9 +549,11 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
           .then(function(j){
             if (!j || !j.ok) throw new Error('fail');
             fieldsEl.innerHTML = '';
-            hintEl.textContent = '';
             agreeEl.checked = false;
-            statusEl.textContent = current === 'sub' ? '구독 신청이 접수되었습니다. 다음 호부터 보내드릴게요.' : '잘 받았습니다. 적어주신 연락처로 회신드릴게요.';
+            agreeEl.parentNode.hidden = true;
+            sendEl.parentNode.hidden = true;
+            statusEl.textContent = '';
+            hintEl.textContent = current === 'sub' ? '구독 신청이 접수되었습니다. 다음 호부터 보내드릴게요.' : '잘 받았습니다. 적어주신 연락처로 회신드릴게요.';
           })
           .catch(function(){ showFail(data); });
       });
