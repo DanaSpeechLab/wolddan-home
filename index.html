@@ -174,19 +174,30 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
 .mailkinds .mk[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
 .mailpanel{border:1px solid var(--hair);margin-top:14px;padding:clamp(20px,3vw,28px);max-width:44rem}
 .mp-hint{color:var(--dim);font-size:0.875rem;margin:0}
-.mp-list{list-style:none;margin:16px 0 0;padding:0}
-.mp-list li{position:relative;padding-left:18px;margin-top:8px;font-size:0.9375rem;line-height:1.55}
-.mp-list li::before{content:"";position:absolute;left:0;top:0.55em;width:7px;height:7px;
-  border-radius:50%;background:var(--ivory);opacity:0.55}
-.mp-list li em{font-style:normal;color:var(--dim);font-size:0.8125rem;margin-left:6px}
+.mp-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}
+.mp-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mp-field.wide{grid-column:1/-1}
+.mp-field label{font-size:0.8125rem;color:var(--dim)}
+.mp-field label b{color:var(--gold);font-weight:700;margin-left:3px}
+.mp-field input,.mp-field textarea{
+  width:100%;box-sizing:border-box;background:transparent;color:var(--ivory);
+  border:1px solid var(--hair);padding:11px 12px;font:inherit;font-size:0.9375rem;line-height:1.55;
+  border-radius:0;transition:border-color 200ms ease}
+.mp-field textarea{min-height:7.5rem;resize:vertical}
+.mp-field input::placeholder,.mp-field textarea::placeholder{color:var(--dim);opacity:0.7}
+.mp-field input:focus,.mp-field textarea:focus{outline:none;border-color:var(--gold)}
+.mp-field .bad{border-color:#C9736B}
+.mp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mp-agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:0.8125rem;color:var(--dim);line-height:1.55;cursor:pointer}
+.mp-agree input{margin-top:0.25em;accent-color:var(--gold)}
+@media(max-width:620px){.mp-fields{grid-template-columns:1fr}}
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.mp-actions .mp-mail,.mp-actions .mp-copy{
-  display:inline-block;padding:11px 18px;font:inherit;font-size:0.875rem;font-weight:700;cursor:pointer}
-.mp-actions .mp-mail{background:var(--ivory);color:var(--ink);border:1px solid var(--ivory)}
+.mp-actions .mp-mail{
+  display:inline-block;padding:11px 22px;font:inherit;font-size:0.875rem;font-weight:700;cursor:pointer;
+  background:var(--ivory);color:var(--ink);border:1px solid var(--ivory)}
 .mp-actions .mp-mail:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.mp-actions .mp-copy{background:none;color:var(--ivory);border:1px solid var(--hair);
-  transition:border-color 200ms ease,color 200ms ease}
-.mp-actions .mp-copy:hover{border-color:var(--gold);color:var(--gold)}
+.mp-actions .mp-mail:disabled{opacity:0.5;cursor:wait}
+.mp-note a{color:var(--ivory)}
 .mp-note{color:var(--dim);font-size:0.8125rem;margin:14px 0 0}
 .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:clamp(28px,4vh,40px);
   font-size:0.875rem;color:var(--dim)}
@@ -287,15 +298,16 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
       <button type="button" class="mk" data-k="edu" aria-expanded="false">학교 · 도서관 · 기관 도입 문의</button>
       <button type="button" class="mk" data-k="sub" aria-expanded="false">월간 딴짓 받아보기</button>
     </div>
-    <div class="mailpanel" id="mailpanel" hidden>
+    <form class="mailpanel" id="mailpanel" hidden novalidate>
       <p class="mp-hint" id="mp-hint"></p>
-      <ul class="mp-list" id="mp-list"></ul>
+      <div class="mp-fields" id="mp-fields"></div>
+      <input type="text" name="website" id="mp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="mp-hp">
+      <label class="mp-agree"><input type="checkbox" id="mp-agree" required> <span id="mp-agree-t"></span></label>
       <div class="mp-actions">
-        <a class="mp-mail" id="mp-mail" href="#">메일 앱으로 쓰기</a>
-        <button type="button" class="mp-copy" id="mp-copy">주소 · 양식 복사</button>
+        <button type="submit" class="mp-mail" id="mp-send">보내기</button>
       </div>
-      <p class="mp-note">메일 앱이 연결되어 있지 않다면, 양식을 복사해 쓰시는 메일함에 붙여넣어 주세요.</p>
-    </div>
+      <p class="mp-note" id="mp-status" role="status" aria-live="polite"></p>
+    </form>
     <p class="qsmall">천 번의 밤이 쌓이면, 달에 닿지 않을까.</p>
     <div class="meta">
       <span>월딴 · 월간 딴짓</span>
@@ -401,72 +413,106 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
     }
   } catch (e) {}
 
-  /* 문의 패널 — 종류를 고르면 필수 기재사항과 보내기 수단이 열린다 */
+  /* 문의 패널 — 종류를 고르면 입력칸이 열리고, 보내면 월딴 구글 시트·메일함에 쌓인다 */
   try {
+    var ENDPOINT = ''; // Apps Script 웹앱 주소(/exec). 비어 있으면 메일 앱으로 넘긴다
     var MAILTO = 'contact@wolddan.com';
     var KINDS = {
       collab: {
-        hint: '아래 내용을 담아 보내주시면 검토 후 이틀 안에 답장드립니다.',
-        subject: '[월딴] 협업·지원사업 문의',
-        items: [
-          ['소속과 담당자 성함', ''],
-          ['회신받을 연락처', '이메일 또는 전화'],
-          ['제안 내용 한 줄 요약', ''],
-          ['협업 형태', '공동개발 · 지원사업 컨소시엄 · 콘텐츠 제휴 등'],
-          ['희망 일정', ''],
-          ['참고 자료 링크', '선택']
+        label: '협업·지원사업',
+        hint: '남겨주시면 검토 후 이틀 안에 회신드립니다.',
+        fields: [
+          ['name', '소속과 담당자 성함', 1, ''],
+          ['contact', '회신받을 연락처', 1, '이메일 또는 전화'],
+          ['type', '협업 형태', 0, '공동개발 · 지원사업 컨소시엄 · 콘텐츠 제휴 등'],
+          ['when', '희망 일정', 0, ''],
+          ['message', '제안 내용', 1, '한두 줄 요약이면 충분합니다', 'wide', 'ta'],
+          ['link', '참고 자료 링크', 0, '선택', 'wide']
         ]
       },
       edu: {
-        hint: '아래 내용을 담아 보내주시면 도입 상담 일정을 잡아 답장드립니다.',
-        subject: '[월딴] 학교·도서관·기관 도입 문의',
-        items: [
-          ['기관명과 담당자 성함', ''],
-          ['회신받을 연락처', '이메일 또는 전화'],
-          ['대상과 규모', '학년 · 인원'],
-          ['관심 프로그램', 'VELA, 학습게임 수업 등'],
-          ['희망 시기', ''],
-          ['예산 범위', '선택']
+        label: '학교·도서관·기관 도입',
+        hint: '남겨주시면 도입 상담 일정을 잡아 회신드립니다.',
+        fields: [
+          ['name', '기관명과 담당자 성함', 1, ''],
+          ['contact', '회신받을 연락처', 1, '이메일 또는 전화'],
+          ['target', '대상과 규모', 0, '학년 · 인원'],
+          ['program', '관심 프로그램', 0, 'VELA, 학습게임 수업 등'],
+          ['when', '희망 시기', 0, ''],
+          ['budget', '예산 범위', 0, '선택'],
+          ['message', '더 전하실 내용', 0, '선택', 'wide', 'ta']
         ]
       },
       sub: {
-        hint: '빈 메일이어도 좋습니다. 보내주신 주소로 월간 딴짓을 보내드립니다.',
-        subject: '[월딴] 월간 딴짓 구독 신청',
-        items: [
-          ['받아볼 이메일 주소', '보내시는 주소 그대로면 비워두셔도 됩니다']
+        label: '월간 딴짓 구독',
+        hint: '적어주신 주소로 월간 딴짓을 보내드립니다.',
+        fields: [
+          ['contact', '받아볼 이메일 주소', 1, 'name@example.com', 'wide', 'email']
         ]
       }
     };
     var panel = document.getElementById('mailpanel');
     var hintEl = document.getElementById('mp-hint');
-    var listEl = document.getElementById('mp-list');
-    var mailEl = document.getElementById('mp-mail');
-    var copyEl = document.getElementById('mp-copy');
+    var fieldsEl = document.getElementById('mp-fields');
+    var statusEl = document.getElementById('mp-status');
+    var sendEl = document.getElementById('mp-send');
+    var agreeEl = document.getElementById('mp-agree');
     var btns = document.querySelectorAll('#mailkinds .mk');
     if (panel && btns.length) {
       var current = null;
-      var bodyOf = function(k){
-        var lines = KINDS[k].items.map(function(it){ return '- ' + it[0] + ': '; });
-        return lines.join('\n');
-      };
       var render = function(k){
         var d = KINDS[k];
         hintEl.textContent = d.hint;
-        listEl.innerHTML = '';
-        d.items.forEach(function(it){
-          var li = document.createElement('li');
-          li.textContent = it[0];
-          if (it[1]) {
-            var em = document.createElement('em');
-            em.textContent = it[1];
-            li.appendChild(em);
-          }
-          listEl.appendChild(li);
+        document.getElementById('mp-agree-t').textContent = k === 'sub'
+          ? '월간 딴짓 발송을 위해 이메일 주소를 받고, 구독을 그만두시면 바로 지웁니다. 이에 동의합니다.'
+          : '회신을 위해 이름·연락처를 받고, 문의 처리 후 1년 뒤 지웁니다. 이에 동의합니다.';
+        agreeEl.checked = false;
+        fieldsEl.innerHTML = '';
+        statusEl.textContent = '';
+        sendEl.disabled = false;
+        d.fields.forEach(function(f){
+          var wrap = document.createElement('div');
+          wrap.className = 'mp-field' + (f[4] === 'wide' ? ' wide' : '');
+          var id = 'mpf-' + f[0];
+          var lab = document.createElement('label');
+          lab.setAttribute('for', id);
+          lab.textContent = f[1];
+          if (f[2]) { var b = document.createElement('b'); b.textContent = '*'; b.setAttribute('aria-hidden', 'true'); lab.appendChild(b); }
+          var el = document.createElement(f[5] === 'ta' ? 'textarea' : 'input');
+          if (el.tagName === 'INPUT') el.type = f[5] === 'email' ? 'email' : 'text';
+          el.id = id; el.name = f[0];
+          if (f[3]) el.placeholder = f[3];
+          if (f[2]) el.required = true;
+          el.maxLength = el.tagName === 'TEXTAREA' ? 3000 : 300;
+          if (f[0] === 'contact') el.autocomplete = f[5] === 'email' ? 'email' : 'on';
+          wrap.appendChild(lab); wrap.appendChild(el);
+          fieldsEl.appendChild(wrap);
         });
-        mailEl.href = 'mailto:' + MAILTO +
-          '?subject=' + encodeURIComponent(d.subject) +
-          '&body=' + encodeURIComponent(bodyOf(k));
-        copyEl.textContent = '주소 · 양식 복사';
+      };
+      var collect = function(){
+        var d = KINDS[current], data = { kind: d.label }, missing = null;
+        d.fields.forEach(function(f){
+          var el = document.getElementById('mpf-' + f[0]);
+          var v = (el.value || '').trim();
+          el.classList.remove('bad');
+          var badEmail = f[5] === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          if ((f[2] && !v) || badEmail) { el.classList.add('bad'); if (!missing) missing = el; }
+          data[f[0]] = v;
+        });
+        return { data: data, missing: missing };
+      };
+      var mailFallback = function(data){
+        var d = KINDS[current];
+        var body = d.fields.map(function(f){ return '- ' + f[1] + ': ' + (data[f[0]] || ''); }).join('\n');
+        return 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('[월딴] ' + d.label + ' 문의') + '&body=' + encodeURIComponent(body);
+      };
+      var showFail = function(data){
+        statusEl.textContent = '';
+        statusEl.appendChild(document.createTextNode('전송이 잘 안 됐어요. 적어주신 내용 그대로 '));
+        var a = document.createElement('a'); a.href = mailFallback(data); a.textContent = '메일로 보내기';
+        statusEl.appendChild(a);
+        statusEl.appendChild(document.createTextNode(' 또는 ' + MAILTO + '로 보내주세요.'));
+        sendEl.disabled = false;
       };
       btns.forEach(function(b){
         b.addEventListener('click', function(){
@@ -483,29 +529,28 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
           panel.hidden = false;
         });
       });
-      copyEl.addEventListener('click', function(){
-        if (!current) return;
-        var d = KINDS[current];
-        var text = '받는 주소: ' + MAILTO + '\n제목: ' + d.subject + '\n\n' + bodyOf(current);
-        var done = function(){
-          copyEl.textContent = '복사되었습니다';
-          setTimeout(function(){ copyEl.textContent = '주소 · 양식 복사'; }, 1800);
-        };
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done, function(){});
-          } else {
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            done();
-          }
-        } catch (e) {}
+      panel.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (!current || sendEl.disabled) return;
+        var r = collect();
+        if (r.missing) { statusEl.textContent = '* 표시한 칸을 채워주세요.'; r.missing.focus(); return; }
+        if (!agreeEl.checked) { statusEl.textContent = '개인정보 수집에 동의해 주셔야 보낼 수 있어요.'; agreeEl.focus(); return; }
+        var data = r.data;
+        if (!ENDPOINT) { window.location.href = mailFallback(data); return; }
+        data.hp = document.getElementById('mp-hp').value || '';
+        data.page = location.href;
+        sendEl.disabled = true;
+        statusEl.textContent = '보내는 중…';
+        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+          .then(function(res){ return res.json(); })
+          .then(function(j){
+            if (!j || !j.ok) throw new Error('fail');
+            fieldsEl.innerHTML = '';
+            hintEl.textContent = '';
+            agreeEl.checked = false;
+            statusEl.textContent = current === 'sub' ? '구독 신청이 접수되었습니다. 다음 호부터 보내드릴게요.' : '잘 받았습니다. 적어주신 연락처로 회신드릴게요.';
+          })
+          .catch(function(){ showFail(data); });
       });
     }
   } catch (e) {}
