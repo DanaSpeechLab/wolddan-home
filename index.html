@@ -415,7 +415,7 @@ footer{padding-block:clamp(72px,11vh,132px) clamp(44px,7vh,72px);border-top:1px 
 
   /* 문의 패널 — 종류를 고르면 입력칸이 열리고, 보내면 월딴 구글 시트·메일함에 쌓인다 */
   try {
-    var ENDPOINT = ''; // Apps Script 웹앱 주소(/exec). 비어 있으면 메일 앱으로 넘긴다
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwIQ-0Wx41Pt42M6sVz1DzOe25DuscocAozH1En2HHou8Dut51LN2Xq_L-ctmP_qiwKnw/exec'; // Apps Script 「월딴 홈페이지 문의 접수」(contact@wolddan.com). 비우면 메일 앱으로 넘긴다
     var MAILTO = 'contact@wolddan.com';
     var KINDS = {
       collab: {
