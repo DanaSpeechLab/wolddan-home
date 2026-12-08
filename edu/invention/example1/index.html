@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>클래스 브릿지 실시간 시연</title>
+<meta name="description" content="학생은 폰으로 응급·과제·질문 버튼을 누르고, 선생님은 수업 슬라이드를 띄운 채 긴급도와 기다린 시간 점수 순으로 요청을 받는 실시간 교실 호출 시연입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. 입장 화면 -->
+<main id="v-join" class="view">
+  <div class="join">
+    <div class="brand"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> 클래스 브릿지</div>
+    <h1>교실 질문을 줄 세우는<br>책상 호출 버튼</h1>
+    <p class="lead">선생님은 수업 슬라이드를 띄우고, 학생은 폰에서 버튼을 누릅니다. 요청은 긴급도와 기다린 시간을 합친 점수 순으로 선생님 화면에 줄을 섭니다.</p>
+
+    <div class="cards">
+      <section class="card">
+        <h2>선생님으로 시작</h2>
+        <p>새 방 코드를 만들고 수업 화면을 엽니다. 노트북이나 교실 TV에 띄우세요.</p>
+        <button class="btn primary" id="startTeacher">새 수업 방 만들기</button>
+        <details class="mini">
+          <summary>이미 만든 방으로 다시 들어가기</summary>
+          <div class="row"><input id="teacherRoom" maxlength="6" placeholder="방 코드" autocomplete="off"><button class="btn" id="rejoinTeacher">열기</button></div>
+        </details>
+      </section>
+      <section class="card">
+        <h2>학생으로 참여</h2>
+        <p>선생님 화면의 방 코드를 넣고 내 자리 번호를 고르세요. 이름은 받지 않습니다.</p>
+        <label class="lbl" for="studentRoom">방 코드</label>
+        <input id="studentRoom" maxlength="6" placeholder="예: K7PM" autocomplete="off" inputmode="latin">
+        <label class="lbl">자리 번호</label>
+        <div class="deskpick" id="deskPick"></div>
+        <button class="btn primary" id="startStudent" disabled>참여하기</button>
+      </section>
+    </div>
+    <p class="fine">2026 제5회 판교 챌린지 프로젝트 대상작 「클래스 브릿지」(복정고)의 발명요약서를 바탕으로 월딴이 웹으로 다시 구현한 시연판입니다. 원작의 오렌지보드 BLE·터치 스위치·LED는 폰 버튼과 화면의 불빛으로 바꿨습니다.</p>
+  </div>
+</main>
+
+<!-- 2. 선생님 화면 -->
+<main id="v-teacher" class="view" hidden>
+  <header class="tbar">
+    <div class="brand"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> 클래스 브릿지</div>
+    <div class="roominfo">방 코드 <b id="tRoom">----</b></div>
+    <button class="btn ghost" id="showQR">학생 입장 QR</button>
+    <div class="online"><span class="pulse" id="tConn"></span><span id="tOnline">연결 중</span></div>
+    <button class="btn ghost" id="openSettings">점수 규칙</button>
+  </header>
+
+  <div class="tgrid">
+    <section class="stage">
+      <div class="slidebox" id="slideBox"></div>
+      <div class="slidenav">
+        <button class="btn" id="prev" aria-label="이전 슬라이드">◀</button>
+        <div class="strip" id="strip"></div>
+        <button class="btn" id="next" aria-label="다음 슬라이드">▶</button>
+      </div>
+      <div class="stagefoot">
+        <span>칸 아래 숫자 = 그 슬라이드에서 들어온 요청 수. 방향키로도 넘깁니다.</span>
+        <label class="btn ghost file">내 PPT 이미지로 바꾸기<input type="file" id="slideFiles" accept="image/*" multiple></label>
+        <button class="btn ghost" id="sampleDeck" hidden>예시 수업으로 되돌리기</button>
+      </div>
+    </section>
+
+    <aside class="queuecol">
+      <div class="qhead">
+        <h2>요청 줄 <small id="qCount">0건</small></h2>
+        <span class="clock" id="tClock"></span>
+      </div>
+      <ol class="queue" id="queue"></ol>
+      <div class="deskmap-h">교실 자리 <small>초록 테두리 = 접속 중</small></div>
+      <div class="deskmap" id="deskMap"></div>
+      <div class="qacts">
+        <button class="btn att" id="attention">전체 주목</button>
+        <button class="btn ghost" id="demoReq">가상 학생 요청 5개</button>
+        <button class="btn ghost" id="clearAll">줄 비우기</button>
+      </div>
+      <div class="log" id="log"></div>
+    </aside>
+  </div>
+
+  <dialog id="qrDlg" class="dlg">
+    <h2>학생 입장</h2>
+    <div id="qrBox" class="qr"></div>
+    <p class="big">방 코드 <b id="qrRoom"></b></p>
+    <p class="url" id="joinUrl"></p>
+    <form method="dialog"><button class="btn primary">닫기</button></form>
+  </dialog>
+
+  <dialog id="setDlg" class="dlg">
+    <h2>점수 규칙</h2>
+    <p class="formula" id="formula"></p>
+    <div class="sliders">
+      <label>응급 <input type="range" id="w3" min="10" max="100" step="5" value="50"><b id="w3v"></b></label>
+      <label>과제·시험 <input type="range" id="w2" min="5" max="60" step="5" value="20"><b id="w2v"></b></label>
+      <label>일반 질문 <input type="range" id="w1" min="0" max="40" step="5" value="10"><b id="w1v"></b></label>
+      <label>기다린 1분당 <input type="range" id="wt" min="0" max="20" step="1" value="5"><b id="wtv"></b></label>
+      <label>시간 배속 <select id="speed"><option value="1">실제 시간</option><option value="10">10배(시연용)</option><option value="60">60배</option></select></label>
+    </div>
+    <p class="fine">원작 발명요약서는 '긴급도 가중치 + 대기시간 가중치'까지만 밝히고 숫자는 정하지 않았습니다. 그래서 숫자는 선생님이 고르게 두었습니다. 배속은 짧은 시연에서 '오래 기다린 질문이 위로 올라오는 모습'을 보이기 위한 것입니다.</p>
+    <form method="dialog"><button class="btn primary">닫기</button></form>
+  </dialog>
+</main>
+
+<!-- 3. 학생 화면 -->
+<main id="v-student" class="view" hidden>
+  <header class="sbar">
+    <div><b id="sDesk">-</b>번 자리 · 방 <span id="sRoom">----</span></div>
+    <div class="online"><span class="pulse" id="sConn"></span><span id="sConnTxt">연결 중</span></div>
+  </header>
+  <div class="nowslide">
+    <small>지금 수업 화면</small>
+    <b id="sSlide">선생님 화면을 기다리는 중</b>
+  </div>
+  <div class="lamp" id="lamp"><span class="bulb"></span><span id="lampTxt">버튼을 눌러 선생님을 부르세요</span></div>
+  <div class="bigbtns" id="bigBtns">
+    <button class="sb b3" data-l="3"><b>응급</b><span>몸이 아파요, 바로 와 주세요</span></button>
+    <button class="sb b2" data-l="2"><b>과제·시험</b><span>과제나 시험 관련 질문</span></button>
+    <button class="sb b1" data-l="1"><b>일반 질문</b><span>이 부분이 이해가 안 돼요</span></button>
+  </div>
+  <button class="btn ghost wide" id="cancelReq" hidden>요청 취소</button>
+  <p class="fine center">이름은 보내지 않습니다. 자리 번호, 요청 종류, 그때의 슬라이드 번호만 선생님 화면으로 갑니다. <a href="./">처음 화면</a></p>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/supabase-2.119.2.js"></script>
+<script src="vendor/qrcode-1.4.4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

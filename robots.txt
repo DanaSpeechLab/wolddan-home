@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /edu/invention/example1/
 
 Sitemap: https://wolddan.com/sitemap.xml
