@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>수업용 바이브코딩 도구 목업</title>
+<style>
+:root{--ink:#1f2a2e;--sub:#5d6b70;--line:#d9dfe1;--bg:#f5f7f7;--card:#fff;--acc:#2f6b6b;--acc2:#e3efee;--ok:#2e7d4f;--okb:#e5f4ea;--warn:#b26a00;--warnb:#fbf0dc;--bad:#b3261e;--badb:#fbe9e7;--ai:#5b4bb7;--aib:#efedfb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header .tag{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+nav{display:flex;gap:6px;margin-left:auto}nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+.view{display:none}.view.on{display:block}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps button{flex:1;min-width:120px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font:inherit;font-size:13px;cursor:pointer;color:var(--sub)}
+.steps button b{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.steps button.on{border-color:var(--acc);background:var(--acc2);color:var(--ink)}
+.steps button.done{color:var(--ink)}
+.explain{background:#fff;border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;margin-bottom:14px}
+.explain h2{margin:0 0 4px;font-size:17px}.explain p{margin:0;color:var(--sub)}
+.explain .q{display:inline-block;margin-top:6px;font-size:13px;background:var(--warnb);color:var(--warn);border-radius:6px;padding:2px 8px}
+.app{display:grid;grid-template-columns:300px 1fr 330px;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.field{margin-bottom:8px}.field label{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.field .v{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:34px;font-size:14px;background:#fbfcfc}
+.field .v.empty{color:#a9b3b6}
+.aibar{background:var(--aib);color:var(--ai);font-size:12.5px;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:260px}
+.msg{max-width:88%;border-radius:12px;padding:8px 12px;font-size:14px}
+.msg.me{align-self:flex-end;background:var(--acc);color:#fff}
+.msg.ai{align-self:flex-start;background:#f1f3f4}
+.msg.sys{align-self:center;background:var(--warnb);color:var(--warn);font-size:13px}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#c5cfd1;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preview{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfc}
+.q-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-left:5px solid #999;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff;font-size:13.5px}
+.q-item .n{font-weight:700;width:18px}.q-item .s{margin-left:auto;color:var(--sub);font-size:12px}
+.lv3{border-left-color:#d64541}.lv2{border-left-color:#e0a100}.lv1{border-left-color:#2e9b5f}
+.save{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px;font-size:13px;background:#fff}
+.save.cur{border-color:var(--acc);background:var(--acc2)}
+.pill{white-space:nowrap;font-size:11.5px;border-radius:99px;padding:1px 8px}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.bad{background:var(--badb);color:var(--bad)}.pill.warn{background:var(--warnb);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#f1f3f4;font-weight:600}
+input[type=text]{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+pre{background:#1f2a2e;color:#e6ecee;border-radius:10px;padding:10px 12px;margin:0;white-space:pre-wrap;line-height:1.5}
+pre .hl{background:#3d5f5c;display:inline-block;width:100%}
+pre .mess{color:#ffb4a8}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;background:#fff;font-size:12.5px}
+.opt.pick{border-color:var(--acc);background:var(--acc2)}
+.opt .t{font-weight:700;margin-bottom:6px;font-size:13px}
+.mini{height:10px;border-radius:3px;margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.team{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.team.stuck{border-color:var(--bad);box-shadow:0 0 0 2px var(--badb)}
+.team h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.bar{display:flex;gap:3px;margin:6px 0}.bar span{flex:1;height:8px;border-radius:3px;background:#e4e8e9}.bar span.f{background:var(--acc)}
+.alert{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;margin-bottom:8px;font-size:14px}
+.qrwrap{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.qrcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.qrcard svg{width:240px;height:240px}
+@media(max-width:1000px){.app,.cmp,.qrwrap{grid-template-columns:1fr}.teams{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>수업용 바이브코딩 도구 · 화면 목업</h1><span class="tag">미팅 설명용 목업 · 실제 도구 아님 · 예시: 클래스 브릿지</span>
+<nav><button data-v="student" class="on">학생 화면</button><button data-v="teacher">강사 화면</button><button data-v="qr">직접 눌러 보기</button></nav></header>
+<main>
+<section class="view on" id="v-student">
+<div class="steps" id="steps"></div>
+<div class="explain" id="explain"></div>
+<div class="app">
+ <div class="card"><h3>우리 팀 설계 문장 <span class="pill ok" id="specpill" style="display:none">5칸 완성</span></h3><div id="spec"></div></div>
+ <div class="card"><div class="aibar">🤖 AI와 대화 중이에요 · 대화는 저장되고 강사님이 볼 수 있어요 · 이름·연락처는 쓰지 마세요</div><div class="chat" id="chat"></div><div id="act" style="margin-top:12px"></div></div>
+ <div style="display:flex;flex-direction:column;gap:12px">
+  <div class="card"><h3>미리보기 <span style="font-weight:400;font-size:12px">교사 화면</span></h3><div class="preview" id="prev"></div></div>
+  <div class="card"><h3>저장본 <span style="font-weight:400;font-size:12px">테스트를 통과한 것만 저장돼요</span></h3><div id="saves"></div></div>
+ </div>
+</div>
+</section>
+
+<section class="view" id="v-teacher">
+<div class="explain"><h2>강사 화면: 여러 팀을 한 화면에서 봐요</h2><p>강사는 모든 팀 화면을 돌아다니지 않아요. 테스트가 연달아 실패하거나, 한 문장 설명이 밀린 팀만 빨갛게 떠요. 팀을 누르면 그 팀의 마지막 AI 대화와 저장본이 보여요.</p><span class="q">담당자 질문: 강사 한 명이 여러 팀이 막히면 어떻게 보나요?</span></div>
+<div class="app" style="grid-template-columns:1fr 340px">
+ <div><div class="teams" id="teams"></div><p class="note">예시 데이터예요. 8팀, 2회차 진행 중인 상황을 가정했어요.</p></div>
+ <div style="display:flex;flex-direction:column;gap:12px">
+  <div class="card"><h3>지금 봐야 할 팀</h3><div id="alerts"></div></div>
+  <div class="card"><h3>안전 기록</h3><div style="font-size:14px">걸러진 질문·답 <b>0건</b><br>개인정보 입력 차단 <b>1건</b> <span class="note">(3팀, 이름 입력 → 자동 가림)</span></div></div>
+  <div class="card" id="tdetail"><h3>팀 상세</h3><p class="note">왼쪽에서 팀을 누르세요.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="view" id="v-qr">
+<div class="explain"><h2>직접 눌러 보기: 실제로 배포된 결과물</h2><p>4회 수업이 끝나면 이런 주소가 하나 생겨요. 휴대폰으로 QR을 찍어 학생 버튼을 누르면, 노트북의 교사 화면에 바로 줄이 서요. 여러 명이 동시에 눌러도 돼요.</p><span class="q">담당자 질문: 배포가 뭔가요? 반 전체가 어떻게 동시에 써요?</span></div>
+<div class="qrwrap">
+ <div class="qrcard"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 222" class="segno"><path transform="scale(6)" class="qrline" stroke="#1f2a2e" d="M2 2.5h7m5 0h1m1 0h1m2 0h5m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m5 0h2m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m3 0h2m2 0h1m2 0h1m1 0h2m-23 1h3m1 0h2m2 0h1m7 0h3m1 0h1m1 0h1m6 0h2m-32 1h1m6 0h1m2 0h1m1 0h1m1 0h3m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-30 1h1m1 0h6m1 0h2m2 0h2m4 0h2m3 0h3m1 0h2m-33 1h3m1 0h1m3 0h1m1 0h2m4 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-30 1h1m4 0h4m2 0h1m4 0h1m1 0h2m2 0h1m2 0h1m1 0h3m2 0h1m-31 1h3m2 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m-32 1h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h3m3 0h2m2 0h2m-30 1h2m1 0h1m1 0h2m5 0h3m1 0h5m1 0h1m1 0h2m1 0h1m1 0h1m-31 1h1m4 0h1m2 0h3m2 0h2m1 0h3m3 0h3m1 0h1m1 0h2m1 0h2m-33 1h3m2 0h4m2 0h1m2 0h4m2 0h2m2 0h5m1 0h2m-32 1h1m2 0h2m6 0h1m2 0h5m4 0h3m2 0h1m2 0h1m-32 1h1m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m-33 1h6m1 0h1m3 0h2m1 0h1m1 0h4m3 0h1m2 0h1m2 0h2m1 0h1m-29 1h1m1 0h4m1 0h1m1 0h6m2 0h6m1 0h5m-32 1h2m1 0h2m1 0h1m1 0h1m4 0h4m1 0h1m2 0h3m1 0h2m1 0h1m2 0h1m-33 1h1m2 0h4m2 0h1m3 0h6m3 0h7m3 0h1m-25 1h3m1 0h3m3 0h2m1 0h1m1 0h2m3 0h2m-30 1h7m3 0h1m1 0h5m2 0h2m2 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h2m6 0h6m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m3 0h2m1 0h3m1 0h3m1 0h8m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h2m-31 1h1m5 0h1m1 0h1m1 0h3m2 0h2m5 0h4m1 0h2m3 0h1m-33 1h7m3 0h1m4 0h2m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1"/></svg>
+<div style="margin-top:10px;font-weight:700">휴대폰으로 찍어 보세요</div><div class="note">wolddan.com/edu/invention/example1/</div></div>
+ <div class="card"><h3>미팅에서 이렇게 보여 주세요</h3>
+ <ol style="margin:0;padding-left:20px;line-height:1.9"><li>노트북에서 같은 주소를 열고 <b>교사 화면</b>을 띄워요.</li><li>담당자님이 휴대폰으로 QR을 찍고 <b>학생 화면</b>에서 아무 자리나 골라요.</li><li>'질문' → '응급' 순으로 눌러 보게 해요. 노트북 화면에서 응급이 위로 올라가요.</li><li>"이게 아이들이 4회 동안 만드는 결과물이고, 이 주소를 QR로 돌려 반 친구와 선생님이 써 본 뒤 설문해요"라고 말해요.</li></ol>
+ <p class="note">개인정보는 저장하지 않아요. 저장되는 칸은 자리 번호, 긴급도, 보낸 시각, 상태뿐이에요.</p></div>
+</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));});
+
+const SPEC=[['누가','수학 시간, 손 들기 어려운 학생이 교사에게'],['입력','책상 화면에서 응급·과제·질문 중 하나를 누른다'],['규칙','점수 = 응급 50·과제 20·질문 10 + 기다린 1분마다 5. 높은 점수가 위'],['화면','교사 노트북에 자리 번호와 종류가 점수 순으로 보인다'],['예외','한 자리에서는 한 번에 요청 하나만. 이미 보냈으면 버튼이 잠긴다']];
+const STEPS=[
+ {t:'설계 문장 쓰기',h:'① 만들기 전에 문장으로 정해요',p:'코드를 치지 않아요. 누가·입력·규칙·화면·예외 5칸을 채워야 AI에게 보낼 수 있어요. "만들어 줘"만 쓰면 도구가 돌려보내요.',q:'담당자 질문: 설계 문장이 뭔가요? 바이브코딩이 뭔가요?'},
+ {t:'화면 3안 받기',h:'② 같은 문장으로 화면 세 가지를 한 번에 받아 골라요',p:'세 번 따로 만드는 게 아니에요. 문장을 한 번 보내면 AI가 모양이 다른 화면 세 가지를 같이 보여 주고, 팀이 비교해서 하나를 고르거나 합쳐요.',q:'담당자 질문: 3개 만들면 시간이 세 배 아닌가요?'},
+ {t:'누르기 전에 예측',h:'③ 실행하기 전에 무엇이 나올지 먼저 적어요',p:'정해 둔 순서대로 눌러 볼 확인 표가 있어요. 예측 칸을 채워야 실행 버튼이 열려요. AI가 만든 걸 생각 없이 누르지 않게 하는 장치예요.',q:'담당자 질문: 테스트가 뭔가요? PRIMM이 뭔가요?'},
+ {t:'실행하고 따라가기',h:'④ 돌려 보고, 코드에서 그 부분을 찾아 숫자 하나를 바꿔 봐요',p:'예측이 맞았는지 보고, 점수를 계산하는 줄을 찾아요. 응급 점수를 바꾸면 순서가 어떻게 될지 다시 예측한 뒤 직접 바꿔 봐요.',q:'담당자 질문: 그럼 아이들은 코딩을 안 배우나요?'},
+ {t:'꼬였을 때 되돌리기',h:'⑤ "고쳐 줘"만 반복하면 꼬여요. 그럴 땐 저장본으로 돌아가요',p:'왼쪽은 확인 없이 "이것도 고쳐 줘"를 7번 반복한 코드예요. 덧댄 줄이 쌓여 확인 표가 깨졌어요(스파게티 코드). 오른쪽은 마지막으로 통과한 저장본으로 되돌린 모습이에요.',q:'담당자 질문: 스파게티 코드가 뭔가요? 쓰레기가 안 쌓인다는 게 무슨 뜻이에요?'},
+ {t:'한 문장 설명하고 저장',h:'⑥ AI가 바꾼 부분을 팀원이 한 문장으로 설명해야 저장돼요',p:'설명을 못 하면 다음으로 못 가요. 이 설명이 쌓여 4회차 발표 질의("AI가 만든 거잖아요?")에 답하는 연습이 돼요.',q:'담당자 질문: AI가 만든 거라 아이들은 모르는 거 아닌가요?'}
+];
+let st={step:0,spec:0,pick:-1,pred:'',ran:false,w:50,mod:false,pred2:'',reverted:false,expl:'',saves:[{n:'v1',d:'학생 버튼 3개'},{n:'v2',d:'교사 목록 표시'}]};
+
+function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===st.step?'on':''} ${i<st.step?'done':''}" data-i="${i}"><b>${i+1}단계</b>${s.t}</button>`).join('');document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));const s=STEPS[st.step];$('#explain').innerHTML=`<h2>${s.h}</h2><p>${s.p}</p><span class="q">${s.q}</span>`;}
+function renderSpec(){const n=st.step>0?5:st.spec;$('#spec').innerHTML=SPEC.map((f,i)=>`<div class="field"><label>${f[0]}</label><div class="v ${i<n?'':'empty'}">${i<n?f[1]:'아직 비어 있어요'}</div></div>`).join('');$('#specpill').style.display=n===5?'':'none';}
+function queue(order,w){const base={응급:w,과제:20,질문:10},lv={응급:3,과제:2,질문:1};const items=order.map((k,i)=>({k,seat:[12,7,3][i],min:order.length-i,score:base[k]+(order.length-i)*5}));items.sort((a,b)=>b.score-a.score);return items.map((r,i)=>`<div class="q-item lv${lv[r.k]}"><span class="n">${i+1}</span>${r.seat}번 자리 · ${r.k}<span class="s">${r.score}점</span></div>`).join('');}
+function renderPrev(){let h='';const o=['질문','응급','과제'];
+ if(st.step===0)h='<p class="note">설계 문장을 보내면 여기에 화면이 생겨요.</p>';
+ else if(st.step===1)h=st.pick<0?'<p class="note">가운데에서 하나를 고르세요.</p>':queue(o,50);
+ else if(st.step===2)h='<p class="note">예측을 적고 실행하면 결과가 나와요.</p>';
+ else if(st.step===3)h=st.ran?queue(o,st.mod?st.w:50):'';
+ else if(st.step===4)h=st.reverted?queue(o,50):'<div class="q-item lv1"><span class="n">1</span>12번 자리 · 질문<span class="s">NaN점</span></div><div class="q-item lv1"><span class="n">1</span>12번 자리 · 질문<span class="s">NaN점</span></div><div class="q-item lv3"><span class="n">?</span>7번 자리 · 응급<span class="s">—</span></div><p class="note" style="color:var(--bad)">같은 요청이 두 번 뜨고 점수가 깨졌어요.</p>';
+ else h=queue(o,50);
+ $('#prev').innerHTML=h;}
+function renderSaves(){$('#saves').innerHTML=st.saves.map((s,i)=>`<div class="save ${i===st.saves.length-1?'cur':''}"><span><b>${s.n}</b> · ${s.d}</span><span class="pill ok">확인 통과</span></div>`).join('');}
+function chat(list){$('#chat').innerHTML=list.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('');}
+
+function renderMain(){const a=$('#act');
+ if(st.step===0){chat([['sys','5칸을 다 채워야 보낼 수 있어요'],...(st.spec===0?[['me','클래스 브릿지 만들어 줘']]:[]),...(st.spec===0?[['sys','설계 문장이 비어 있어요. "누가"부터 채워 볼까요?']]:[])]);
+  a.innerHTML=st.spec<5?`<button class="btn" id="fill">설계 칸 하나씩 채우기 (${st.spec}/5)</button>`:`<div class="row"><button class="btn" id="send">설계 문장 보내기</button><span class="note">이제 보낼 수 있어요</span></div>`;
+  if($('#fill'))$('#fill').onclick=()=>{st.spec++;renderAll();};if($('#send'))$('#send').onclick=()=>go(1);}
+ if(st.step===1){chat([['me','(설계 문장 5칸 전송) 화면 3가지로 보여 줘'],['ai','같은 규칙으로 모양이 다른 화면 3가지를 만들었어요. 팀이 비교해 보고 하나를 고르세요.']]);
+  const O=[['목록형','#d64541','#e0a100','#2e9b5f','점수 순 한 줄 목록'],['카드형','#e0a100','#d64541','#2e9b5f','자리별 큰 카드'],['색 띠형','#2e9b5f','#d64541','#e0a100','긴급도 색으로 구역 나눔']];
+  a.innerHTML=`<div class="three">${O.map((o,i)=>`<div class="opt ${st.pick===i?'pick':''}" data-i="${i}"><div class="t">안 ${i+1}. ${o[0]}</div><div class="mini" style="background:${o[1]};width:90%"></div><div class="mini" style="background:${o[2]};width:70%"></div><div class="mini" style="background:${o[3]};width:50%"></div><div>${o[4]}</div></div>`).join('')}</div><p class="note">팀 회의: "선생님이 멀리서 봐야 하니 목록형이 좋겠다" → 고른 이유를 기록에 남겨요.</p>${st.pick>=0?'<button class="btn" id="nx">이 안으로 진행</button>':''}`;
+  document.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{st.pick=+e.dataset.i;renderAll();});if($('#nx'))$('#nx').onclick=()=>go(2);}
+ if(st.step===2){chat([['ai','확인 표를 같이 만들어요. 누르기 전에 결과를 먼저 예측해 주세요.']]);
+  a.innerHTML=`<table><tr><th>확인 순서</th><th>우리 예측</th><th>결과</th></tr><tr><td>12번 질문 → 7번 응급 → 3번 과제 순으로 보내기</td><td><input type="text" id="pred" placeholder="예: 응급이 맨 위에 온다" value="${st.pred}"></td><td>${st.ran?'<span class="pill ok">예측 맞음</span>':'—'}</td></tr><tr><td>같은 자리에서 두 번 보내기</td><td>버튼이 잠긴다</td><td>—</td></tr></table><div class="row" style="margin-top:10px"><button class="btn" id="run" ${st.pred.trim()?'':'disabled'}>실행하기</button><span class="note">${st.pred.trim()?'':'예측을 적어야 실행할 수 있어요'}</span></div>`;
+  $('#pred').oninput=e=>{st.pred=e.target.value;$('#run').disabled=!st.pred.trim();a.querySelector('.note').textContent=st.pred.trim()?'':'예측을 적어야 실행할 수 있어요';};
+  $('#run').onclick=()=>{st.ran=true;go(3);};}
+ if(st.step===3){if(!st.pred)st.pred='응급이 맨 위에 온다';
+  chat([['sys',`예측: "${st.pred}" → 결과: 응급이 맨 위 ✓`],['ai','점수를 계산하는 부분은 아래 강조된 줄이에요. 50·20·10이 어디 있는지 찾아보세요.']]);
+  a.innerHTML=`<pre>const 기본점수 = { 응급: <b>${st.mod?st.w:50}</b>, 과제: 20, 질문: 10 };
+<span class="hl">점수 = 기본점수[종류] + 기다린분 * 5;</span>
+목록.sort((가, 나) =&gt; 나.점수 - 가.점수);</pre>
+<div style="margin-top:10px;font-size:14px"><b>직접 바꿔 보기:</b> 응급 점수를 바꾸면 순서가 어떻게 될까요? 먼저 예측하고 바꿔요.</div>
+<div class="row" style="margin-top:6px"><input type="text" id="p2" placeholder="예: 10으로 낮추면 질문보다 아래로 간다" value="${st.pred2}" style="flex:1"><input type="range" id="w" min="0" max="60" step="5" value="${st.w}" ${st.pred2.trim()?'':'disabled'}><b id="wv">${st.w}</b></div><p class="note">예측 칸을 채우면 숫자를 바꿀 수 있어요. 바뀐 순서는 오른쪽 미리보기에 바로 보여요.</p><button class="btn ghost" id="nx">다음: 꼬였을 때</button>`;
+  $('#p2').oninput=e=>{st.pred2=e.target.value;$('#w').disabled=!st.pred2.trim();};
+  $('#w').oninput=e=>{st.w=+e.target.value;st.mod=true;$('#wv').textContent=st.w;a.querySelector('pre b').textContent=st.w;renderPrev();};
+  $('#nx').onclick=()=>go(4);}
+ if(st.step===4){chat([['me','버튼 색 바꿔 줘'],['me','아까 거 다시 고쳐 줘'],['me','안 돼, 또 고쳐 줘'],['ai','(덧댄 코드 7번째)'],['sys','확인 표 2개 중 2개 실패']]);
+  a.innerHTML=`<div class="cmp"><div><div class="row" style="margin-bottom:6px"><b>"고쳐 줘" 7번 반복</b><span class="pill bad">확인 0/2 통과</span></div><pre>점수 = 기본점수[종류] + 기다린분 * 5;
+<span class="mess">점수2 = 점수 + 보정;   // 고쳐 줘 3
+if (종류 == '질문') 점수2 = 점수2 * 1;
+목록.push(요청); 목록.push(요청);  // 고쳐 줘 5
+if (점수2 &gt; 100) 점수 = undefined;  // 고쳐 줘 7</span>
+목록.sort(...)</pre></div>
+<div><div class="row" style="margin-bottom:6px"><b>저장본 v2로 되돌림</b><span class="pill ok">확인 2/2 통과</span></div><pre>const 기본점수 = { 응급: 50, 과제: 20, 질문: 10 };
+점수 = 기본점수[종류] + 기다린분 * 5;
+목록.sort((가, 나) =&gt; 나.점수 - 가.점수);</pre></div></div>
+<div class="row" style="margin-top:10px">${st.reverted?'<span class="pill ok">v2로 되돌렸어요. 이제 바꾸고 싶은 점을 설계 문장에 한 줄 더해서 다시 요청해요.</span>':'<button class="btn" id="rv">마지막 통과 저장본(v2)으로 되돌리기</button>'}</div>
+<p class="note">꼬인 코드를 계속 고치지 않아요. 통과한 저장본만 남기 때문에 쓰레기가 쌓이지 않아요.</p>${st.reverted?'<button class="btn ghost" id="nx">다음: 설명하고 저장</button>':''}`;
+  if($('#rv'))$('#rv').onclick=()=>{st.reverted=true;renderAll();};if($('#nx'))$('#nx').onclick=()=>go(5);}
+ if(st.step===5){chat([['ai','이번에 바뀐 부분: 한 자리에서 이미 요청을 보냈으면 버튼을 잠그는 줄을 넣었어요.'],['sys','팀원 한 명이 이 변경을 한 문장으로 설명해야 저장할 수 있어요']]);
+  const savedV3=st.saves.length>2;
+  a.innerHTML=savedV3?`<span class="pill ok">저장본 v3가 생겼어요. 설명은 로그북에 남아 발표 준비 자료가 돼요.</span>`:`<input type="text" id="ex" placeholder="예: 한 자리에서 두 번 보내지 못하게 버튼을 잠그는 규칙을 넣었다" value="${st.expl}"><div class="row" style="margin-top:8px"><button class="btn" id="sv" ${st.expl.trim().length>=10?'':'disabled'}>설명하고 저장하기</button><span class="note">10자 이상 써야 저장돼요</span></div>`;
+  if($('#ex')){$('#ex').oninput=e=>{st.expl=e.target.value;$('#sv').disabled=st.expl.trim().length<10;};$('#sv').onclick=()=>{st.saves.push({n:'v3',d:'한 자리 한 요청'});renderAll();};}}
+}
+function go(i){st.step=i;renderAll();}
+function renderAll(){renderSteps();renderSpec();renderMain();renderPrev();renderSaves();}
+renderAll();
+
+const TEAMS=[['1팀','교실 호출',3,2,'진행'],['2팀','급식 잔반',2,1,'진행'],['3팀','분실물 지도',2,0,'막힘'],['4팀','복도 혼잡',3,3,'진행'],['5팀','자습실 좌석',1,1,'진행'],['6팀','우산 대여',2,2,'설명 대기'],['7팀','체육복 교환',2,1,'진행'],['8팀','도서 추천',1,0,'진행']];
+$('#teams').innerHTML=TEAMS.map((t,i)=>`<div class="team ${t[4]==='막힘'?'stuck':''}" data-i="${i}"><h4>${t[0]}<span class="pill ${t[4]==='막힘'?'bad':t[4]==='설명 대기'?'warn':'ok'}">${t[4]}</span></h4><div style="font-size:13px;color:var(--sub)">${t[1]}</div><div class="bar">${[0,1,2].map(k=>`<span class="${k<t[2]?'f':''}"></span>`).join('')}</div><div style="font-size:12.5px">기능 ${t[2]}/3 · 저장본 v${t[3]+1}</div></div>`).join('');
+$('#alerts').innerHTML=`<div class="alert"><span class="pill bad">3팀</span><div>확인 표가 3번 연달아 실패했어요.<br><span class="note">추천: 저장본 v1로 되돌리고 설계 문장 '예외' 칸부터 다시 보기</span></div></div><div class="alert"><span class="pill warn">6팀</span><div>AI 변경 설명이 아직 없어요.<br><span class="note">설명 전에는 다음 기능으로 못 넘어가요</span></div></div>`;
+document.querySelectorAll('.team').forEach(e=>e.onclick=()=>{const t=TEAMS[+e.dataset.i];$('#tdetail').innerHTML=`<h3>${t[0]} · ${t[1]}</h3><div style="font-size:13.5px"><b>마지막 요청</b><div class="msg me" style="max-width:100%;margin:4px 0 8px">${t[4]==='막힘'?'안 돼, 또 고쳐 줘':'규칙 칸에 따라 정렬 기능 만들어 줘'}</div><b>확인 표</b> ${t[4]==='막힘'?'<span class="pill bad">0/2</span>':'<span class="pill ok">2/2</span>'}<br><b>저장본</b> ${t[3]+1>1?'v1 ~ v'+(t[3]+1):'v1'}</div>`;});
+</script></body></html>
