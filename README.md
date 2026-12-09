@@ -4,3 +4,9 @@
 
 - 색·타이포·달 위상 규칙: BI북 + 프로젝트 문서 「월딴 로고 사용규정 2026-10-14」
 - 배포: Cloudflare Pages (빌드 명령 없음, 출력 디렉터리 `/`)
+
+## 발명교실 페이지 잠금 (`/edu/invention/`)
+
+- `/edu/invention/` 아래 파일은 Cloudflare Pages Functions(`functions/edu/invention/_middleware.js`)가 먼저 받아, 로그인 쿠키를 Supabase(wolddan 프로젝트)에 확인한 뒤 허용 이메일일 때만 내준다. 아니면 `/edu/login/`으로 보낸다.
+- 허용 이메일 목록: `functions/_edu-auth.js`의 `ALLOW` (지금은 `contact@wolddan.com` 하나). 로그인 화면의 `ALLOW`는 안내용이라 같이 바꾼다.
+- 로그아웃: `/edu/login/?logout=1`

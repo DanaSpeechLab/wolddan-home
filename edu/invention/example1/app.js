@@ -2,14 +2,15 @@
 /* 클래스 브릿지 실시간 시연
    - 요청(자리·단계·슬라이드·상태)은 Supabase 표 cb_requests 에 저장하고 Realtime 으로 받는다.
    - 슬라이드 번호·전체 주목은 같은 방 채널의 broadcast, 접속 여부는 presence 로 주고받는다.
-   - 로그인·이름 없음. 방 코드와 자리 번호만 쓴다. */
+   - 이름 없음. 방 코드와 자리 번호만 쓴다. 페이지 자체는 /edu/login/ 에서 허용 계정으로 로그인해야 열린다. */
 const SB_URL = 'https://ukdtkxfenukhcisrikwb.supabase.co';
 const SB_KEY = 'sb_publishable_qBu7WDdHlF85jWeGRBQHWA_KDdyk5ax';
 const DESKS = 16;
 const LEVEL = {3:{name:'응급',cls:'u3'},2:{name:'과제·시험',cls:'u2'},1:{name:'일반 질문',cls:'u1'}};
 const OPEN = ['queued','wait'];
 
-const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:false}});
+// 로그인 화면(/edu/login/)에서 만든 세션을 같이 쓴다. DB 규칙이 로그인한 허용 계정만 받도록 바뀌어도 그대로 동작한다.
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem('cb:'+k)); }catch(e){ return null; } },

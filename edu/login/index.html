@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로그인 · 월딴 교육 자료</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f3f0;color:#1d1d1f;font-family:Pretendard,system-ui,sans-serif}
+  .box{width:min(380px,92vw);background:#fff;border:1px solid #e2e0da;border-radius:14px;padding:28px 24px}
+  h1{font-size:20px;margin:0 0 6px}
+  p{margin:0 0 18px;color:#5b5a56;font-size:14px;line-height:1.55}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfccc4;border-radius:9px}
+  button{width:100%;font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:9px;border:1px solid #1d1d1f;background:#1d1d1f;color:#fff;margin-top:16px;cursor:pointer}
+  button.sub{background:#fff;color:#1d1d1f;border-color:#cfccc4;margin-top:10px}
+  button:disabled{opacity:.5;cursor:default}
+  .msg{min-height:20px;margin-top:14px;font-size:13px;line-height:1.5}
+  .msg.err{color:#b3261e}.msg.ok{color:#1b6b3a}
+  .or{text-align:center;font-size:12px;color:#8a8882;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main class="box">
+  <h1>월딴 교육 자료</h1>
+  <p>허용된 계정으로만 볼 수 있는 페이지입니다.</p>
+  <form id="f">
+    <label for="email">이메일</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="pw">비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go" type="submit">로그인</button>
+  </form>
+  <div class="or">비밀번호가 없거나 기억나지 않으면</div>
+  <button class="sub" id="link" type="button">이메일로 로그인 링크 받기</button>
+  <div class="msg" id="msg" role="status"></div>
+</main>
+<script src="vendor/supabase-2.119.2.js"></script>
+<script>
+(() => {
+  const SB_URL = 'https://ukdtkxfenukhcisrikwb.supabase.co';
+  const SB_KEY = 'sb_publishable_qBu7WDdHlF85jWeGRBQHWA_KDdyk5ax';
+  const ALLOW = ['contact@wolddan.com']; // 화면 안내용. 실제 차단은 서버(functions/_edu-auth.js)에서 한다.
+  const sb = window.supabase.createClient(SB_URL, SB_KEY);
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let next = q.get('next') || '/edu/invention/example1/';
+  if (!next.startsWith('/edu/') || next.startsWith('//')) next = '/edu/invention/example1/';
+  const say = (t, cls = '') => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + cls; };
+  const ok = e => ALLOW.includes(String(e || '').trim().toLowerCase());
+
+  async function handOff(session) {
+    if (!session) return;
+    if (!ok(session.user && session.user.email)) { await sb.auth.signOut(); say('이 계정은 접근이 허용되지 않았습니다.', 'err'); return; }
+    say('확인 중…');
+    const r = await fetch('/edu/auth/session', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ access_token: session.access_token, refresh_token: session.refresh_token })
+    });
+    if (r.ok) { location.replace(next); return; }
+    await sb.auth.signOut();
+    say(r.status === 403 ? '이 계정은 접근이 허용되지 않았습니다.' : '로그인 확인에 실패했습니다. 다시 시도해 주세요.', 'err');
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    await fetch('/edu/auth/session', { method: 'DELETE', credentials: 'same-origin' });
+    history.replaceState(null, '', location.pathname);
+    say('로그아웃했습니다.', 'ok');
+  }
+
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const email = $('email').value.trim(), password = $('pw').value;
+    if (!ok(email)) { say('이 이메일은 접근이 허용되지 않았습니다.', 'err'); return; }
+    if (!password) { say('비밀번호를 넣거나, 아래 버튼으로 로그인 링크를 받으세요.', 'err'); return; }
+    $('go').disabled = true;
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    $('go').disabled = false;
+    if (error) { say(/confirm/i.test(error.message) ? '아직 이메일 인증 전입니다. 아래 버튼으로 로그인 링크를 받으세요.' : '이메일 또는 비밀번호가 맞지 않습니다.', 'err'); return; }
+    handOff(data.session);
+  };
+
+  $('link').onclick = async () => {
+    const email = $('email').value.trim();
+    if (!ok(email)) { say('허용된 이메일을 먼저 넣어 주세요.', 'err'); return; }
+    $('link').disabled = true;
+    const { error } = await sb.auth.signInWithOtp({
+      email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname + '?next=' + encodeURIComponent(next) }
+    });
+    $('link').disabled = false;
+    say(error ? '메일을 보내지 못했습니다: ' + error.message : email + ' 메일함의 링크를 이 기기에서 눌러 주세요.', error ? 'err' : 'ok');
+  };
+
+  if (q.get('denied')) say('이 계정은 접근이 허용되지 않았습니다.', 'err');
+  if (q.get('logout')) { logout(); return; }
+  // 메일 링크로 돌아온 경우(주소 뒤 #access_token=…)와 이미 로그인된 경우 모두 처리
+  sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' && session) handOff(session); });
+  sb.auth.getSession().then(({ data }) => { if (data.session) handOff(data.session); });
+})();
+</script>
+</body>
+</html>

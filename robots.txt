@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /edu/invention/example1/
 Disallow: /edu/invention/tool-mockup/
+Disallow: /edu/login/
 
 Sitemap: https://wolddan.com/sitemap.xml
