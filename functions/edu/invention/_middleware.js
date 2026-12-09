@@ -1,7 +1,8 @@
 // /edu/invention/ 아래 모든 파일(시연판·목업·JS·CSS)은 허용된 이메일로 로그인해야 열린다.
-import { authed, LOGIN_PATH, clearCookies } from '../../_edu-auth.js';
+import { authed, LOGIN_PATH, LOCK } from '../../_edu-auth.js';
 
 export async function onRequest({ request, next }) {
+  if (!LOCK) return next();
   const url = new URL(request.url);
   let a;
   try { a = await authed(request); } catch (e) { a = { user: null, setCookies: [] }; }
