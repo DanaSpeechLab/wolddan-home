@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로그북 · 월딴 발명교실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/edu/invention/assets/hub.css">
+<link rel="stylesheet" href="logbook.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/edu/invention/"><i></i>월딴 발명교실</a>
+  <nav aria-label="발명교실 페이지">
+    <a href="/edu/invention/">처음</a>
+    <a href="/edu/invention/plan/">수업 기획</a>
+    <a href="/edu/invention/why/">왜 바이브코딩인가</a>
+    <a href="/edu/invention/logbook/" aria-current="page">로그북</a>
+    <a href="/edu/invention/example1/">구현 예시</a>
+    <a href="/edu/invention/tool-mockup/">수업용 도구</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="lbhead">
+    <div>
+      <p class="kicker">팀 로그북</p>
+      <h1><input id="team" class="teamname" aria-label="팀 이름" placeholder="팀 이름"></h1>
+      <p class="sub" style="margin:0">회차마다 <b>설계 문장, 테스트 예측과 결과, 통과한 저장본과 한 문장 설명</b>을 남깁니다. 지금 보이는 내용은 클래스 브릿지 아이디어로 미리 해 본 기록이고, 칸을 눌러 직접 고쳐 쓸 수 있습니다.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="fillExample">예시로 채우기</button>
+      <button class="btn" id="startBlank">빈 로그북으로 써 보기</button>
+      <button class="btn ghost" id="print">인쇄</button>
+      <span class="fine" id="saved" aria-live="polite">이 브라우저에만 저장됩니다</span>
+    </div>
+  </div>
+
+  <div class="lb">
+    <nav class="tabs" role="tablist" aria-label="회차">
+      <button role="tab" data-tab="idea"><small>앞 단</small>발상 카드<i class="st" data-st="idea"></i></button>
+      <button role="tab" data-tab="s1"><small>1회</small>설계<i class="st" data-st="s1"></i></button>
+      <button role="tab" data-tab="s2"><small>2회</small>첫 구현<i class="st" data-st="s2"></i></button>
+      <button role="tab" data-tab="s3"><small>3회</small>연결·배포<i class="st" data-st="s3"></i></button>
+      <button role="tab" data-tab="s4"><small>4회</small>검증·발표<i class="st" data-st="s4"></i></button>
+    </nav>
+
+    <section class="panel" id="panel"></section>
+
+    <aside class="rail">
+      <div class="railbox">
+        <h3>저장본 <span class="fine" id="vcount"></span></h3>
+        <p class="fine" style="margin-top:0">테스트를 모두 통과하고 한 문장 설명을 쓴 버전만 남습니다. 꼬이면 여기로 돌아갑니다.</p>
+        <ol class="vlist" id="vlist"></ol>
+      </div>
+      <div class="railbox">
+        <h3>심사표 근거</h3>
+        <p class="fine" style="margin-top:0">로그북에 채워진 칸이 어느 심사 항목의 근거가 되는지 보여 줍니다.</p>
+        <ul class="evid" id="evid"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>로그북은 협의용 시연판입니다. 입력한 내용은 서버로 보내지 않고 이 브라우저에만 저장됩니다. 이름·연락처 같은 개인정보는 쓰지 않습니다.</footer>
+</main>
+
+<template id="t-idea">
+  <div class="phead"><span class="who front">변리사님과 함께</span><h2>발상 카드</h2><p>앞 단에서 정한 내용을 한 장에 담아 뒷 단으로 넘깁니다. 아직 구현 방법은 정하지 않습니다.</p></div>
+  <div class="fields">
+    <label class="f"><span>문제 한 문장 <em>누가, 언제, 무엇이 불편한가</em></span><textarea data-k="idea.problem" rows="2"></textarea></label>
+    <label class="f"><span>기존 방법과 선행기술 <em>비슷한 특허·제품 3개 이상</em></span><textarea data-k="idea.prior" rows="2"></textarea></label>
+    <label class="f"><span>발명 포인트 <em>기존과 다른 한 가지</em></span><textarea data-k="idea.point" rows="2"></textarea></label>
+    <label class="f"><span>쓰는 장면 <em>사용자가 쓰는 순간 하나</em></span><textarea data-k="idea.scene" rows="2"></textarea></label>
+  </div>
+</template>
+
+<template id="t-s1">
+  <div class="phead"><span class="who back">1회 · 3시간</span><h2>설계: 아이디어를 MVP 설계서로</h2><p>설계 문장이 곧 AI 지시문입니다. 숫자와 예외가 빠지면 AI가 마음대로 채웁니다. <span class="rule">① 설계 문장이 먼저</span></p></div>
+  <h3>웹으로 바꾸기</h3>
+  <label class="f"><span>장치·센서를 화면, 휴대폰, 데이터 중 무엇으로 대신하나</span><textarea data-k="s1.convert" rows="2"></textarea></label>
+  <h3>MVP 기능 3개</h3>
+  <div class="fields three">
+    <label class="f"><span>①</span><textarea data-k="s1.mvp1" rows="2"></textarea></label>
+    <label class="f"><span>②</span><textarea data-k="s1.mvp2" rows="2"></textarea></label>
+    <label class="f"><span>③</span><textarea data-k="s1.mvp3" rows="2"></textarea></label>
+  </div>
+  <label class="f"><span>다음 버전으로 미룬 것</span><textarea data-k="s1.next" rows="1"></textarea></label>
+  <h3>설계 문장 5칸</h3>
+  <div class="fields">
+    <label class="f"><span>누가 <em>[사용자]가 [상황]에서 쓴다</em></span><textarea data-k="s1.who" rows="1"></textarea></label>
+    <label class="f"><span>입력 <em>[무엇을] 누르거나 입력한다</em></span><textarea data-k="s1.input" rows="1"></textarea></label>
+    <label class="f"><span>규칙 <em>[조건]이면 [무엇을] 한다. 숫자로</em></span><textarea data-k="s1.rule" rows="2"></textarea></label>
+    <label class="f"><span>화면 <em>[누구의 화면]에 [무엇이] 보인다</em></span><textarea data-k="s1.screen" rows="1"></textarea></label>
+    <label class="f"><span>예외 <em>[이럴 때]는 [이렇게] 한다</em></span><textarea data-k="s1.except" rows="1"></textarea></label>
+  </div>
+  <h3>하네스 규칙 3칸</h3>
+  <div class="fields three">
+    <label class="f"><span>꼭 지킬 규칙</span><textarea data-k="s1.must" rows="2"></textarea></label>
+    <label class="f"><span>쓰기 쉬운 화면 조건</span><textarea data-k="s1.ui" rows="2"></textarea></label>
+    <label class="f"><span>센서 대신 시험하는 방법</span><textarea data-k="s1.sim" rows="2"></textarea></label>
+  </div>
+  <div class="prompt"><b>이 칸들이 합쳐진 AI 지시문</b><pre id="promptOut"></pre></div>
+</template>
+
+<template id="t-s2">
+  <div class="phead"><span class="who back">2회 · 3시간</span><h2>첫 구현: 만들고, 예측하고, 고치기</h2><p>기능은 하나씩 만들고, 누르기 전에 결과를 먼저 적고, 통과한 버전만 저장합니다. <span class="rule">② 기능 하나 + 저장본</span><span class="rule">③ 실행 전 예측</span><span class="rule">④ 구조 정리</span><span class="rule">⑤ 한 문장 설명</span></p></div>
+  <h3>병렬 시제작</h3>
+  <label class="f"><span>같은 설계 문장으로 받은 화면 3안 중 무엇을 골랐나, 왜</span><textarea data-k="s2.pick" rows="2"></textarea></label>
+  <h3>테스트 시나리오 <span class="fine">예측을 먼저 쓰고 나서 눌러 봅니다</span></h3>
+  <div class="tbl"><table class="tests">
+    <thead><tr><th style="width:28px">#</th><th>이렇게 하면</th><th>예측(누르기 전)</th><th>실제로 나온 것</th><th style="width:64px">통과</th><th style="width:30px"></th></tr></thead>
+    <tbody id="tests"></tbody>
+  </table></div>
+  <button class="btn small" id="addTest">+ 테스트 한 줄</button>
+  <h3>버그와 빈칸 <span class="fine">'무엇을 했더니 무엇이 나왔고 원래는 무엇이어야 한다'</span></h3>
+  <div id="bugs"></div>
+  <button class="btn small" id="addBug">+ 버그 한 건</button>
+  <h3>구조 정리</h3>
+  <label class="f"><span>'기능은 그대로, 구조만 정리해 줘' 요청 뒤 같은 테스트를 다시 통과했나</span><textarea data-k="s2.refactor" rows="1"></textarea></label>
+  <div class="savev" data-session="2"></div>
+</template>
+
+<template id="t-s3">
+  <div class="phead"><span class="who back">3회 · 3시간</span><h2>연결과 배포: 여러 폰이 함께 쓰는 서비스로</h2><p>데이터베이스는 모두가 같이 보는 표, 배포는 누구나 들어오는 주소입니다.</p></div>
+  <div class="fields">
+    <label class="f"><span>화면 나누기 <em>누가 어떤 기기로 어떤 화면을 보나</em></span><textarea data-k="s3.split" rows="2"></textarea></label>
+    <label class="f"><span>표의 칸 <em>한 건이 표의 한 줄. 개인정보 칸은 만들지 않는다</em></span><textarea data-k="s3.table" rows="2"></textarea></label>
+    <label class="f"><span>배포 주소</span><textarea data-k="s3.url" rows="1"></textarea></label>
+    <label class="f"><span>동시에 써 보기 <em>폰 3대 이상으로 확인한 것</em></span><textarea data-k="s3.multi" rows="2"></textarea></label>
+  </div>
+  <div class="savev" data-session="3"></div>
+</template>
+
+<template id="t-s4">
+  <div class="phead"><span class="who back">4회 · 3시간</span><h2>검증과 발표: 써 보게 하고, 고치고, 말하기</h2><p>사용자 의견이 다음 버전이 됩니다. 고친 기록이 심사의 '피드백 반영' 근거가 됩니다.</p></div>
+  <h3>사용자 테스트 의견 <span class="fine">QR로 써 본 친구·선생님의 말 그대로</span></h3>
+  <div class="tbl"><table class="tests">
+    <thead><tr><th>누가</th><th>한 말</th><th style="width:90px">이번에 고침</th><th style="width:30px"></th></tr></thead>
+    <tbody id="fb"></tbody>
+  </table></div>
+  <button class="btn small" id="addFb">+ 의견 한 줄</button>
+  <div class="fields">
+    <label class="f"><span>고른 의견과 고친 전후</span><textarea data-k="s4.change" rows="2"></textarea></label>
+    <label class="f"><span>발명요약서 '발명내용' <em>설계 문장을 옮겨 쓴다</em></span><textarea data-k="s4.summary" rows="3"></textarea></label>
+    <label class="f"><span>질의 연습 <em>'AI가 만든 이 부분은 무슨 일을 하나요?'에 대한 팀의 답</em></span><textarea data-k="s4.qa" rows="2"></textarea></label>
+  </div>
+  <div class="savev" data-session="4"></div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
