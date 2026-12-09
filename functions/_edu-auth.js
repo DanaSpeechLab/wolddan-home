@@ -3,6 +3,8 @@
 // 이메일이 ALLOW 안에 있을 때만 페이지를 내준다. 쿠키는 HttpOnly 라 페이지 스크립트가 못 읽는다.
 export const SB_URL = 'https://ukdtkxfenukhcisrikwb.supabase.co';
 export const SB_KEY = 'sb_publishable_qBu7WDdHlF85jWeGRBQHWA_KDdyk5ax';
+// 잠금 스위치: true = 허용 이메일 로그인 필요, false = 누구나 열람(2026-12-09 민영 요청으로 해제)
+export const LOCK = false;
 export const ALLOW = ['contact@wolddan.com'];
 export const LOGIN_PATH = '/edu/login/';
 
