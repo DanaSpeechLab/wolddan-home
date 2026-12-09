@@ -35,6 +35,14 @@
   </form>
   <div class="or">비밀번호가 없거나 기억나지 않으면</div>
   <button class="sub" id="link" type="button">이메일로 로그인 링크 받기</button>
+  <button class="sub" id="setlink" type="button">비밀번호 정하기 (메일 링크로)</button>
+  <form id="pf" hidden>
+    <label for="np">새 비밀번호 (8자 이상)</label>
+    <input id="np" type="password" autocomplete="new-password" minlength="8">
+    <label for="np2">한 번 더</label>
+    <input id="np2" type="password" autocomplete="new-password" minlength="8">
+    <button id="pgo" type="submit">비밀번호 저장</button>
+  </form>
   <div class="msg" id="msg" role="status"></div>
 </main>
 <script src="vendor/supabase-2.119.2.js"></script>
@@ -51,8 +59,11 @@
   const say = (t, cls = '') => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + cls; };
   const ok = e => ALLOW.includes(String(e || '').trim().toLowerCase());
 
+  const setMode = q.get('set') === '1';
+  let shown = false;
   async function handOff(session) {
     if (!session) return;
+    if (setMode && ok(session.user && session.user.email)) { showSetForm(session); return; }
     if (!ok(session.user && session.user.email)) { await sb.auth.signOut(); say('이 계정은 접근이 허용되지 않았습니다.', 'err'); return; }
     say('확인 중…');
     const r = await fetch('/edu/auth/session', {
@@ -83,16 +94,43 @@
     handOff(data.session);
   };
 
-  $('link').onclick = async () => {
+  async function sendLink(btn, forSet) {
     const email = $('email').value.trim();
     if (!ok(email)) { say('허용된 이메일을 먼저 넣어 주세요.', 'err'); return; }
-    $('link').disabled = true;
-    const { error } = await sb.auth.signInWithOtp({
-      email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname + '?next=' + encodeURIComponent(next) }
-    });
-    $('link').disabled = false;
-    say(error ? '메일을 보내지 못했습니다: ' + error.message : email + ' 메일함의 링크를 이 기기에서 눌러 주세요.', error ? 'err' : 'ok');
+    btn.disabled = true;
+    const back = location.origin + location.pathname + '?' + (forSet ? 'set=1&' : '') + 'next=' + encodeURIComponent(next);
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: back } });
+    btn.disabled = false;
+    say(error ? '메일을 보내지 못했습니다: ' + error.message
+      : email + ' 메일함의 링크를 이 기기에서 눌러 주세요.' + (forSet ? ' 링크를 누르면 비밀번호를 정하는 칸이 나옵니다.' : ''), error ? 'err' : 'ok');
+  }
+  $('link').onclick = () => sendLink($('link'), false);
+  $('setlink').onclick = () => sendLink($('setlink'), true);
+
+  // 비밀번호 정하기: 메일 링크(?set=1)로 로그인한 상태에서만 열린다.
+  let setSession = null;
+  function showSetForm(session) {
+    setSession = session;
+    if (shown) return; shown = true;
+    $('f').hidden = true; $('link').hidden = true; $('setlink').hidden = true;
+    document.querySelector('.or').hidden = true;
+    $('pf').hidden = false;
+    say(session.user.email + ' 계정의 새 비밀번호를 정해 주세요.');
+  }
+  $('pf').onsubmit = async e => {
+    e.preventDefault();
+    const a = $('np').value, b = $('np2').value;
+    if (a.length < 8) { say('8자 이상으로 정해 주세요.', 'err'); return; }
+    if (a !== b) { say('두 칸의 비밀번호가 다릅니다.', 'err'); return; }
+    $('pgo').disabled = true;
+    const { error } = await sb.auth.updateUser({ password: a });
+    $('pgo').disabled = false;
+    if (error) { say('저장하지 못했습니다: ' + error.message, 'err'); return; }
+    say('비밀번호를 저장했습니다. 다음부터는 이메일과 비밀번호로 로그인하면 됩니다. 잠시 뒤 페이지로 이동합니다.', 'ok');
+    const { data } = await sb.auth.getSession();
+    setTimeout(() => { location.replace(location.pathname + '?next=' + encodeURIComponent(next)); }, 1800);
   };
+  if (setMode) say('비밀번호를 정하려면 먼저 아래 "비밀번호 정하기" 버튼으로 받은 메일 링크를 눌러 주세요.');
 
   if (q.get('denied')) say('이 계정은 접근이 허용되지 않았습니다.', 'err');
   if (q.get('logout')) { logout(); return; }
