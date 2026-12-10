@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>이용 기록 · 클래스 브릿지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--paper:#fbfaf6;--card:#fff;--ink:#1c2639;--sub:#5a6578;--line:#dcdfe5;--grid:#eceef3;--blue:#2350b8;--blue2:#e8eefb;--warn:#9a5b00;--warnb:#fdf1d8;--err:#b3261e}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font:14px/1.6 Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  .num{font-variant-numeric:tabular-nums}
+  header{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.95);border-bottom:1px solid var(--line)}
+  header .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:800}
+  header .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  main{max-width:1120px;margin:0 auto;padding:20px 20px 80px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;padding:7px 12px;font:inherit;cursor:pointer;color:var(--sub)}
+  .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer;color:var(--ink);text-decoration:none}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.danger{color:var(--err)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .tile small{display:block;color:var(--sub);font-size:12.5px}
+  .tile b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+  .tile span{font-size:12px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 4px}
+  .card .cap{font-size:12px;color:var(--sub);margin:0 0 12px}
+  .chart{position:relative;height:180px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding-top:18px}
+  .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;cursor:default}
+  .chart .bar{background:var(--blue);border-radius:4px 4px 0 0;min-height:0}
+  .chart .col:hover .bar,.chart .col:focus .bar{background:#173a8c}
+  .chart .col .v{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--sub);white-space:nowrap}
+  .xlab{display:flex;gap:2px;font-size:11px;color:var(--sub);margin-top:4px}
+  .xlab span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+  .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .1s;z-index:20}
+  .hbars{list-style:none;margin:0;padding:0}
+  .hbars li{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;padding:4px 0}
+  .hbars .lb{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbars .tr{background:var(--grid);border-radius:4px;height:12px;overflow:hidden}
+  .hbars .fl{background:var(--blue);height:100%;border-radius:0 4px 4px 0}
+  .hbars .n{text-align:right;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:600;color:var(--sub);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px}
+  td{border-bottom:1px solid var(--grid);padding:7px 8px;vertical-align:top}
+  tr.row{cursor:pointer} tr.row:hover td{background:var(--blue2)} tr.row[aria-selected=true] td{background:var(--blue2)}
+  .tl{list-style:none;margin:0;padding:0;font-size:13px;max-height:360px;overflow:auto}
+  .tl li{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed var(--grid)}
+  .tl time{color:var(--sub)}
+  .empty{color:var(--sub);font-size:13px;padding:10px 0}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid #cfccc4;border-radius:8px}
+  .msg{font-size:13px;min-height:18px;margin-top:8px}.msg.err{color:var(--err)}.msg.ok{color:#1b6b3a}
+  .notice{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+  .row2{display:flex;gap:8px;align-items:flex-end}.row2 input{flex:1}
+  #gate{max-width:420px;margin:80px auto;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>클래스 브릿지 이용 기록</h1>
+  <div class="sp">
+    <div class="seg" id="range" role="group" aria-label="기간">
+      <button data-d="1">오늘</button><button data-d="7" aria-pressed="true">7일</button><button data-d="30">30일</button><button data-d="90">90일</button>
+    </div>
+    <button class="btn" id="reload">새로고침</button>
+    <a class="btn" href="/edu/invention/example1/" target="_blank" rel="noopener">시연판 열기</a>
+    <a class="btn" href="/edu/login/?logout=1">로그아웃</a>
+  </div>
+</div></header>
+
+<div id="gate" hidden>
+  <p>관리자 로그인이 필요합니다.</p>
+  <a class="btn dark" href="/edu/login/?next=/edu/invention/insights/">로그인</a>
+</div>
+
+<main id="app" hidden>
+  <div class="notice" id="noPw" hidden>아직 입장 비밀번호가 없습니다. 아래 '입장 비밀번호 바꾸기'에서 정해 주세요. 정하기 전에는 아무도 들어올 수 없습니다.</div>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2>날짜별 방문 수</h2>
+        <p class="cap">입장 비밀번호를 맞게 넣은 횟수. 같은 사람이 다른 기기로 들어오면 따로 셉니다.</p>
+        <div class="chart" id="daily"></div>
+        <div class="xlab" id="dailyX"></div>
+      </section>
+      <section class="card">
+        <h2>방문 목록</h2>
+        <p class="cap">줄을 누르면 그 방문에서 한 일을 시간 순서로 봅니다.</p>
+        <div style="overflow:auto"><table>
+          <thead><tr><th>들어온 시각</th><th>이름표</th><th>기기</th><th class="num">머문 시간</th><th class="num">클릭</th><th>주로 본 화면</th></tr></thead>
+          <tbody id="visits"></tbody>
+        </table></div>
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <h2>많이 누른 기능</h2>
+        <p class="cap">기간 안 전체 클릭 수</p>
+        <ul class="hbars" id="clicks"></ul>
+      </section>
+      <section class="card">
+        <h2>화면별 머문 시간</h2>
+        <p class="cap">화면이 실제로 보이던 시간의 합(분)</p>
+        <ul class="hbars" id="views"></ul>
+      </section>
+      <section class="card">
+        <h2 id="tlTitle">방문 따라가기</h2>
+        <p class="cap" id="tlCap">왼쪽 방문 목록에서 한 줄을 고르세요.</p>
+        <ul class="tl" id="timeline"></ul>
+      </section>
+      <section class="card">
+        <h2>입장 비밀번호 바꾸기</h2>
+        <p class="cap" id="pwInfo">바꾸면 새로 들어오는 사람부터 새 비밀번호를 씁니다. 이미 들어와 있는 사람은 7일 동안 그대로 볼 수 있습니다.</p>
+        <form id="pwForm">
+          <label for="np">새 비밀번호 (4자 이상)</label>
+          <input id="np" type="text" autocomplete="off" minlength="4" maxlength="100" required>
+          <button class="btn dark" style="margin-top:10px;width:100%" id="pwGo">저장</button>
+        </form>
+        <div class="msg" id="pwMsg" role="status"></div>
+      </section>
+      <section class="card">
+        <h2>기록 지우기</h2>
+        <p class="cap">기록은 90일이 지나면 저절로 지워집니다. 시험 삼아 들어간 기록 등을 지금 모두 지우려면 누르세요.</p>
+        <button class="btn danger" id="clear">모든 방문 기록 지우기</button>
+        <div class="msg" id="clrMsg" role="status"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="/edu/login/vendor/supabase-2.119.2.js"></script>
+<script>
+(() => {
+  const sb = window.supabase.createClient('https://ukdtkxfenukhcisrikwb.supabase.co', 'sb_publishable_qBu7WDdHlF85jWeGRBQHWA_KDdyk5ax');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NAMES = {
+    '#startTeacher': '선생님으로 시작', '#rejoinTeacher': '만든 방 다시 열기', '#startStudent': '학생으로 참여', 'desk-pick': '자리 번호 고르기',
+    '#showQR': '학생 입장 QR', '#openSettings': '점수 규칙 열기', '#attention': '전체 주목', '#demoReq': '가상 학생 요청 5개', '#clearAll': '줄 비우기',
+    '#prev': '이전 슬라이드', '#next': '다음 슬라이드', 'slide-thumb': '슬라이드 칸 누름', 'key:ArrowLeft': '방향키 ◀', 'key:ArrowRight': '방향키 ▶',
+    '#sampleDeck': '예시 수업으로 되돌리기', 'level-3': '학생: 응급', 'level-2': '학생: 과제·시험', 'level-1': '학생: 일반 질문', '#cancelReq': '학생: 요청 취소',
+    'queue:Wait': '선생님: Wait', 'queue:OK': '선생님: OK', '내 PPT 이미지로 바꾸기': '내 PPT 이미지 올리기'
+  };
+  const VIEWS = { 'v-join': '첫 화면', 'v-teacher': '선생님 화면', 'v-student': '학생 화면' };
+  const nm = t => NAMES[t] || (t || '').replace(/^#/, '');
+  const vn = v => VIEWS[v] || v || '-';
+  const dur = ms => { const s = Math.round(ms / 1000); if (s < 60) return s + '초'; const m = Math.floor(s / 60); return m < 60 ? m + '분 ' + (s % 60) + '초' : Math.floor(m / 60) + '시간 ' + (m % 60) + '분'; };
+  const tfmt = (d, o) => new Date(d).toLocaleString('ko-KR', o || { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  const dkey = d => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  let days = 7, data = null, sel = null;
+
+  async function load() {
+    const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - (days - 1));
+    const { data: d, error } = await sb.rpc('cb_admin_insights', { p_since: since.toISOString() });
+    if (error) { if (/not_admin|JWT|401/.test(error.message)) { $('gate').hidden = false; $('app').hidden = true; } else alert('불러오지 못했습니다: ' + error.message); return; }
+    data = d; $('app').hidden = false; $('gate').hidden = true;
+    render(since);
+  }
+
+  function render(since) {
+    const V = data.visits, E = data.events;
+    const by = {}; for (const v of V) by[v.id] = { v, ev: [], ms: 0, clicks: 0, vms: {} };
+    for (const e of E) { const s = by[e.id]; if (!s) continue; s.ev.push(e); if (e.type === 'beat') { s.ms += e.ms; s.vms[e.target] = (s.vms[e.target] || 0) + e.ms; } if (e.type === 'click') s.clicks++; }
+    const S = Object.values(by);
+    const totalMs = S.reduce((a, s) => a + s.ms, 0), clicks = S.reduce((a, s) => a + s.clicks, 0);
+    const labeled = V.filter(v => v.label).length;
+    $('noPw').hidden = !!data.pw_updated_at;
+    $('pwInfo').textContent = (data.pw_updated_at ? '마지막으로 바꾼 때: ' + tfmt(data.pw_updated_at) + '. ' : '') + '바꾸면 새로 들어오는 사람부터 새 비밀번호를 씁니다. 이미 들어와 있는 사람은 7일 동안 그대로 볼 수 있습니다.';
+    $('tiles').innerHTML = [
+      ['방문', V.length + '회', labeled + '회는 이름표 남김'],
+      ['평균 머문 시간', V.length ? dur(totalMs / V.length) : '-', '화면이 보이던 시간 기준'],
+      ['버튼 클릭', clicks + '번', V.length ? '방문당 ' + (clicks / V.length).toFixed(1) + '번' : ''],
+      ['학생 화면까지 간 방문', S.filter(s => s.ev.some(e => e.type === 'view' && e.target === 'v-student')).length + '회', '선생님 화면: ' + S.filter(s => s.ev.some(e => e.type === 'view' && e.target === 'v-teacher')).length + '회'],
+      ['틀린 비밀번호', data.fails + '번', '최근 24시간']
+    ].map(t => `<div class="tile"><small>${t[0]}</small><b class="num">${esc(t[1])}</b><span>${esc(t[2])}</span></div>`).join('');
+
+    // 날짜별 방문
+    const keys = []; for (let i = 0; i < days; i++) { const d = new Date(since); d.setDate(d.getDate() + i); keys.push(dkey(d)); }
+    const cnt = Object.fromEntries(keys.map(k => [k, 0])); for (const v of V) { const k = dkey(v.created_at); if (k in cnt) cnt[k]++; }
+    const max = Math.max(1, ...Object.values(cnt));
+    $('daily').innerHTML = keys.map(k => `<div class="col" tabindex="0" data-tip="${k.slice(5).replace('-', '월 ')}일 · 방문 ${cnt[k]}회"><div class="bar" style="height:${cnt[k] / max * 100}%"></div>${cnt[k] && days <= 30 ? `<span class="v num" style="bottom:calc(${cnt[k] / max * 100}% + 2px)">${cnt[k]}</span>` : ''}</div>`).join('');
+    const step = Math.ceil(days / 10);
+    $('dailyX').innerHTML = keys.map((k, i) => `<span>${i % step === 0 ? +k.slice(5, 7) + '/' + +k.slice(8) : ''}</span>`).join('');
+
+    hbars('clicks', count(E.filter(e => e.type === 'click'), e => nm(e.target)), n => n + '');
+    const vm = {}; for (const s of S) for (const k in s.vms) vm[vn(k)] = (vm[vn(k)] || 0) + s.vms[k];
+    hbars('views', vm, n => (n / 60000).toFixed(1));
+
+    $('visits').innerHTML = S.length ? S.map(s => {
+      const top = Object.entries(s.vms).sort((a, b) => b[1] - a[1])[0];
+      return `<tr class="row" data-id="${esc(s.v.id)}" aria-selected="${s.v.id === sel}"><td class="num">${tfmt(s.v.created_at)}</td><td>${esc(s.v.label || '-')}</td><td>${esc((s.v.device === 'mobile' ? '폰' : s.v.device === 'tablet' ? '태블릿' : 'PC') + ' · ' + (s.v.browser || ''))}</td><td class="num">${dur(s.ms)}</td><td class="num">${s.clicks}</td><td>${esc(top ? vn(top[0]) : '-')}</td></tr>`;
+    }).join('') : '<tr><td colspan="6" class="empty">이 기간에는 방문이 없습니다.</td></tr>';
+    $('visits').onclick = e => { const tr = e.target.closest('tr.row'); if (tr) { sel = tr.dataset.id; timeline(by[sel]); for (const r of $('visits').children) r.setAttribute('aria-selected', r === tr); } };
+    if (sel && by[sel]) timeline(by[sel]); else { $('timeline').innerHTML = ''; $('tlCap').textContent = '왼쪽 방문 목록에서 한 줄을 고르세요.'; $('tlTitle').textContent = '방문 따라가기'; }
+  }
+
+  function count(arr, f) { const o = {}; for (const x of arr) { const k = f(x); o[k] = (o[k] || 0) + 1; } return o; }
+  function hbars(id, obj, fmt) {
+    const rows = Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 12), m = Math.max(1, ...rows.map(r => r[1]));
+    $(id).innerHTML = rows.length ? rows.map(([k, n]) => `<li data-tip="${esc(k)} · ${esc(fmt(n))}"><span class="lb">${esc(k)}</span><span class="tr"><span class="fl" style="display:block;width:${n / m * 100}%"></span></span><span class="n num">${esc(fmt(n))}</span></li>`).join('') : '<li class="empty">아직 기록이 없습니다.</li>';
+  }
+  function timeline(s) {
+    $('tlTitle').textContent = '방문 따라가기 · ' + (s.v.label || tfmt(s.v.created_at));
+    $('tlCap').textContent = '머문 시간 ' + dur(s.ms) + ' · 클릭 ' + s.clicks + '번 (15초 단위 머묾 기록은 빼고 보여 줌)';
+    const T = { enter: () => '입장', view: e => vn(e.target) + ' 열림', click: e => '누름: ' + nm(e.target), hide: () => '창을 닫거나 다른 앱으로 감' };
+    $('timeline').innerHTML = s.ev.filter(e => e.type !== 'beat').map(e => `<li><time class="num">${tfmt(e.at, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}</time><span>${esc(T[e.type](e))}</span></li>`).join('') || '<li class="empty">기록이 없습니다.</li>';
+  }
+
+  // 툴팁
+  const tip = $('tip');
+  document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.tip; tip.style.opacity = 1; });
+  document.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 30) + 'px'; });
+  document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.left = r.left + 'px'; tip.style.top = (r.top - 30) + 'px'; tip.style.opacity = 1; } });
+  document.addEventListener('focusout', () => tip.style.opacity = 0);
+
+  $('range').onclick = e => { const b = e.target.closest('button'); if (!b) return; days = +b.dataset.d; for (const x of $('range').children) x.setAttribute('aria-pressed', x === b); load(); };
+  $('reload').onclick = load;
+
+  $('pwForm').onsubmit = async e => {
+    e.preventDefault();
+    const pw = $('np').value.trim(), m = $('pwMsg');
+    if (pw.length < 4) { m.textContent = '4자 이상으로 정해 주세요.'; m.className = 'msg err'; return; }
+    $('pwGo').disabled = true;
+    const { error } = await sb.rpc('cb_admin_set_password', { pw });
+    $('pwGo').disabled = false;
+    if (error) { m.textContent = '저장하지 못했습니다: ' + error.message; m.className = 'msg err'; return; }
+    m.textContent = '저장했습니다. 새 비밀번호: ' + pw; m.className = 'msg ok'; $('np').value = ''; load();
+  };
+  $('clear').onclick = async () => {
+    if (!confirm('지금까지의 방문·행동 기록을 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?')) return;
+    const { data: n, error } = await sb.rpc('cb_admin_clear');
+    $('clrMsg').textContent = error ? '지우지 못했습니다: ' + error.message : n + '건의 방문 기록을 지웠습니다.';
+    $('clrMsg').className = 'msg ' + (error ? 'err' : 'ok'); if (!error) load();
+  };
+
+  sb.auth.getSession().then(({ data: s }) => { if (!s.session) { $('gate').hidden = false; return; } load(); });
+})();
+</script>
+</body>
+</html>

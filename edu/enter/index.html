@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>입장 · 클래스 브릿지 시연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f3f0;color:#1d1d1f;font-family:Pretendard,system-ui,sans-serif}
+  .box{width:min(400px,92vw);background:#fff;border:1px solid #e2e0da;border-radius:14px;padding:28px 24px}
+  .brand{font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center;margin-bottom:14px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}.r{background:#e5484d}.y{background:#f5a524}.g{background:#30a46c}
+  h1{font-size:21px;margin:0 0 6px}
+  p{margin:0 0 16px;color:#5b5a56;font-size:14px;line-height:1.55}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  label small{font-weight:400;color:#8a8882}
+  input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfccc4;border-radius:9px}
+  button{width:100%;font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:9px;border:1px solid #1d1d1f;background:#1d1d1f;color:#fff;margin-top:18px;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  .msg{min-height:20px;margin-top:12px;font-size:13px;line-height:1.5;color:#b3261e}
+  .note{margin-top:18px;padding:12px 14px;background:#f7f6f3;border-radius:10px;font-size:12.5px;line-height:1.6;color:#5b5a56}
+  .note b{color:#1d1d1f}
+  .admin{display:block;text-align:center;margin-top:14px;font-size:12px;color:#8a8882}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="brand"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> 클래스 브릿지</div>
+  <h1>시연판 입장</h1>
+  <p>안내받은 입장 비밀번호를 넣어 주세요.</p>
+  <form id="f">
+    <label for="pw">입장 비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label for="label">이름표 <small>(선택, 예: 판교센터 담당자)</small></label>
+    <input id="label" maxlength="30" autocomplete="off" placeholder="비워도 됩니다">
+    <button id="go" type="submit">들어가기</button>
+  </form>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="note">
+    <b>이용 기록 안내</b><br>
+    시연판을 더 낫게 만들려고 들어온 시각, 본 화면, 누른 버튼 이름, 머문 시간, 기기 종류(폰·PC)와 브라우저 이름을 기록합니다.
+    IP 주소, 연락처, 입력한 글자는 저장하지 않습니다. 이름표는 적었을 때만 저장합니다.
+    기록은 월딴만 보고 90일 뒤 지웁니다. 들어가기를 누르면 이 기록에 동의한 것으로 봅니다.
+  </div>
+  <a class="admin" href="/edu/login/?next=/edu/invention/insights/">관리자 로그인</a>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let next = new URLSearchParams(location.search).get('next') || '/edu/invention/example1/';
+  if (!next.startsWith('/edu/invention/example1') || next.startsWith('//')) next = '/edu/invention/example1/';
+  const ERR = { wrong: '비밀번호가 맞지 않습니다.', too_many: '잘못 넣은 횟수가 많아 잠시 막혔습니다. 10분 뒤 다시 해 주세요.', empty: '비밀번호를 넣어 주세요.' };
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    $('go').disabled = true; $('msg').textContent = '';
+    try {
+      const r = await fetch('/edu/auth/gate', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: $('pw').value, label: $('label').value.trim() }) });
+      const b = await r.json().catch(() => ({}));
+      if (r.ok && b.ok) { location.replace(next); return; }
+      $('msg').textContent = ERR[b.error] || '지금은 들어갈 수 없습니다. 잠시 뒤 다시 해 주세요.';
+    } catch (err) { $('msg').textContent = '연결이 끊겼습니다. 다시 해 주세요.'; }
+    $('go').disabled = false;
+  };
+})();
+</script>
+</body>
+</html>
