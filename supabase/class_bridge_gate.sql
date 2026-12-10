@@ -132,3 +132,17 @@ revoke all on function public.cb_gate_enter(text,text,text,text), public.cb_gate
   public.cb_admin_set_password(text), public.cb_admin_insights(timestamptz), public.cb_admin_clear(), public.cb_is_admin() from public;
 grant execute on function public.cb_gate_enter(text,text,text,text), public.cb_gate_check(uuid), public.cb_track(uuid,jsonb) to anon, authenticated;
 grant execute on function public.cb_admin_set_password(text), public.cb_admin_insights(timestamptz), public.cb_admin_clear(), public.cb_is_admin() to authenticated;
+
+-- 2026-12-10 추가: 비밀번호 없이 열 때 방문 토큰을 바로 만든다(이용 기록용). 10분에 300건 넘게는 만들지 않는다.
+create or replace function public.cb_visit_start(p_device text default null, p_browser text default null) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare t uuid;
+begin
+  if (select count(*) from cb_visits where created_at > now() - interval '10 minutes') >= 300 then return null; end if;
+  delete from cb_visits where created_at < now() - interval '90 days';
+  insert into cb_visits(label, device, browser) values (null, left(p_device, 10), left(p_browser, 20)) returning token into t;
+  insert into cb_events(token, type, target) values (t, 'enter', null);
+  return t;
+end $$;
+revoke all on function public.cb_visit_start(text,text) from public;
+grant execute on function public.cb_visit_start(text,text) to anon, authenticated;
