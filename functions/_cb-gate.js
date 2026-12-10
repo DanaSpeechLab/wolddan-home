@@ -3,6 +3,9 @@
 // 맞으면 방문 토큰(uuid)을 HttpOnly 쿠키로 준다. 페이지 스크립트는 토큰을 못 읽고, 행동 기록은 /edu/auth/track 이 쿠키를 보고 대신 보낸다.
 import { SB_URL, SB_KEY } from './_edu-auth.js';
 
+// 입장 비밀번호 스위치: true = 비밀번호 화면을 거쳐야 열림, false = 누구나 바로 열림(2026-12-10 민영 요청으로 끔).
+// 꺼져 있어도 처음 들어온 브라우저에 방문 쿠키를 자동으로 줘서 이용 기록은 계속 남긴다.
+export const CB_GATE = false;
 export const CB_PATH = '/edu/invention/example1/';
 export const ENTER_PATH = '/edu/enter/';
 const VC = 'wd_cb_visit';
