@@ -1,4 +1,4 @@
-// /edu/highschool (충남기계공고 AI 체험 연수 수업화면·게임) 선택형 비밀번호 잠금 (Cloudflare Pages Functions)
+// /edu/ai/meister_highschool (충남기계공고 AI 체험 연수 수업화면·게임) 선택형 비밀번호 잠금 (Cloudflare Pages Functions)
 // 비밀번호는 Cloudflare Pages 설정 > 환경 변수 AI4HS_PASSWORD 에 둔다. 코드에 쓰지 않는다(공개 저장소).
 // 변수가 없으면 비밀번호 없이 열되, 검색엔진 수집은 막는다(noindex). 변수를 넣으면 다음 배포부터 잠긴다.
 
@@ -62,7 +62,7 @@ export async function onRequest(context) {
         status: 303,
         headers: {
           location: url.pathname,
-          "set-cookie": `${COOKIE}=${want}; Path=/edu/highschool; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`,
+          "set-cookie": `${COOKIE}=${want}; Path=/edu/ai/meister_highschool; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`,
           "cache-control": "no-store"
         }
       });
