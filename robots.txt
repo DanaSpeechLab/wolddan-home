@@ -4,5 +4,6 @@ Disallow: /edu/invention/
 Disallow: /edu/invention/example1/
 Disallow: /edu/invention/tool-mockup/
 Disallow: /edu/login/
+Disallow: /edu/ai/meister_highschool/
 
 Sitemap: https://wolddan.com/sitemap.xml
