@@ -238,6 +238,7 @@ aside.notes{display:none}
 .chip-t{font:600 28px/1.2 var(--sans);letter-spacing:-.5px}
 .chip-ar{margin:6px 0 6px 36px;height:22px}
 
+.real{position:relative;border:1px solid var(--tick);overflow:hidden;background:#fff;cursor:zoom-in}.real img{width:100%;height:100%;object-fit:cover;object-position:top}.rtag{position:absolute;left:0;right:0;bottom:0;font:600 12.5px/1 var(--mono);color:var(--strong);background:rgba(14,14,17,.85);padding:5px 6px;text-align:center}
 #parse{font-size:30px}#parse .hseg{margin-bottom:26px}
 .chip.sm{padding:10px 14px;border-radius:10px;gap:10px}.chip.sm .chip-t{font-size:19px}
 .take{display:flex;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
@@ -467,7 +468,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <div class="t">STEP 1 🎤 AI한테 나를 인터뷰시키기</div>
   <div class="body">
     <div style="position:absolute;left:0;top:0;width:420px">
-      <div class="ph" data-src="../img/d-step1.jpg" data-cap="그림 자리 · AI에게 인터뷰 받는 도윤" style="width:420px;height:236px;"></div>
+      <div class="real" style="width:420px;height:236px;"><img class="zoom" src="../img/real-step1.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
       <div class="lab" style="margin:16px 0 8px">도윤의 답 (질문 5개 중 3개)</div>
       <div class="bub">Q. 시간 가는 줄 모르는 건? <b>기차 영상 보기</b></div>
       <div class="bub">Q. 최근에 뭘 고쳐 봤어? <b>체인 빠진 자전거</b></div>
@@ -477,12 +478,12 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="lab" style="margin-bottom:10px">도윤이 넣은 프롬프트</div>
       <div class="blk" style="font:500 19px/1.6 var(--sans);color:var(--strong);padding:18px 20px">너는 고등학생 진로 상담 선생님이야. 나는 고1인데 하고 싶은 일을 아직 몰라. 나한테 질문을 하나씩, 5개 해 줘. 내가 다 답하면 어울리는 직업 3개를 이유와 함께 추천해 줘.</div>
       <div class="lab" style="margin:22px 0 10px">🎯 맞혀 보기 · AI가 도윤에게 추천한 직업 3개는?</div>
-      <div class="opts jobs" id="jobs" style="flex-wrap:wrap"><button class="opt jb" data-ai="1">철도차량 정비원</button><button class="opt jb" data-ai="0">프로게이머</button><button class="opt jb" data-ai="1">설비 보전원</button><button class="opt jb" data-ai="0">바리스타</button><button class="opt jb" data-ai="1">게임 QA 테스터</button><button class="opt jb" data-ai="0">웹툰 작가</button></div>
+      <div class="opts jobs" id="jobs" style="flex-wrap:wrap"><button class="opt jb" data-ai="1">철도·차량 정비/설계</button><button class="opt jb" data-ai="0">프로게이머</button><button class="opt jb" data-ai="1">로봇·자동화 엔지니어</button><button class="opt jb" data-ai="0">바리스타</button><button class="opt jb" data-ai="1">게임 시스템 디자이너</button><button class="opt jb" data-ai="0">웹툰 작가</button></div>
       <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><button class="btn" id="jobs-rv">AI 추천 보기</button><span class="p sm rv" id="jobs-fb"><b>AI 추천도 후보일 뿐.</b> 고르는 건 도윤</span></div>
     </div>
   </div>
   
-  <aside class="notes">"꿈이 없으면 AI한테 뭘 물어야 할지도 모르죠. 그럴 땐 AI가 나한테 묻게 시키면 돼요." 프롬프트를 소리 내 읽는다. 도윤의 답 세 개를 보여 주고 학생들이 AI 추천 3개를 클릭해 맞혀 보게 한 뒤 'AI 추천 보기'. 예시 추천: 철도차량 정비원(기차+고치기), 설비 보전원(고치기, 혼자 집중), 게임 QA 테스터(게임+문제 찾기). "게임 QA는 도윤도 생각 못 했대요. AI는 이렇게 내가 몰랐던 후보를 던져 줘요. 그래도 고르는 건 나." 화면의 답은 수업용 예시. (7분)</aside>
+  <aside class="notes">"꿈이 없으면 AI한테 뭘 물어야 할지도 모르죠. 그럴 땐 AI가 나한테 묻게 시키면 돼요." 프롬프트를 소리 내 읽는다. 도윤의 답 세 개를 보여 주고 학생들이 AI 추천 3개를 클릭해 맞혀 보게 한 뒤 'AI 추천 보기'. 제미나이에 도윤의 답을 실제로 넣었더니 나온 추천(2026.12.19): 기계공학자·메카트로닉스(또는 철도·차량 정비 및 설계), 로봇·자동화 시스템 엔지니어, 게임 시스템 디자이너. 왼쪽 실제 화면을 클릭해 크게 보여 준다. "게임 시스템 디자이너는 도윤도 생각 못 했대요. AI는 이렇게 내가 몰랐던 후보를 던져 줘요. 그래도 고르는 건 나." (7분)</aside>
 </section>
 
 <section class="s" data-title="STEP 1 내 차례">
@@ -599,15 +600,15 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="lab">프롬프트 B</div>
       <div style="font:600 20px/1.5 var(--mono);color:var(--strong);margin:12px 0 18px;min-height:76px">너는 공기업 채용 담당자야. 나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어. 채용 절차와 지금부터 할 일을 학년별 표로 알려 줘.</div>
       <div class="blk sel1" id="duel-b" style="height:250px">
-        <div class="lab" style="margin-bottom:10px">AI 답 · 표</div>
-        <table class="mt"><tr><td>고1</td><td>기능사 필기 준비 · 내신 관리</td></tr><tr><td>고2</td><td>기능사 실기 · NCS 문제 맛보기</td></tr><tr><td>고3</td><td>학교장 추천 → 서류 → 필기 → 면접</td></tr></table>
+        <div class="lab" style="margin-bottom:10px">제미나이 실제 답 요약</div>
+        <table class="mt"><tr><td>고1</td><td>정비 직무 이해 · 기초 과목 · 생활기록부</td></tr><tr><td>고2</td><td>철도차량정비기능사 도전 · NCS 맛보기</td></tr><tr><td>고3</td><td>필기·면접 준비 · 공고 확인 후 지원</td></tr></table><div class="real" style="width:150px;height:70px;position:absolute;right:16px;top:14px"><img class="zoom" src="../img/real-step2.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
       </div>
     </div>
     <div style="position:absolute;left:0;top:420px;display:flex;align-items:center;gap:16px">
       <span class="p sm">오늘 바로 할 일이 보이는 답은 어느 쪽인가? <b>답 상자를 클릭</b></span><span class="p sm rv" id="duel-fb"></span>
     </div>
   </div>
-  <aside class="notes">학생이 A·B 답 상자 중 하나를 클릭하면 B가 강조된다. A는 대학 얘기부터 한다: AI가 도윤이 고1인지, 바로 취업하고 싶은지 모르니까. B에는 누가 답할지, 나는 누군지, 뭘 원하는지, 어떤 모양으로 받을지가 다 있다. 제미나이에 A·B를 실제로 넣어 보여 줘도 좋다. 화면의 답은 수업용 예시. (5분)</aside>
+  <aside class="notes">학생이 A·B 답 상자 중 하나를 클릭하면 B가 강조된다. A는 대학 얘기부터 한다: AI가 도윤이 고1인지, 바로 취업하고 싶은지 모르니까. B에는 누가 답할지, 나는 누군지, 뭘 원하는지, 어떤 모양으로 받을지가 다 있다. B 상자 오른쪽 위 작은 화면을 누르면 제미나이 실제 답(2026.12.19)이 크게 뜬다: 서류→필기(NCS·직무)→면접, 고2에 철도차량정비기능사 도전. A의 답은 수업용 예시. (5분)</aside>
 </section>
 
 <section class="s" data-title="프롬프트 구문 분석">
@@ -742,7 +743,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="tv" style="left:855px;top:95px;height:290px"></div>
       <div class="tn goal" style="left:880px;top:195px;width:246px"><b>코레일 지원</b><span>2028년 8월쯤</span></div>
     </div>
-    <div style="position:absolute;left:0;top:446px;display:flex;gap:10px;align-items:center"><button class="btn" data-reveal="#tb1">자격</button><button class="btn" data-reveal="#tb2">성적 · 추천</button><button class="btn" data-reveal="#tb3">필기</button></div>
+    <div style="position:absolute;left:0;top:446px;display:flex;gap:10px;align-items:center"><button class="btn" data-reveal="#tb1">자격</button><button class="btn" data-reveal="#tb2">성적 · 추천</button><button class="btn" data-reveal="#tb3">필기</button></div><div class="real" style="width:190px;height:60px;position:absolute;left:936px;top:440px"><img class="zoom" src="../img/real-step4.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
   </div>
   <div class="foot"><em>출처:</em> 한국산업인력공단 2027 국가기술자격 시행공고 · 한국철도공사 채용 공고 · 날짜는 매년 바뀌므로 공고에서 확인</div>
   <aside class="notes">버튼으로 갈래를 하나씩 연다. 오른쪽 목표에서 왼쪽으로 손가락으로 따라가며 설명. 보라 테두리 = 공식 날짜 확인, 점선 = 매년 공고에서 확인할 것. 한 방: "목표는 2028년인데, 첫 마감은 2주 뒤 1월 5일이에요." 근거: 2027 정기 기능사 1회 필기 접수 1.5~8, 시험 1.19~23(한국산업인력공단 2027 시행공고). 코레일 고졸 채용 절차: 학교장 추천 → 서류 → 필기(직업기초능력·철도법령) → 면접. 도윤의 기능사 종목은 학교에서 준비하는 학과 기능사로 말한다. (7분)</aside>

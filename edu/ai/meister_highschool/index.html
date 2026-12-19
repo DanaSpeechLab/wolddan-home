@@ -198,6 +198,7 @@ select.sel{width:100%;font:500 15.5px/1.3 var(--sans);color:var(--strong);backgr
 .loop7 span::before{content:counter(l)' ';font:600 12px/1 var(--mono);color:var(--vt)}
 .row2{display:grid;grid-template-columns:1fr 150px;gap:6px;margin-bottom:6px}.row2 input{width:100%;font:500 15px/1.3 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--tick);padding:9px;border-radius:4px;outline:none;min-width:0}.row2 input:focus{border-color:var(--v)}
 .todo7{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.todo7 span{font:500 15px/1.4 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:8px 10px}
+details.real{margin-top:10px;border:1px solid var(--tick);border-radius:4px;background:var(--bg)}details.real summary{cursor:pointer;padding:10px 12px;font:600 14.5px/1.3 var(--sans);color:var(--vt)}details.real img{border:0;border-radius:0 0 4px 4px}
 </style>
 </head>
 <body>
@@ -287,10 +288,11 @@ select.sel{width:100%;font:500 15.5px/1.3 var(--sans);color:var(--strong);backgr
   <div class="bub">싫은 건? <b>사람 많은 곳에서 말하기</b></div>
   <div class="lab">🎯 AI가 도윤에게 추천한 직업 3개를 맞혀 봐</div>
   <div id="jobs" class="jobs">
-    <button class="ch jb" data-ai="1">철도차량 정비원</button><button class="ch jb" data-ai="0">프로게이머</button><button class="ch jb" data-ai="1">설비 보전원</button><button class="ch jb" data-ai="0">바리스타</button><button class="ch jb" data-ai="1">게임 QA 테스터</button><button class="ch jb" data-ai="0">웹툰 작가</button>
+    <button class="ch jb" data-ai="1">철도·차량 정비/설계</button><button class="ch jb" data-ai="0">프로게이머</button><button class="ch jb" data-ai="1">로봇·자동화 엔지니어</button><button class="ch jb" data-ai="0">바리스타</button><button class="ch jb" data-ai="1">게임 시스템 디자이너</button><button class="ch jb" data-ai="0">웹툰 작가</button>
   </div>
   <button class="btn" id="jobs-rv">AI 추천 보기</button>
   <p class="fb" id="jobs-fb"></p>
+  <details class="real"><summary>👀 제미나이가 실제로 준 답 보기</summary><img class="pic" src="img/real-step1.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
 </section>
 
 <section class="c" data-n="8"><div class="hd"><span class="no">08</span><h2>🎤 내 차례 · 질문 5개에 답하고 후보 3개 받기</h2><span class="done-mark">완료</span></div>
@@ -345,6 +347,7 @@ select.sel{width:100%;font:500 15.5px/1.3 var(--sans);color:var(--strong);backgr
     <button class="ch" data-a="1" data-fb="<b>맞다.</b> 고1부터 고3까지 할 일이 표로 나온다. 다음 장에서 이 문장을 4칸으로 뜯어 본다."><span class="k">B</span>너는 공기업 채용 담당자야. 나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어. 채용 절차와 지금부터 할 일을 학년별 표로 알려 줘.</button>
     <p class="fb"></p>
   </div>
+  <details class="real"><summary>👀 B를 제미나이에 실제로 넣은 답 보기</summary><img class="pic" src="img/real-step2.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
 </section>
 
 <section class="c" data-n="12"><div class="hd"><span class="no">12</span><h2>🔬 도윤의 프롬프트, 4칸으로 뜯어 보기</h2><span class="done-mark">완료</span></div>
@@ -411,6 +414,7 @@ select.sel{width:100%;font:500 15.5px/1.3 var(--sans);color:var(--strong);backgr
 
 <section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>🚄 도윤의 진로 맵</h2><span class="done-mark">완료</span></div>
   <div class="merout" data-mer="doyun"></div>
+    <details class="real"><summary>👀 16장 문장을 제미나이에 실제로 넣은 답 보기</summary><img class="pic" src="img/real-step4.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
   <p class="note">보라 = 큐넷에서 확인한 날짜. 나머지는 매년 공고에서 확인할 것. 목표는 2028년인데 첫 마감은 2주 뒤 1월 5일.</p>
 </section>
 
@@ -698,7 +702,7 @@ $$('input[type=checkbox][data-save]').forEach(c=>{c.checked=!!store.get('chk-'+c
 /* 7장 직업 맞히기 */
 $$('#jobs .ch').forEach(b=>b.addEventListener('click',()=>{if(!$('#jobs').classList.contains('shown'))b.classList.toggle('mine')}));
 $('#jobs-rv').addEventListener('click',()=>{const box=$('#jobs');box.classList.add('shown');const hit=$$('.ch.mine',box).filter(b=>b.dataset.ai==='1').length;
-  $('#jobs-fb').innerHTML='3개 중 <b>'+hit+'개</b> 맞혔다. 게임 QA 테스터는 도윤도 생각 못 한 후보. <b>AI 추천도 후보일 뿐, 고르는 건 나.</b>'});
+  $('#jobs-fb').innerHTML='3개 중 <b>'+hit+'개</b> 맞혔다. 게임 시스템 디자이너는 도윤도 생각 못 한 후보. <b>AI 추천도 후보일 뿐, 고르는 건 나.</b>'});
 /* mermaid: 필요할 때만 불러온다 */
 let merP=null;
 function merLoad(){if(!merP)merP=new Promise((ok,no)=>{if(window.mermaid)return ok(window.mermaid);const sc=document.createElement('script');sc.src='lib/mermaid.min.js';sc.onload=()=>{window.mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',flowchart:{htmlLabels:false}});ok(window.mermaid)};sc.onerror=()=>{merP=null;no()};document.head.appendChild(sc)});return merP}
