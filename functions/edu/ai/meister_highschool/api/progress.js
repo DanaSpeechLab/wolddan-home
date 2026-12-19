@@ -1,23 +1,20 @@
-// 충남기계공고 AI 체험 연수 · 진행 현황판 API (Cloudflare Pages Functions + KV)
-// 학생: POST {seat, slide, status:'done'|'stuck'} / 선생님 현황판: GET, 해결 표시 POST status:'clear', 초기화 DELETE.
-// 저장: Pages 프로젝트에 KV 네임스페이스를 변수 이름 AI4HS_KV 로 연결해 둔다(대시보드 Settings > Bindings).
-// 키는 자리마다 하나(p:<room>:<seat>), 값은 메타데이터에 둔다. 이름은 받지 않고 3일 뒤 자동으로 지워진다.
-// PoC 기록: 자리마다 lg:<room>:<seat> 하나에 그 학생 화면의 누적 기록(장 이동·누른 곳·한 탭 반응)을 통째로 덮어쓴다.
-//   입력한 글자는 기록하지 않는다. 30일 뒤 자동 삭제. 현황판의 CSV 버튼(GET ?export=csv)으로 내려받는다.
+// 충남기계공고 AI 체험 연수 · 진행 현황판 API (Cloudflare Pages Functions + D1)
+// 저장: Pages 프로젝트에 D1 데이터베이스 ai4hs 를 변수 이름 AI4HS_DB 로 연결한다(설정 > 바인딩). 표 구조는 db/ai4hs.sql.
+// 회원 DB(Supabase)와 따로 둔다. 이름은 받지 않고 조·번호(seat = 조×10 + 번호)만 쓴다.
+// 학생: POST {seat, slide, cur, status:'done'|'stuck'|'view'} · PoC 기록 POST {seat, start, log}
+// 선생님 현황판: GET → 지금 상태 + 어려워요 기록 + 캘린더 단계 열림(cal), POST status:'clear'(해결), POST {gate:'cal', open}(캘린더 보너스 열기·닫기), DELETE(새 반), GET ?export=csv
+// 학생: GET ?gate=1 → {cal} 만 (캘린더 단계가 열렸는지). 열림 표시는 progress 의 seat 0 줄(slide 없음, cur 1=열림)에 둔다.
+// 밸런스 게임 투표(5장): 학생 POST {vote:'dp', seat, choice:0|1} · 수업자료 POST {vtimer:'dp', action:'start'|'reveal'|'reset'} · GET ?vote=dp → {now, dur, start, shown, a, b}
+//   타이머는 progress 의 seat 1 줄(cur 1=진행, 2=결과 공개, seen_at=시작 시각), 표는 seat 1000+조번호 줄(cur 1=A, 2=B). 이름 없음.
+// 수업자료 진도: 수업자료 POST {deck:'cur', no} → seat 2 줄(cur=장 번호). 학생 GET ?deck=1 → {no}. 학생 화면은 이 장보다 앞으로 못 간다.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
-const TTL = 60 * 60 * 24 * 3;
-const LOG_TTL = 60 * 60 * 24 * 30;
+const VOTE_SEC = 90;
 const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
 const roomOf = url => ((url.searchParams.get('room') || 'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32)) || 'cmh-1221';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-const noKV = () => json({ error: 'no_kv' }, 503);
-
-async function listAll(kv, prefix) {
-  const out = []; let cursor;
-  do { const r = await kv.list({ prefix, cursor }); out.push(...r.keys); cursor = r.list_complete ? null : r.cursor; } while (cursor);
-  return out;
-}
+const noDB = () => json({ error: 'no_db' }, 503);
+const iso = t => t ? new Date(t).toISOString() : null;
 
 function cleanLog(log) {
   if (!Array.isArray(log)) return null;
@@ -25,55 +22,123 @@ function cleanLog(log) {
     .filter(e => e && TYPES.has(e[1]));
 }
 
-async function exportCsv(kv, room) {
-  const keys = await listAll(kv, `lg:${room}:`);
-  const lines = ['room,seat,time_iso,ms_from_start,type,slide,target'];
-  for (const k of keys) {
-    const seat = k.name.split(':')[2];
-    const v = await kv.get(k.name, 'json');
-    if (!v || !Array.isArray(v.log)) continue;
-    for (const [t, type, slide, target] of v.log) {
-      lines.push([room, seat, new Date((v.start || 0) + t).toISOString(), t, type, slide, '"' + String(target).replace(/"/g, '""') + '"'].join(','));
+async function exportCsv(db, room) {
+  const { results } = await db.prepare('SELECT seat, start, log FROM logs WHERE room = ? ORDER BY seat').bind(room).all();
+  const lines = ['room,seat,group,member,time_iso,ms_from_start,type,slide,target'];
+  for (const r of results) {
+    let log; try { log = JSON.parse(r.log); } catch (e) { continue; }
+    for (const [t, type, slide, target] of log) {
+      lines.push([room, r.seat, Math.floor(r.seat / 10), r.seat % 10, new Date((r.start || 0) + t).toISOString(), t, type, slide, '"' + String(target).replace(/"/g, '""') + '"'].join(','));
     }
   }
   return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="ai4hs-${room}.csv"`, 'cache-control': 'no-store' } });
 }
 
 export async function onRequestGet({ request, env }) {
-  const kv = env.AI4HS_KV; if (!kv) return noKV();
-  const url = new URL(request.url);
-  const room = roomOf(url);
-  if (url.searchParams.get('export') === 'csv') return exportCsv(kv, room);
-  const keys = await listAll(kv, `p:${room}:`);
-  const rows = keys.map(k => ({ seat: +k.name.split(':')[2], ...(k.metadata || {}) })).filter(r => r.slide).sort((a, b) => a.seat - b.seat);
-  return json({ rows });
+  const db = env.AI4HS_DB; if (!db) return noDB();
+  const url = new URL(request.url), room = roomOf(url);
+  if (url.searchParams.get('export') === 'csv') return exportCsv(db, room);
+  if (url.searchParams.get('vote') === 'dp') {
+    const [t, v] = await db.batch([
+      db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 1').bind(room),
+      db.prepare("SELECT cur, COUNT(*) AS n FROM progress WHERE room = ? AND seat > 1000 AND status = 'vote' GROUP BY cur").bind(room),
+    ]);
+    const tr = t.results[0], cnt = k => (v.results.find(r => r.cur === k) || { n: 0 }).n;
+    return json({ now: Date.now(), dur: VOTE_SEC, start: tr && tr.seen_at || null, shown: !!(tr && tr.cur === 2), a: cnt(1), b: cnt(2) });
+  }
+  if (url.searchParams.get('deck')) {
+    const t = await db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 2').bind(room).first();
+    return json({ no: t ? t.cur : null, at: t ? t.seen_at : null });
+  }
+  if (url.searchParams.get('gate')) {
+    const g = await db.prepare('SELECT cur FROM progress WHERE room = ? AND seat = 0').bind(room).first();
+    return json({ cal: !!(g && g.cur === 1) });
+  }
+  const [p, s] = await db.batch([
+    db.prepare('SELECT seat, slide, cur, status, updated_at, seen_at FROM progress WHERE room = ? ORDER BY seat').bind(room),
+    db.prepare('SELECT seat, slide, t, done_t FROM stuck WHERE room = ? ORDER BY t').bind(room),
+  ]);
+  const st = {};
+  for (const e of s.results) (st[e.seat] = st[e.seat] || []).push(e.done_t ? [e.slide, e.t, e.done_t] : [e.slide, e.t]);
+  const gate = p.results.find(r => r.seat === 0);
+  const rows = p.results.filter(r => r.slide && r.seat !== 0).map(r => ({ seat: r.seat, slide: r.slide, cur: r.cur || r.slide, status: r.status, updated_at: iso(r.updated_at), seen_at: iso(r.seen_at), st: st[r.seat] || [] }));
+  return json({ rows, cal: !!(gate && gate.cur === 1) });
 }
 
 export async function onRequestPost({ request, env }) {
-  const kv = env.AI4HS_KV; if (!kv) return noKV();
+  const db = env.AI4HS_DB; if (!db) return noDB();
   let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
   const room = roomOf(new URL(request.url));
+  if (d.gate === 'cal') {
+    await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, 0, NULL, ?2, 'gate', ?3)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3`).bind(room, d.open ? 1 : 0, Date.now()).run();
+    return json({ ok: true, cal: !!d.open });
+  }
+  if (d.deck === 'cur') {
+    const no = parseInt(d.no, 10);
+    if (!(no >= 1 && no <= 40)) return json({ error: 'bad' }, 400);
+    await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 2, NULL, ?2, 'deck', ?3, ?3)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3, seen_at = ?3`).bind(room, no, Date.now()).run();
+    return json({ ok: true });
+  }
+  if (d.vtimer === 'dp') {
+    const now = Date.now();
+    if (d.action === 'start') await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 1, NULL, 1, 'vtimer', ?2, ?2)
+        ON CONFLICT(room, seat) DO UPDATE SET cur = 1, updated_at = ?2, seen_at = ?2`).bind(room, now).run();
+    else if (d.action === 'reveal') await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 1, NULL, 2, 'vtimer', ?2, NULL)
+        ON CONFLICT(room, seat) DO UPDATE SET cur = 2, updated_at = ?2`).bind(room, now).run();
+    else if (d.action === 'reset') await db.prepare('DELETE FROM progress WHERE room = ? AND (seat = 1 OR seat > 1000)').bind(room).run();
+    else return json({ error: 'bad' }, 400);
+    return json({ ok: true });
+  }
   const seat = parseInt(d.seat, 10);
-  if (!(seat >= 1 && seat <= 40)) return json({ error: 'bad' }, 400);
-  const jobs = [];
+  if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
+  const now = Date.now(), q = [];
+  if (d.vote === 'dp') {
+    const ch = parseInt(d.choice, 10);
+    if (ch !== 0 && ch !== 1) return json({ error: 'bad' }, 400);
+    const t = await db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 1').bind(room).first();
+    if (t && (t.cur === 2 || (t.seen_at && now > t.seen_at + (VOTE_SEC + 3) * 1000))) return json({ error: 'closed' }, 409);
+    await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, ?2, NULL, ?3, 'vote', ?4)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?3, updated_at = ?4`).bind(room, 1000 + seat, ch + 1, now).run();
+    return json({ ok: true });
+  }
   if (d.status != null) {
     const slide = parseInt(d.slide, 10), status = String(d.status);
-    if (!(slide >= 1 && slide <= 40) || !['done', 'stuck', 'clear'].includes(status)) return json({ error: 'bad' }, 400);
-    jobs.push(kv.put(`p:${room}:${seat}`, '', { metadata: { slide, status, updated_at: new Date().toISOString() }, expirationTtl: TTL }));
+    const cur = parseInt(d.cur ?? d.slide, 10);
+    if (!(slide >= 1 && slide <= 40) || !(cur >= 1 && cur <= 40) || !['done', 'stuck', 'clear', 'view'].includes(status)) return json({ error: 'bad' }, 400);
+    if (status === 'view') {
+      // 지금 보는 장만 바꾼다. 처음 보는 학생이면 줄을 만든다.
+      q.push(db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, ?2, ?3, ?3, 'view', ?4, ?4)
+        ON CONFLICT(room, seat) DO UPDATE SET cur = ?3, seen_at = ?4`).bind(room, seat, cur, now));
+    } else if (status === 'clear') {
+      q.push(db.prepare(`UPDATE progress SET status = 'clear', updated_at = ?3 WHERE room = ?1 AND seat = ?2`).bind(room, seat, now));
+      q.push(db.prepare(`UPDATE stuck SET done_t = ?3 WHERE room = ?1 AND seat = ?2 AND done_t IS NULL`).bind(room, seat, now));
+    } else {
+      q.push(db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
+        ON CONFLICT(room, seat) DO UPDATE SET slide = ?3, cur = ?4, status = ?5, updated_at = ?6, seen_at = ?6`).bind(room, seat, slide, cur, status, now));
+      if (status === 'stuck') q.push(db.prepare('INSERT INTO stuck (room, seat, slide, t) VALUES (?, ?, ?, ?)').bind(room, seat, slide, now));
+      else q.push(db.prepare('UPDATE stuck SET done_t = ?4 WHERE room = ?1 AND seat = ?2 AND done_t IS NULL AND slide <= ?3').bind(room, seat, slide, now));
+    }
   }
   const log = cleanLog(d.log);
   if (log && log.length) {
     const start = Math.max(0, Math.floor(+d.start || 0));
-    jobs.push(kv.put(`lg:${room}:${seat}`, JSON.stringify({ start, log }), { expirationTtl: LOG_TTL }));
+    q.push(db.prepare(`INSERT INTO logs (room, seat, start, log, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
+      ON CONFLICT(room, seat) DO UPDATE SET start = ?3, log = ?4, updated_at = ?5`).bind(room, seat, start, JSON.stringify(log), now));
   }
-  await Promise.all(jobs);
+  if (q.length) await db.batch(q);
   return json({ ok: true });
 }
 
 export async function onRequestDelete({ request, env }) {
-  const kv = env.AI4HS_KV; if (!kv) return noKV();
+  const db = env.AI4HS_DB; if (!db) return noDB();
   const room = roomOf(new URL(request.url));
-  const keys = await listAll(kv, `p:${room}:`);
-  await Promise.all(keys.map(k => kv.delete(k.name)));
+  // 새 반: 현황판(지금 상태·어려워요 기록)만 비운다. PoC 기록(logs)은 남긴다.
+  await db.batch([
+    db.prepare('DELETE FROM progress WHERE room = ?').bind(room),
+    db.prepare('DELETE FROM stuck WHERE room = ?').bind(room),
+    db.prepare('DELETE FROM logs WHERE updated_at < ?').bind(Date.now() - 30 * 24 * 3600 * 1000), // 30일 지난 기록 정리
+  ]);
   return json({ ok: true });
 }
