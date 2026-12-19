@@ -54,14 +54,20 @@ export async function onRequest(context) {
     return r;
   }
 
+  const url = new URL(request.url);
+  // 잠긴 상태에서 수업 기록 API는 화면 대신 401 JSON
+  if (url.pathname.includes("/api/")) {
+    return new Response(JSON.stringify({ error: "locked" }), { status: 401, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  }
+
   if (request.method === "POST") {
     const form = await request.formData();
     if ((form.get("pw") || "") === pw) {
-      const url = new URL(request.url);
+      // ?room= 같은 주소 뒤 값을 그대로 살려서 돌려보낸다
       return new Response(null, {
         status: 303,
         headers: {
-          location: url.pathname,
+          location: url.pathname + url.search,
           "set-cookie": `${COOKIE}=${want}; Path=/edu/ai/meister_highschool; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`,
           "cache-control": "no-store"
         }
