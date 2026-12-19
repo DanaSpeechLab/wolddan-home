@@ -2,7 +2,8 @@
 // 1) /edu/invention/insights/ : 행동 대시보드. 늘 허용 이메일(contact@wolddan.com) 로그인 필요.
 // 2) /edu/invention/example1/ : 클래스 브릿지. CB_GATE=true 면 입장 비밀번호(방문 쿠키) 또는 허용 이메일 로그인이 있어야 열리고,
 //    false 면 누구나 열린다(방문 쿠키는 자동으로 줘서 이용 기록은 남김).
-// 3) 나머지 : LOCK 이 true 일 때만 허용 이메일 로그인 필요(지금은 false).
+// 3) 나머지 : LOCK 이 true 일 때만 허용 이메일 로그인 필요.
+// LOCK 이 true 면 1)~3) 모두(클래스 브릿지 포함) 허용 이메일 로그인만 통과한다(2026-12-16 민영 요청).
 import { authed, readCookies, LOGIN_PATH, LOCK } from '../../_edu-auth.js';
 import { CB_PATH, CB_GATE, ENTER_PATH, visitToken, visitValid, rpc, visitCookie, uaKind } from '../../_cb-gate.js';
 
@@ -35,6 +36,11 @@ export async function onRequest({ request, next }) {
   const p = url.pathname;
 
   if (p.startsWith(INSIGHTS) || p === INSIGHTS.slice(0, -1)) {
+    const a = await adminCheck(request);
+    return a.user ? pass(next, a.setCookies) : redirect(url, LOGIN_PATH, a);
+  }
+
+  if (LOCK) {
     const a = await adminCheck(request);
     return a.user ? pass(next, a.setCookies) : redirect(url, LOGIN_PATH, a);
   }
