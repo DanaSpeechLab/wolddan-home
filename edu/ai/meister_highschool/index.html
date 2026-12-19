@@ -208,8 +208,8 @@ details.real{margin-top:10px;border:1px solid var(--tick);border-radius:4px;back
 #guide{position:absolute;z-index:60;display:flex;align-items:flex-end;gap:6px;pointer-events:none;transition:left .45s ease,top .45s ease;max-width:min(320px,90vw)}
 #guide.fx{position:fixed}
 #guide .gb{background:#17181C;color:#fff;font:700 14px/1.35 var(--sans,sans-serif);padding:7px 11px;border-radius:12px 12px 2px 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);word-break:keep-all}
-#guide .gm{width:56px;height:56px;flex:none;display:grid;place-items:center;font-size:30px;animation:bob 1.8s ease-in-out infinite}
-#guide .gm img{width:56px;height:56px;object-fit:contain}
+#guide .gm{width:auto;height:84px;flex:none;display:grid;place-items:center;font-size:30px;animation:bob 1.8s ease-in-out infinite}
+#guide .gm img{height:84px;width:auto;display:block}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.glow-next,#guide .gm{animation:none}#guide{transition:none}}
 /* 한 장씩 보기 */
@@ -310,7 +310,7 @@ main section.c.on{animation:slin .35s var(--ease)}
 .news a.link{display:block;padding:0;margin:0;background:none;border-radius:0;min-height:0}.news .pic{border-radius:10px}
 #jump button.ap{color:var(--strong)}
 .q1,#g4,#jobs,#g13,#bld,.calbtn{padding:8px;margin-left:-8px;margin-right:-8px;border-radius:18px}
-#guide{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:4px 0 10px;max-width:none;left:auto!important;top:auto!important;pointer-events:none}
+#guide{position:relative;z-index:1!important;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:4px 0 10px;max-width:none;left:auto!important;top:auto!important;pointer-events:none}
 #guide.fx{position:fixed;left:auto!important;right:14px;top:auto!important;bottom:84px;margin:0;z-index:7}
 #guide.pop{animation:gpop .35s var(--ease)}
 @keyframes gpop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -448,8 +448,8 @@ main{padding-bottom:64px}
   <div class="news">
     <figure class="fig" data-ph><a class="link" href="https://www.khan.co.kr/article/202512191156001" target="_blank" rel="noopener"><img class="pic" src="img/news-khan.jpg" alt="경향신문 2025.12.19 기사 제목 캡처" loading="lazy"></a><figcaption>경향신문 · 2025.12.19</figcaption></figure>
     <figure class="fig" data-ph><a class="link" href="https://www.kyeongin.com/article/1770995" target="_blank" rel="noopener"><img class="pic" src="img/news-kyeongin.jpg" alt="경인일보 2026.09.16 기사 제목 캡처" loading="lazy"></a><figcaption>경인일보 · 2026.09.16</figcaption></figure>
-    <figure class="fig"><img class="pic" src="img/ytn.jpg" alt="YTN 뉴스 화면: 교사 딥페이크 성착취물 만든 10대 징역 3년 선고" loading="lazy"><figcaption>YTN 뉴스 화면</figcaption></figure>
-    <figure class="fig"><img class="pic" src="img/court.jpg" style="object-position:top" alt="대법원 2024도17801 판결문 첫 장" loading="lazy"><figcaption>대법원 2024도17801 판결문</figcaption></figure>
+    <figure class="fig"><img class="pic" src="img/ytn.jpg" style="aspect-ratio:16/10!important;object-fit:cover!important" alt="YTN 뉴스 화면: 교사 딥페이크 성착취물 만든 10대 징역 3년 선고" loading="lazy"><figcaption>YTN 뉴스 화면</figcaption></figure>
+    <figure class="fig"><img class="pic" src="img/court-top.jpg" style="aspect-ratio:16/10!important;object-fit:cover!important;object-position:top" alt="대법원 2024도17801 판결문 첫 장" loading="lazy"><figcaption>대법원 2024도17801 판결문</figcaption></figure>
   </div>
   <div class="lab">AI 쓸 때 약속</div>
   <ol class="st"><li><b>표시하기</b> · AI로 만든 건 ‘AI 생성물’이라고 적기</li><li><b>허락받기</b> · 남의 얼굴·목소리는 허락 없이 안 쓰기</li><li><b>책임지기</b> · 올린 사람이 책임지는 거야</li></ol>
@@ -810,7 +810,7 @@ $$('[data-shot]').forEach(box=>{
 /* 카드 밖에서 Ctrl+V 해도 지금 장의 올리기 칸으로 */
 document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('[data-shot],input,textarea'))return;const box=cards[cur-1]&&$('[data-shot]',cards[cur-1]);if(!box)return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();upShot(box,it.getAsFile())}});
 /* 도윤 그림: 아직 없는 그림은 숨긴다 */
-$$('figure[data-ph] img').forEach(im=>{const hide=()=>im.closest('figure').style.display='none';if(im.complete&&!im.naturalWidth)hide();im.addEventListener('error',hide)});
+$$('figure[data-ph] img').forEach(im=>{const hide=()=>im.closest('figure').style.display='none';im.addEventListener('error',hide)});
 /* 체크 칸은 체크 상태로 저장 */
 $$('input[type=checkbox][data-save]').forEach(c=>{c.checked=!!store.get('chk-'+c.dataset.save,false);c.addEventListener('change',()=>store.set('chk-'+c.dataset.save,c.checked))});
 /* 7장 직업 맞히기 */
@@ -869,7 +869,11 @@ const mark=e=>{const t=e.target.closest&&e.target.closest(SEL);if(!t)return;cons
 ['click','input','change','paste'].forEach(ev=>document.addEventListener(ev,mark,true));
 const g=document.createElement('div');g.id='guide';g.setAttribute('aria-live','polite');g.innerHTML='<span class="gb"></span><span class="gm"><img alt="" hidden><i>🧑‍🔧</i></span>';
 const gi=$('img',g),gEm=$('i',g);let pose='';
-function setPose(k){if(k===pose)return;pose=k;const t=new Image();t.onload=()=>{gi.src=t.src;gi.hidden=false;gEm.style.display='none'};t.onerror=()=>{gi.hidden=true;gEm.style.display=''};t.src='img/mascot-'+k+'.png'}
+let blinkSrc='';
+function setPose(k){if(k===pose)return;pose=k;blinkSrc='';const t=new Image();t.onload=()=>{gi.src=t.src;gi.hidden=false;gEm.style.display='none'};t.onerror=()=>{gi.hidden=true;gEm.style.display=''};t.src='img/mascot-'+k+'.png';
+  const bl=new Image();bl.onload=()=>{if(pose===k)blinkSrc=bl.src};bl.src='img/mascot-'+k+'-blink.png'}
+/* 눈 깜빡임: 2.5~6초마다 0.14초, 움직임 줄이기 설정이면 안 함 */
+(function blink(){setTimeout(()=>{if(blinkSrc&&!gi.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const o=gi.src;gi.src=blinkSrc;setTimeout(()=>{if(gi.src===blinkSrc)gi.src=o},140)}blink()},2500+Math.random()*3500)})();
 let last=null,lastSay='';
 function paint(){
   const c=cards.find(x=>+x.dataset.n===cur);if(!c)return;
