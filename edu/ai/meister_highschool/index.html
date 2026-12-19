@@ -379,6 +379,12 @@ main{padding-bottom:64px}
 .endq .qt-p{width:88px;height:88px;margin-bottom:14px}
 .endq .qt-q{font-size:clamp(20px,3.4vw,28px);margin:16px 0 10px}
 .rule11{background:#FFF7E6;border-radius:14px;padding:12px 14px;font:500 15px/1.6 var(--sans);margin:12px 0 4px;word-break:keep-all}.rule11 small{display:block;color:#6E6E73;font-size:12px;margin-top:4px}
+.mailbox{margin-top:18px;background:#F2F7FF;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.mailbox>b{font:700 17px/1.3 var(--sans)}.mailbox>span{font:500 14px/1.5 var(--sans);color:#3A3A3C}
+.mailbtn{display:flex;flex-wrap:wrap;gap:8px}.mailbtn .cp{text-decoration:none}
+.mailbtn .ghost{background:#fff;color:#0071E3;border:1px solid rgba(0,113,227,.35)}
+.mailpre{white-space:pre-wrap;font:500 12.5px/1.55 var(--sans);color:#3A3A3C;background:#fff;border-radius:10px;padding:10px 12px;max-height:150px;overflow:auto;margin:0}
+.rule11 small a{color:#0071E3}
 /* 프롬프트 4칸 색 */
 .p4{font:500 16px/1.75 var(--sans);background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:14px 16px;word-break:keep-all}
 .p4 span{border-radius:6px;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -683,7 +689,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 2</span><span class="stt">파고들기</span><span class="se">🔍</span></div>
   <p class="todo">배달 앱 요청사항에 "맛있는 거 주세요"만 쓰면 사장님은 뭘 보낼까? AI도 똑같아. 엄청 똑똑한데 눈치가 없어서, 대충 물으면 대충 답해. 블록 4개를 하나씩 켜 보면서 답이 어떻게 바뀌나 봐.</p>
   <div class="sim"></div>
-  <p class="rule11">✍️ 발표문·지원서처럼 <b>글을 써야 하는 일이면 초안은 내가 먼저</b> 쓰고, AI한테는 다듬기만 시켜. AI가 혼자 쓴 글은 내 저작물로 인정받기 어려워.<small>문화체육관광부 「생성형 AI 저작권 안내서」(2023.12)</small></p>
+  <p class="rule11">✍️ 발표문·지원서처럼 <b>글을 써야 하는 일이면 초안은 내가 먼저</b> 쓰고, AI한테는 다듬기만 시켜. AI가 혼자 쓴 글은 내 저작물로 인정받기 어려워.<small><a href="https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253" target="_blank" rel="noopener">문화체육관광부·한국저작권위원회 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」(2025.6) ↗</a></small></p>
   <p class="note">AI 답은 수업용 예시야. 진짜 AI는 물을 때마다 답이 조금씩 달라.</p>
 </section>
 
@@ -862,6 +868,12 @@ body:not(.cal-open) section.c.bn{display:none!important}
   </div>
   <p class="note">빠진 게 있으면 그 장으로 가서 마저 하고 와도 돼. 다 체크했으면 오늘 끝! 🎉</p>
   <p class="note">오늘 적은 건 이 노트북 브라우저에만 저장돼. 활동지에도 옮겨 적었는지 마지막으로 확인!</p>
+  <div class="mailbox">
+    <b>📧 오늘 한 것, 내 메일로 보내 두기</b>
+    <span>누르면 내 메일 쓰기 창이 열려. 받는 사람에 내 주소를 넣고 보내면 끝. 선생님한테는 안 가.</span>
+    <div class="mailbtn"><a class="cp" id="mail-gm" target="_blank" rel="noopener">📧 Gmail로 보내기</a><a class="cp ghost" id="mail-app">메일 앱으로 열기</a><button class="cp ghost" data-copy-from="#mail-body">내용 복사</button></div>
+    <pre id="mail-body" class="mailpre"></pre>
+  </div>
   <div class="endq">
     <img class="qt-p" src="img/toffler-evans.jpg" alt="앨빈 토플러">
     <div class="qt-k">🏁 마지막 한 문장</div>
@@ -1091,6 +1103,21 @@ const merSeen=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)
 $$('[data-mer="doyun"]').forEach(x=>merSeen.observe(x));
 /* 캘린더: 구글 캘린더 링크와 .ics (서버로 보내지 않음) */
 const sv=k=>(store.get('in-'+k,'')||'').trim();
+/* 25장 내 메일로 보내기 (서버로 보내지 않음, 내 메일 쓰기 창만 연다) */
+(function(){const gm=$('#mail-gm');if(!gm)return;
+function bodyText(){const L=[],add=(k,lab)=>{const v=sv(k);if(v)L.push(lab+v)};
+ L.push('오늘(2026년 12월 21일) AI 진로 맵 수업에서 내가 만든 것','');
+ add('job','⭐ 마음 가는 후보: ');add('goal','🏁 내 목표: ');add('ai-said','🔎 AI가 말한 것: ');add('checked','✅ 공식 누리집에서 확인한 것: ');add('planb','🔀 Plan B: ');add('next-dl','⏰ 내 다음 마감: ');add('week1','✅ 이번 주에 꼭 할 일: ');
+ for(let i=1;i<=4;i++){const g=sv('g'+i),d=sv('d'+i);if(g)L.push('📅 소목표 '+i+': '+g+(d?' ('+d+')':''))}
+ L.push('🗺️ 진로 맵 그림은 캡처 파일을 이 메일에 직접 붙여 넣기','',
+ '오늘 배운 AI 쓰는 법','1. 프롬프트는 4칸: 역할 · 상황 · 지시 · 형식','2. 한 번에 안 맞으면 이어서 묻기 ("더 쉽게", "2번만 자세히")','3. AI가 준 날짜·조건은 공식 누리집에서 확인',' 큐넷 https://www.q-net.or.kr · 고용24 https://www.work24.go.kr · 커리어넷 https://www.career.go.kr','4. 글은 초안을 내가 먼저 쓰고, AI는 다듬기만','',
+ '저작권 안내','AI가 혼자 만든 결과물은 저작물로 인정받기 어렵고, 내가 창작적으로 기여한 부분만 인정돼.','「생성형 인공지능 활용 저작물의 저작권 등록 안내서」(문화체육관광부·한국저작권위원회, 2025.6)','https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253','',
+ '수업 화면 다시 보기: https://wolddan.com/edu/ai/meister_highschool/');return L.join('\n')}
+const SUB='[AI 진로 맵 수업] 오늘 내가 만든 것 · 2026.12.21';
+function upd(){const b=bodyText();$('#mail-body').textContent=b;gm.href='https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent(SUB)+'&body='+encodeURIComponent(b);$('#mail-app').href='mailto:?subject='+encodeURIComponent(SUB)+'&body='+encodeURIComponent(b)}
+upd();document.addEventListener('input',e=>{if(e.target.matches('[data-save]'))setTimeout(upd,50)});
+const sec=gm.closest('section.c');new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});})();
+
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const DAYS=['SU','MO','TU','WE','TH','FR','SA'];
