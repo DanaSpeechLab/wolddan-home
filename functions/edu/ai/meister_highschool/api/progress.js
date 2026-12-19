@@ -7,6 +7,7 @@
 // 밸런스 게임 투표(5장): 학생 POST {vote:'dp', seat, choice:0|1} · 수업자료 POST {vtimer:'dp', action:'start'|'reveal'|'reset'} · GET ?vote=dp → {now, dur, start, shown, a, b}
 //   타이머는 progress 의 seat 1 줄(cur 1=진행, 2=결과 공개, seen_at=시작 시각), 표는 seat 1000+조번호 줄(cur 1=A, 2=B). 이름 없음.
 // 수업자료 진도: 수업자료 POST {deck:'cur', no} → seat 2 줄(cur=장 번호). 학생 GET ?deck=1 → {no}. 학생 화면은 이 장보다 앞으로 못 간다.
+// 고르기 결과(4·9·12·15장): 학생 POST {poll:1~9, seat, picks:[보기 번호]} → seat 2000+poll×100+조번호 줄(cur=고른 보기 비트). 수업자료 GET ?poll=k → {n, c:[보기별 인원]}. 이름 없음.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
 const VOTE_SEC = 90;
@@ -45,6 +46,16 @@ export async function onRequestGet({ request, env }) {
     ]);
     const tr = t.results[0], cnt = k => (v.results.find(r => r.cur === k) || { n: 0 }).n;
     return json({ now: Date.now(), dur: VOTE_SEC, start: tr && tr.seen_at || null, shown: !!(tr && tr.cur === 2), a: cnt(1), b: cnt(2) });
+  }
+  if (url.searchParams.get('poll')) {
+    const k = parseInt(url.searchParams.get('poll'), 10);
+    if (!(k >= 1 && k <= 9)) return json({ error: 'bad' }, 400);
+    const base = 2000 + k * 100;
+    const { results } = await db.prepare("SELECT cur FROM progress WHERE room = ? AND seat > ? AND seat < ? AND status = 'poll'").bind(room, base, base + 100).all();
+    const c = [0, 0, 0, 0, 0, 0, 0, 0];
+    let n = 0;
+    for (const r of results) { if (!r.cur) continue; n++; for (let i = 0; i < 8; i++) if (r.cur & (1 << i)) c[i]++; }
+    return json({ n, c });
   }
   if (url.searchParams.get('deck')) {
     const t = await db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 2').bind(room).first();
@@ -87,13 +98,24 @@ export async function onRequestPost({ request, env }) {
         ON CONFLICT(room, seat) DO UPDATE SET cur = 1, updated_at = ?2, seen_at = ?2`).bind(room, now).run();
     else if (d.action === 'reveal') await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 1, NULL, 2, 'vtimer', ?2, NULL)
         ON CONFLICT(room, seat) DO UPDATE SET cur = 2, updated_at = ?2`).bind(room, now).run();
-    else if (d.action === 'reset') await db.prepare('DELETE FROM progress WHERE room = ? AND (seat = 1 OR seat > 1000)').bind(room).run();
+    else if (d.action === 'reset') await db.prepare('DELETE FROM progress WHERE room = ? AND (seat = 1 OR (seat > 1000 AND seat < 2000))').bind(room).run();
     else return json({ error: 'bad' }, 400);
     return json({ ok: true });
   }
   const seat = parseInt(d.seat, 10);
   if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
   const now = Date.now(), q = [];
+  if (d.poll != null) {
+    const k = parseInt(d.poll, 10);
+    if (!(k >= 1 && k <= 9) || !Array.isArray(d.picks)) return json({ error: 'bad' }, 400);
+    let mask = 0;
+    for (const x of d.picks.slice(0, 8)) { const i = parseInt(x, 10); if (i >= 0 && i < 8) mask |= 1 << i; }
+    const ps = 2000 + k * 100 + seat;
+    if (!mask) await db.prepare('DELETE FROM progress WHERE room = ? AND seat = ?').bind(room, ps).run();
+    else await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, ?2, NULL, ?3, 'poll', ?4)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?3, updated_at = ?4`).bind(room, ps, mask, now).run();
+    return json({ ok: true });
+  }
   if (d.vote === 'dp') {
     const ch = parseInt(d.choice, 10);
     if (ch !== 0 && ch !== 1) return json({ error: 'bad' }, 400);

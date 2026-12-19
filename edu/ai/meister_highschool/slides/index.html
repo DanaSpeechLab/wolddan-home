@@ -414,6 +414,31 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
 .sim-an b{color:inherit}
 .retry{background:#12301D;border:1px solid #1F7A3A;border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.retry b{width:100%;font:600 17px/1.3 var(--sans);color:#6EE7A0}.retry span{font:500 16px/1.3 var(--sans);color:var(--strong);background:#1B1B20;border-radius:999px;padding:6px 12px}
 .oxm{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;font:800 .95em/1 var(--sans,sans-serif);margin-right:8px;vertical-align:middle}.oxm.ok{border:4px solid #22c55e;width:1.1em;height:1.1em;margin-right:12px}.oxm.no{color:#ef4444;border:3px solid transparent;font-size:1.3em;width:1.2em;margin-right:8px}.line-ai{padding-top:9px!important;padding-bottom:9px!important}
+
+/* 우리 반 선택 막대 */
+.pn{font:600 15px/1 var(--mono);color:var(--vt)}
+[data-popt]{position:relative}
+.pb{display:none}.pshow .pb{display:flex}
+.pb{align-items:center;gap:10px;font:700 15px/1 var(--mono);color:var(--strong)}
+.pb i{flex:1;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;display:block}
+.pb i b{display:block;height:100%;width:0;background:var(--v);border-radius:5px;transition:width .6s}
+.pb em{font-style:normal;min-width:84px;text-align:right}
+.blk[data-popt] .pb{position:absolute;left:20px;right:20px;bottom:12px;z-index:2}
+.opt[data-popt]{flex-direction:column;align-items:stretch}.opt[data-popt] .pb{margin-top:8px;font-size:13px}.opt[data-popt] .pb em{min-width:60px}
+.line-ai[data-popt] .pb{position:absolute;right:0;top:10px;width:170px;font-size:13px}.line-ai[data-popt] .pb em{min-width:64px}.line-ai[data-popt] .pb{background:var(--bg,#0E0E11);padding:2px 0 2px 10px}
+.pbtn,.pn,#jobs-rv{white-space:nowrap;flex:none}
+.pshow .ptop{outline:2px solid var(--v);outline-offset:2px}
+.pshow .ptop .pb b{background:var(--vt)}
+
+.p4d span{border-radius:5px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.p4d i{font:700 12px/1 var(--sans);font-style:normal;margin-right:6px;padding:3px 7px;border-radius:999px;color:#0E0E11;vertical-align:2px}
+.p4d .b-r{background:rgba(244,114,182,.18)}.p4d .b-r i{background:#F472B6}
+.p4d .b-c{background:rgba(56,189,248,.18)}.p4d .b-c i{background:#38BDF8}
+.p4d .b-t{background:rgba(251,191,36,.18)}.p4d .b-t i{background:#FBBF24}
+.p4d .b-f{background:rgba(74,222,128,.18)}.p4d .b-f i{background:#4ADE80}
+.sim-ptxt{font-size:15px;line-height:1.7}
+.rule11d{position:absolute;left:0;right:0;top:-58px;font:500 17px/1.4 var(--sans);color:var(--strong);border-left:3px solid #FBBF24;padding:4px 0 4px 14px;background:var(--bg)}
+.rule11d span{font:500 13px/1 var(--mono);color:var(--muted);margin-left:10px}
 </style>
 </head>
 <body>
@@ -507,20 +532,20 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <div class="k">§01 / 5교시 · 워밍업 · 글</div><div class="dl">SHEET 04 / 27</div>
   <div class="t">AI가 쓴 글 고르기 🕵️</div>
   <div class="body">
-    <div class="blk sel" data-pair="1" style="position:absolute;left:0;top:0;width:548px;height:190px">
+    <div class="blk sel" data-popt data-pair="1" style="position:absolute;left:0;top:0;width:548px;height:182px">
       <div style="display:flex;justify-content:space-between"><span class="lab">글 A</span><span class="verdict ai rv w-tag">AI</span></div>
       <div class="p sm" style="color:var(--strong);margin-top:10px">체육대회 계주 마지막 바퀴에서 신발 벗겨짐ㅋㅋ 그냥 양말로 뛰었는데 우리 반 2등함. 발바닥 아직도 얼얼</div></div>
-    <div class="blk sel" data-pair="1" style="position:absolute;left:578px;top:0;width:548px;height:190px">
+    <div class="blk sel" data-popt data-pair="1" style="position:absolute;left:578px;top:0;width:548px;height:182px">
       <div style="display:flex;justify-content:space-between"><span class="lab">글 B</span><span class="verdict ai rv w-tag">AI</span></div>
       <div class="p sm" style="color:var(--strong);margin-top:10px">체육대회는 친구들과 협동의 가치를 배울 수 있는 뜻깊은 시간이었습니다. 앞으로도 서로를 배려하며 함께 성장하는 학생이 되겠습니다.</div></div>
-    <div class="blk sel" data-pair="2" style="position:absolute;left:0;top:212px;width:548px;height:170px">
+    <div class="blk sel" data-popt data-pair="2" style="position:absolute;left:0;top:198px;width:548px;height:196px">
       <div style="display:flex;justify-content:space-between"><span class="lab">글 C</span><span class="verdict ai rv w-tag">AI</span></div>
       <div class="p sm" style="color:var(--strong);margin-top:10px">오늘 점심으로는 영양 균형을 고려한 비빔밥을 추천합니다. 다양한 채소와 단백질로 오후 수업에 필요한 에너지를 얻을 수 있습니다.</div></div>
-    <div class="blk sel" data-pair="2" style="position:absolute;left:578px;top:212px;width:548px;height:170px">
+    <div class="blk sel" data-popt data-pair="2" style="position:absolute;left:578px;top:198px;width:548px;height:196px">
       <div style="display:flex;justify-content:space-between"><span class="lab">글 D</span><span class="verdict ai rv w-tag">AI</span></div>
       <div class="p sm" style="color:var(--strong);margin-top:10px">학교 앞 분식집 라볶이 ㄱㄱ 2인분 시키면 튀김 하나 서비스 줌. 5교시 체육이면 많이 먹지 마셈 졸림</div></div>
-    <div style="position:absolute;left:0;top:402px;display:flex;gap:22px;align-items:center;width:1126px">
-      <button class="btn" data-reveal=".w-tag,#w-clue">결과 보기</button>
+    <div data-poll="1" style="display:contents"></div><div style="position:absolute;left:0;top:412px;display:flex;gap:22px;align-items:center;width:1126px">
+      <button class="btn pbtn" data-poll-show="1">📊 우리 반 선택</button><span class="pn" data-poll-n="1"></span><button class="btn" data-reveal=".w-tag,#w-clue">결과 보기</button>
       <div class="rv" id="w-clue" style="border-left:1.5px solid var(--v);padding:4px 0 4px 16px;flex:1">
         <div style="font:600 21px/1.35 var(--sans);color:var(--strong)">네 편 모두 AI가 썼다</div>
         <div class="p sm">A와 D는 고등학생 말투를 흉내 내라고 시킨 글이다. 말투만 보고는 가려낼 수 없다.</div>
@@ -695,15 +720,15 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="bub">Q. 싫은 건? <b>사람 많은 곳에서 말하기</b></div>
     </div>
     <div style="position:absolute;left:470px;top:0;width:656px">
-      <div class="lab" style="margin-bottom:10px">도윤이 넣은 프롬프트</div>
-      <div class="blk" style="font:500 19px/1.6 var(--sans);color:var(--strong);padding:18px 20px">너는 고등학생 진로 상담 선생님이야. 나는 고1인데 하고 싶은 일을 아직 몰라. 나한테 질문을 하나씩, 5개 해 줘. 내가 다 답하면 어울리는 직업 3개를 이유와 함께 추천해 줘.</div>
+      <div class="lab" style="margin-bottom:10px">도윤이 넣은 프롬프트 · ✍️ 4칸으로 쓴다</div>
+      <div class="blk p4d" style="font:500 18px/1.75 var(--sans);color:var(--strong);padding:14px 18px"><span class="b-r"><i>🎭 역할</i>너는 고등학생 진로 상담 선생님이야.</span> <span class="b-c"><i>📍 상황</i>나는 고1인데 하고 싶은 일을 아직 몰라.</span> <span class="b-t"><i>🎯 지시</i>나한테 질문을 하나씩, 5개 해 줘. 내가 다 답하면 어울리는 직업 3개를 추천해 줘.</span> <span class="b-f"><i>📐 형식</i>직업마다 이유를 한 줄씩.</span></div>
       <div class="lab" style="margin:22px 0 10px">🎯 맞혀 보기 · AI가 도윤에게 추천한 직업 3개는?</div>
-      <div class="opts jobs" id="jobs" style="flex-wrap:wrap"><button class="opt jb" data-ai="1">철도·차량 정비/설계</button><button class="opt jb" data-ai="0">프로게이머</button><button class="opt jb" data-ai="1">로봇·자동화 엔지니어</button><button class="opt jb" data-ai="0">바리스타</button><button class="opt jb" data-ai="1">게임 시스템 디자이너</button><button class="opt jb" data-ai="0">웹툰 작가</button></div>
-      <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><button class="btn" id="jobs-rv">AI 추천 보기</button><span class="p sm rv" id="jobs-fb"><b>AI 추천도 후보일 뿐.</b> 고르는 건 도윤</span></div>
+      <div class="opts jobs" id="jobs" data-poll="2" style="flex-wrap:wrap"><button class="opt jb" data-popt data-ai="1">철도·차량 정비/설계</button><button class="opt jb" data-popt data-ai="0">프로게이머</button><button class="opt jb" data-popt data-ai="1">로봇·자동화 엔지니어</button><button class="opt jb" data-popt data-ai="0">바리스타</button><button class="opt jb" data-popt data-ai="1">게임 시스템 디자이너</button><button class="opt jb" data-popt data-ai="0">웹툰 작가</button></div>
+      <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><button class="btn pbtn" data-poll-show="2">📊 우리 반 선택</button><span class="pn" data-poll-n="2"></span><button class="btn" id="jobs-rv">AI 추천 보기</button><span class="p sm rv" id="jobs-fb"><b>AI 추천도 후보일 뿐.</b> 고르는 건 도윤</span></div>
     </div>
   </div>
   
-  <aside class="notes">"꿈이 없으면 AI한테 뭘 물어야 할지도 모르죠. 그럴 땐 AI가 나한테 묻게 시키면 돼요." 프롬프트를 소리 내 읽는다. 도윤의 답 세 개를 보여 주고 학생들이 AI 추천 3개를 클릭해 맞혀 보게 한 뒤 'AI 추천 보기'. 제미나이에 도윤의 답을 실제로 넣었더니 나온 추천(2026.12.19): 기계공학자·메카트로닉스(또는 철도·차량 정비 및 설계), 로봇·자동화 시스템 엔지니어, 게임 시스템 디자이너. 왼쪽 실제 화면을 클릭해 크게 보여 준다. "게임 시스템 디자이너는 도윤도 생각 못 했대요. AI는 이렇게 내가 몰랐던 후보를 던져 줘요. 그래도 고르는 건 나." (7분)</aside>
+  <aside class="notes">"꿈이 없으면 AI한테 뭘 물어야 할지도 모르죠. 그럴 땐 AI가 나한테 묻게 시키면 돼요." 먼저 쓰는 법: 프롬프트는 4칸이다. 색 칸을 하나씩 짚으며 읽는다. 역할(누구처럼 답할까) · 상황(나는 어떤 상태) · 지시(뭘 해 줄까) · 형식(어떤 모양으로). 다음 장에서 학생이 이 4칸을 자기 말로 채운다. 2교시 블록 조립기에서 칸 하나씩 빼 보며 왜 필요한지 다시 본다. 도윤의 답 세 개를 보여 주고 학생들이 AI 추천 3개를 클릭해 맞혀 보게 한 뒤 'AI 추천 보기'. 제미나이에 도윤의 답을 실제로 넣었더니 나온 추천(2026.12.19): 기계공학자·메카트로닉스(또는 철도·차량 정비 및 설계), 로봇·자동화 시스템 엔지니어, 게임 시스템 디자이너. 왼쪽 실제 화면을 클릭해 크게 보여 준다. "게임 시스템 디자이너는 도윤도 생각 못 했대요. AI는 이렇게 내가 몰랐던 후보를 던져 줘요. 그래도 고르는 건 나." (7분)</aside>
 </section>
 
 <section class="s" data-no="10" data-tot="27" data-title="STEP 1 내 차례">
@@ -713,7 +738,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <div class="t">내 차례 🎤 질문 5개에 답하고 후보 3개 받기</div>
   <div class="body">
     <table class="tt" style="position:absolute;left:0;top:0;width:600px">
-      <tr><td class="no">01</td><td>학생 화면에서 프롬프트 <b>복사</b> → 제미나이 창에 붙여 넣기</td></tr>
+      <tr><td class="no">01</td><td>학생 화면 4칸을 <b>내 말로</b> 채우기 → 합쳐서 제미나이에 붙여 넣기</td></tr>
       <tr><td class="no">02</td><td>질문에 하나씩 답하기 · "몰라"도 답</td></tr>
       <tr class="hl"><td class="no">03</td><td>조원 한 명이 "너는 ○○ 잘하더라" 한마디 → 6번째 답으로 넣기</td></tr>
       <tr><td class="no">04</td><td>후보 3개 받기 → 마음 가는 1개에 ⭐</td></tr>
@@ -729,7 +754,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
     </div>
   </div>
   
-  <aside class="notes">학생 화면 10장의 복사 버튼으로 프롬프트를 붙인다. 조원끼리 "너는 이거 잘하더라" 한마디씩 해 주게 한다(장점만, 놀리기 금지). 오른쪽 예시는 기계 쪽이 아니어도 된다는 신호. 다 한 학생은 결과를 캡처해 학생 화면에 올린다(선생님만 봄). 현황판에서 ✋ 뜨는 조부터 순회. 끝나면 쉬는 시간. (12분)</aside>
+  <aside class="notes">학생은 학생 화면 10장에서 9장의 4칸(역할·상황·지시·형식)을 자기 말로 채워 합친다. 비운 칸은 회색 예시가 들어가지만, 상황 칸만큼은 자기 얘기로 바꾸게 한다. 조원끼리 "너는 이거 잘하더라" 한마디씩 해 주게 한다(장점만, 놀리기 금지). 오른쪽 예시는 기계 쪽이 아니어도 된다는 신호. 다 한 학생은 결과를 캡처해 학생 화면에 올린다(선생님만 봄). 현황판에서 ✋ 뜨는 조부터 순회. 끝나면 쉬는 시간. (12분)</aside>
 </section>
 
 <section class="s" data-no="10+" data-tot="27" data-title="한 문장 · 아인슈타인">
@@ -755,9 +780,10 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <div class="t">AI는 눈치 없는 신입 알바생 🧱 블록 4개로 조립하기</div>
   <div class="body">
     <div class="sim"></div>
+    <div class="rule11d">✍️ 글을 써야 하는 일이면 <b>초안은 내가 먼저</b>, AI는 다듬기만. AI가 혼자 쓴 글은 내 저작물로 인정받기 어렵다. <span>문화체육관광부 「생성형 AI 저작권 안내서」(2023.12)</span></div>
   </div>
   
-  <aside class="notes">2교시 시작. 먼저 묻는다: "배달 앱 요청사항에 맛있는 거 주세요라고만 쓰면 사장님이 뭘 보낼까요?" 몇 명 대답 듣기. "AI는 엄청 똑똑한데 눈치 없는 신입 알바생이에요. 대충 물으면 대충 답해요." 어려운 말(프롬프트 엔지니어링) 대신 블록 조립이라고만 한다. 탭 3개(자격증·발표·알바) 중 하나를 골라 블록을 하나씩 켠다. 지시만 빼 보면 AI가 뭘 해 드릴까요 하고 되묻는다: 제일 중요한 블록이 지시라는 걸 보여 주는 장면. 4개 다 켜면 바로 쓸 수 있는 답. 학생도 자기 화면 같은 장에서 직접 눌러 본다. 답은 수업용 예시이고 실제 AI는 매번 조금 다르다고 말해 둔다. (5분)</aside>
+  <aside class="notes">2교시 시작. 먼저 묻는다: "배달 앱 요청사항에 맛있는 거 주세요라고만 쓰면 사장님이 뭘 보낼까요?" 몇 명 대답 듣기. "AI는 엄청 똑똑한데 눈치 없는 신입 알바생이에요. 대충 물으면 대충 답해요." 어려운 말(프롬프트 엔지니어링) 대신 블록 조립이라고만 한다. 탭 3개(자격증·발표·알바) 중 하나를 골라 블록을 하나씩 켠다. 지시만 빼 보면 AI가 뭘 해 드릴까요 하고 되묻는다: 제일 중요한 블록이 지시라는 걸 보여 주는 장면. 4개 다 켜면 바로 쓸 수 있는 답. 학생도 자기 화면 같은 장에서 직접 눌러 본다. 답은 수업용 예시이고 실제 AI는 매번 조금 다르다고 말해 둔다. 발표·알바 탭은 내가 쓴 초안을 AI에게 주고 다듬게 하는 예시다. "글은 초안을 내가 먼저 써요. AI가 혼자 쓴 글은 내 것이라고 주장하기 어려워요(문체부 생성형 AI 저작권 안내서)." (5분)</aside>
 </section>
 
 <section class="s" data-no="12" data-tot="27" data-title="프롬프트 대결">
@@ -769,7 +795,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
     <div style="position:absolute;left:0;top:0;width:540px">
       <div class="lab">프롬프트 A</div>
       <div style="font:400 27px/1.3 var(--mono);color:var(--strong);margin:12px 0 18px">코레일 정비사 되는 법 알려줘</div>
-      <div class="blk sel1" id="duel-a" style="height:250px;overflow:hidden;position:relative">
+      <div class="blk sel1" data-popt id="duel-a" style="height:250px;overflow:hidden;position:relative">
         <div class="lab" style="margin-bottom:10px">AI 답 · 12줄 중 앞부분</div>
         <div class="p sm">코레일 정비사가 되는 방법은 여러 가지가 있습니다. 먼저 대학교에서 기계공학이나 철도 관련 학과를 전공하는 것이 좋으며, 다양한 경험을 쌓는 것이 중요합니다. 또한 꾸준한 자기 계발과…</div>
         <div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--surface))"></div>
@@ -778,12 +804,12 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
     <div style="position:absolute;left:586px;top:0;width:540px">
       <div class="lab">프롬프트 B</div>
       <div style="font:600 20px/1.5 var(--mono);color:var(--strong);margin:12px 0 18px;min-height:76px">너는 공기업 채용 담당자야. 나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어. 채용 절차와 지금부터 할 일을 학년별 표로 알려 줘.</div>
-      <div class="blk sel1" id="duel-b" style="height:250px">
+      <div class="blk sel1" data-popt id="duel-b" style="height:250px">
         <div class="lab" style="margin-bottom:10px">제미나이 실제 답 요약</div>
         <table class="mt"><tr><td>고1</td><td>정비 직무 이해 · 기초 과목 · 생활기록부</td></tr><tr><td>고2</td><td>철도차량정비기능사 도전 · NCS 맛보기</td></tr><tr><td>고3</td><td>필기·면접 준비 · 공고 확인 후 지원</td></tr></table><div class="real" style="width:150px;height:70px;position:absolute;right:16px;top:14px"><img class="zoom" src="../img/real-step2.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
       </div>
     </div>
-    <div style="position:absolute;left:0;top:420px;display:flex;align-items:center;gap:16px">
+    <div data-poll="3" style="display:contents"></div><div style="position:absolute;left:0;top:420px;display:flex;align-items:center;gap:16px"><button class="btn pbtn" data-poll-show="3">📊 우리 반 선택</button><span class="pn" data-poll-n="3"></span>
       <span class="p sm">오늘 바로 할 일이 보이는 답은 어느 쪽인가? <b>답 상자를 클릭</b></span><span class="p sm rv" id="duel-fb"></span>
     </div>
   </div>
@@ -842,13 +868,13 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <div class="body">
     <div style="position:absolute;left:0;top:0;width:800px">
       <div class="lab" style="margin-bottom:6px">도윤이 받은 AI 답 (수업용 예시)</div>
-      <div class="hair"><div class="line-ai"><span class="ln">01</span><div>기능사 시험은 필기에 붙은 뒤 실기를 본다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 필기 붙으면 실기 보는 거야.</span></div></div><div class="line-ai bad"><span class="ln">02</span><div>2027년 첫 기능사 필기 원서는 2월 중순에 낸다.<span class="fix rv"><b class="oxm no" title="틀림">✕</b> 틀렸어. 큐넷 2027 공고엔 1월 5일~8일. 믿었으면 접수 놓칠 뻔!</span></div></div><div class="line-ai"><span class="ln">03</span><div>코레일 고졸 제한경쟁 채용은 학교장 추천을 받아야 지원할 수 있다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 고졸 제한경쟁은 학교장 추천서가 있어야 해. 조건은 해마다 공고에서 확인!</span></div></div><div class="line-ai bad"><span class="ln">04</span><div>기능사 시험은 1년에 한 번뿐이라 놓치면 1년을 기다린다.<span class="fix rv"><b class="oxm no" title="틀림">✕</b> 틀렸어. 정기 기능사는 1년에 4번이라 놓쳐도 다음 회차가 있어.</span></div></div><div class="line-ai"><span class="ln">05</span><div>코레일 필기에는 직업기초능력(NCS) 문제가 나온다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 의사소통·수리·문제해결 문제가 나와.</span></div></div></div>
+      <div class="hair" data-poll="4"><div class="line-ai" data-popt><span class="ln">01</span><div>기능사 시험은 필기에 붙은 뒤 실기를 본다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 필기 붙으면 실기 보는 거야.</span></div></div><div class="line-ai bad" data-popt><span class="ln">02</span><div>2027년 첫 기능사 필기 원서는 2월 중순에 낸다.<span class="fix rv"><b class="oxm no" title="틀림">✕</b> 틀렸어. 큐넷 2027 공고엔 1월 5일~8일. 믿었으면 접수 놓칠 뻔!</span></div></div><div class="line-ai" data-popt><span class="ln">03</span><div>코레일 고졸 제한경쟁 채용은 학교장 추천을 받아야 지원할 수 있다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 고졸 제한경쟁은 학교장 추천서가 있어야 해. 조건은 해마다 공고에서 확인!</span></div></div><div class="line-ai bad" data-popt><span class="ln">04</span><div>기능사 시험은 1년에 한 번뿐이라 놓치면 1년을 기다린다.<span class="fix rv"><b class="oxm no" title="틀림">✕</b> 틀렸어. 정기 기능사는 1년에 4번이라 놓쳐도 다음 회차가 있어.</span></div></div><div class="line-ai" data-popt><span class="ln">05</span><div>코레일 필기에는 직업기초능력(NCS) 문제가 나온다.<span class="fix rv"><b class="oxm ok" title="맞음"></b> 맞아. 의사소통·수리·문제해결 문제가 나와.</span></div></div></div>
     </div>
     <div style="position:absolute;left:850px;top:0;width:276px">
       <div class="lab" style="margin-bottom:12px">하는 법</div>
       <table class="tt"><tr><td class="no">01</td><td>수상한 줄 클릭</td></tr><tr><td class="no">02</td><td>정답 확인</td></tr></table>
       <div class="timer" data-sec="180" data-label="" style="margin-top:26px"></div>
-      <button class="btn" data-errs style="margin-top:22px">정답 확인</button><div class="p sm rv" id="err-res" style="margin-top:12px"></div>
+      <button class="btn" data-errs style="margin-top:22px">정답 확인</button><div style="margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><button class="btn pbtn" data-poll-show="4">📊 우리 반 선택</button><span class="pn" data-poll-n="4"></span></div><div class="p sm rv" id="err-res" style="margin-top:12px"></div>
     </div>
   </div>
   
@@ -1370,15 +1396,15 @@ const S=[
   gf:'<b>VLOOKUP 3줄 정리</b><ol><li>표 첫 열에서 값을 찾아 옆 칸 값을 가져온다</li><li>=VLOOKUP(찾을값, 범위, 열번호, 0)</li><li>범위는 F4로 고정</li></ol>',
   mf:'<b>📒 비유: 출석부에서 번호로 이름 찾기</b><table><tr><td>찾을 값</td><td>A2 (번호)</td></tr><tr><td>범위</td><td>$D$2:$E$30 (F4로 고정)</td></tr><tr><td>몇 번째 칸</td><td>2 (이름 칸)</td></tr><tr><td>일치</td><td>0 (정확히)</td></tr></table><code>=VLOOKUP(A2,$D$2:$E$30,2,0)</code>'},
  {k:'talk',tab:'🎤 수행평가 발표',
-  p:{r:'너는 발표 코치야.',c:'나는 고1이고 다음 주에 3분 수행평가 발표가 있어. 주제는 하루 스마트폰 사용 시간이야.',t:'첫 30초 도입 멘트를 써 줘.',f:'질문으로 시작하는 버전 3개, 한 줄씩.'},
+  p:{r:'너는 발표 코치야.',c:'나는 고1이고 다음 주에 3분 수행평가 발표가 있어. 주제는 하루 스마트폰 사용 시간이야. 내가 쓴 도입 초안: "어제 스마트폰 몇 시간 썼는지 아세요? 저는 5시간이었어요."',t:'내 초안을 듣는 사람이 더 궁금해지게 다듬어 줘.',f:'질문으로 시작하는 버전 3개, 한 줄씩. 내 말투는 살려서.'},
   lead:'발표 코치로서 말하면, 처음 15초에 듣는 사람을 붙잡는 게 반이에요.',
   hi:['발표 코치로서 도와드릴게요.','3분 발표라니, 준비할 게 많겠네요.'],
   g:'안녕하세요. 오늘 발표를 맡은 ○○○입니다. 지금부터 제가 준비한 주제에 대해 말씀드리겠습니다. 이 주제를 고른 이유는 평소에 관심이 있었기 때문이며, 발표는 크게 세 부분으로 나누어…',
-  m:'여러분, 어제 스마트폰 몇 시간 썼어요? 저는 확인해 보고 깜짝 놀랐어요. 오늘 3분 동안 고1 하루 사용 시간과, 그 시간을 줄여 본 방법을 이야기할게요.',
+  m:'초안 좋아요. 숫자를 조금 더 살려 볼게요. "어제 스마트폰 몇 시간 썼는지 아세요? 저는 5시간이었어요. 오늘 3분 동안 그 5시간이 어디로 갔는지 이야기할게요."',
   gf:'<ol><li>여러분, 이 주제 생각해 본 적 있나요?</li><li>오늘 주제가 왜 중요할까요?</li><li>혹시 이런 경험 있으신가요?</li></ol>',
-  mf:'<ol><li>어제 스마트폰 몇 시간 썼는지 아는 사람?</li><li>하루 4시간이면 1년에 며칠일까요? 61일이에요.</li><li>알림 하나 끄면 하루가 얼마나 달라질까요?</li></ol>'},
+  mf:'<ol><li>어제 스마트폰 몇 시간 썼는지 아세요? 저는 5시간이었어요.</li><li>하루 5시간이면 1년에 며칠일까요? 저는 76일이었어요.</li><li>여러분 폰에도 5시간이 숨어 있지 않을까요?</li></ol>'},
  {k:'job',tab:'☕ 알바 지원서',
-  p:{r:'너는 카페 점장님이야.',c:'나는 주말 알바에 처음 지원하는 고1이야. 경험은 없지만 시간 약속은 잘 지켜.',t:'지원 동기를 써 줘.',f:'200자 안으로, 성실함이 보이게.'},
+  p:{r:'너는 카페 점장님이야.',c:'나는 주말 알바에 처음 지원하는 고1이야. 내가 쓴 지원 동기 초안: "경험은 없지만 지각 안 하고 성실하게 일하겠습니다."',t:'내 초안을 점장님이 뽑고 싶게 고쳐 줘.',f:'200자 안으로, 내가 쓴 내용은 빼지 말고.'},
   lead:'점장 입장에서 보면, 첫 알바생한테 제일 바라는 건 안 늦고 빨리 배우는 거예요.',
   hi:['점장 입장에서 도와드릴게요.','첫 알바 지원이군요, 떨리겠어요.'],
   g:'저는 평소 카페에 관심이 많아 지원하게 되었습니다. 카페는 다양한 사람을 만날 수 있는 곳이라고 생각합니다. 열심히 배우고 최선을 다하겠습니다. 뽑아 주신다면 실망시키지 않는 직원이 되기 위해 노력하겠으며…',
@@ -1471,5 +1497,13 @@ function send(force){const s=document.querySelector('.s.cur');if(!s)return;const
 setInterval(()=>send(false),1000);setInterval(()=>send(true),30000);})();
 </script>
 <script>(function(){let t;function on(){document.body.classList.add('mv');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mv'),2500)}addEventListener('mousemove',on);addEventListener('touchstart',on,{passive:true});on()})();</script>
+<script>(function(){const API='/edu/ai/meister_highschool/api/progress';const room=new URLSearchParams(location.search).get('room')||'cmh-1221';
+document.querySelectorAll('[data-poll-show]').forEach(btn=>{const k=btn.dataset.pollShow,sec=btn.closest('.s'),box=sec.querySelector('[data-poll="'+k+'"]');
+ const opts=[...sec.querySelectorAll('[data-popt]')],nEl=sec.querySelector('[data-poll-n="'+k+'"]');let on=false;
+ opts.forEach(o=>{const d=document.createElement('span');d.className='pb';d.innerHTML='<i><b></b></i><em>0명</em>';o.appendChild(d)});
+ function pull(){fetch(API+'?poll='+k+'&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.c)return;const n=j.n||0,mx=Math.max(0,...j.c.slice(0,opts.length));
+  nEl.textContent='참여 '+n+'명';opts.forEach((o,i)=>{const c=j.c[i]||0,pc=n?Math.round(c*100/n):0;o.querySelector('.pb b').style.width=pc+'%';o.querySelector('.pb em').textContent=c+'명 · '+pc+'%';o.classList.toggle('ptop',mx>0&&c===mx)})}).catch(()=>{})}
+ btn.addEventListener('click',()=>{on=!on;sec.classList.toggle('pshow',on);btn.textContent=on?'📊 막대 숨기기':'📊 우리 반 선택';if(on)pull();else nEl.textContent=''});
+ setInterval(()=>{if(on&&sec.classList.contains('cur'))pull()},3000);});})();</script>
 </body>
 </html>
