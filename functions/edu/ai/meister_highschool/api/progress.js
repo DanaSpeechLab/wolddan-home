@@ -68,14 +68,17 @@ export async function onRequestGet({ request, env }) {
     const g = await db.prepare('SELECT cur FROM progress WHERE room = ? AND seat = 0').bind(room).first();
     return json({ cal: !!(g && g.cur === 1) });
   }
-  const [p, s] = await db.batch([
+  const [p, s, lg] = await db.batch([
     db.prepare('SELECT seat, slide, cur, status, updated_at, seen_at FROM progress WHERE room = ? ORDER BY seat').bind(room),
     db.prepare('SELECT seat, slide, t, done_t FROM stuck WHERE room = ? ORDER BY t').bind(room),
+    db.prepare('SELECT seat, start FROM logs WHERE room = ?').bind(room),
   ]);
+  const first = {}; // 접속 기록: 그 자리에서 처음 들어온 시각
+  for (const l of lg.results) if (l.start) first[l.seat] = l.start;
   const st = {};
   for (const e of s.results) (st[e.seat] = st[e.seat] || []).push(e.done_t ? [e.slide, e.t, e.done_t] : [e.slide, e.t]);
   const gate = p.results.find(r => r.seat === 0);
-  const rows = p.results.filter(r => r.slide && r.seat !== 0).map(r => ({ seat: r.seat, slide: r.slide, cur: r.cur || r.slide, status: r.status, updated_at: iso(r.updated_at), seen_at: iso(r.seen_at), st: st[r.seat] || [] }));
+  const rows = p.results.filter(r => r.slide && r.seat !== 0).map(r => ({ seat: r.seat, slide: r.slide, cur: r.cur || r.slide, status: r.status, updated_at: iso(r.updated_at), seen_at: iso(r.seen_at), first: first[r.seat] ? iso(first[r.seat]) : null, st: st[r.seat] || [] }));
   return json({ rows, cal: !!(gate && gate.cur === 1) });
 }
 

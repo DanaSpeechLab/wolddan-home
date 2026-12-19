@@ -51,6 +51,8 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .t .hp{position:absolute;right:10px;top:10px;font:600 12px/1 var(--sans);color:var(--bg);background:var(--strong);padding:4px 6px;border-radius:3px}
 .queue .q span small{font:500 14px/1 var(--sans);opacity:.85;margin-left:6px}
 .t.empty .p{color:var(--tick)}
+.t.empty .x{color:var(--muted);font-size:14px}
+.attsum{font:500 16px/1.5 var(--sans);color:var(--text);margin:0 0 10px}.attsum .miss{color:var(--v);font-weight:600}
 .dist{margin-top:26px}
 .dist .row{display:grid;grid-template-columns:repeat(27,1fr);gap:4px;align-items:end;height:90px}
 .dist .bar{background:var(--tick);min-height:2px}
@@ -66,10 +68,10 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 #gal figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
 #gal figcaption a,#gal figcaption button{font:600 12.5px/1 var(--sans);color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:none;margin-left:8px}
 #hist{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--sans);color:var(--text)}
-#hist th{text-align:left;font:600 12.5px/1 var(--mono);letter-spacing:1px;color:var(--muted);padding:6px 10px 8px 0;border-bottom:1px solid var(--tick)}
-#hist td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
-#hist td.now{color:var(--vt);font-weight:600}
-#hist td.mono{font-family:var(--mono);color:var(--strong)}
+#hist th,#att th{text-align:left;font:600 12.5px/1 var(--mono);letter-spacing:1px;color:var(--muted);padding:6px 10px 8px 0;border-bottom:1px solid var(--tick)}
+#hist td,#att td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
+#hist td.now,#att td.now{color:var(--vt);font-weight:600}
+#hist td.mono,#att td.mono{font-family:var(--mono);color:var(--strong)}
 
 #sched{margin:16px 0 4px}
 .sbar-wrap{position:relative}
@@ -138,7 +140,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 <div class="sum">
   <div><div class="n v" id="n-stuck">0</div><div class="l">✋ 어려워요</div></div>
   <div><div class="n" id="n-help">0</div><div class="l">도우미</div></div>
-  <div><div class="n" id="n-in">0</div><div class="l">참여</div></div>
+  <div><div class="n" id="n-in">0</div><div class="l">들어옴 / 자리</div></div>
   <div class="queue"><div class="l" style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">먼저 도움 요청한 순서 · 옆은 도우미(같은 조 먼저) · 누르면 해결</div><div class="q" id="queue"></div></div>
 </div>
 
@@ -148,6 +150,11 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
   <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">장별 인원 (지금 보고 있는 장)</div>
   <div class="row" id="dist"></div>
   <div class="ax" id="ax"></div>
+</div>
+<div class="hist">
+  <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin:26px 0 10px">🚪 접속 기록 (들어온 순서)</div>
+  <p id="att-sum" class="attsum"></p>
+  <table id="att"></table>
 </div>
 <div class="hist">
   <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin:26px 0 10px">✋ 어려워요 기록 (누른 시각 순)</div>
@@ -277,7 +284,7 @@ function render(){
     const maxM=Math.max(NM,...rows.filter(r=>G(r.seat)===g).map(r=>M(r.seat)));
     let tiles='',nd=0,ns=0;
     for(let m=1;m<=maxM;m++){const i=g*10+m;const r=by[i];
-      if(!r||r.status==='clear'&&!r.slide){tiles+=`<div class="t empty"><div class="s">${m}번</div><div class="p">—</div></div>`;continue}
+      if(!r||r.status==='clear'&&!r.slide){tiles+=`<div class="t empty"><div class="s">${m}번</div><div class="p">—</div><div class="x">아직 안 들어옴</div></div>`;continue}
       const idle=!fresh(r);
       if(r.status==='stuck')ns++;else if(r.status==='done')nd++;
       const cls=r.status==='stuck'?'stuck':(r.status==='done'?'done':'');
@@ -290,7 +297,13 @@ function render(){
   }
   document.getElementById('grid').innerHTML=h;
   document.getElementById('n-stuck').textContent=st.length;
-  document.getElementById('n-in').textContent=rows.length;
+  document.getElementById('n-in').textContent=rows.length+'/'+(NG*NM);
+  /* 접속 확인: 자리표에서 아직 안 들어온 자리 + 들어온 시각 기록 */
+  const miss=[];for(let g=1;g<=NG;g++)for(let m=1;m<=NM;m++){const r=by[g*10+m];if(!r||!r.slide)miss.push(g+'조 '+m+'번')}
+  const inN=rows.filter(r=>G(r.seat)>=1).length;
+  document.getElementById('att-sum').innerHTML=`들어온 학생 <b>${inN}명</b> · 자리 ${NG*NM}개 · `+(miss.length?`<span class="miss">아직 안 들어온 자리 ${miss.length}개: ${miss.join(', ')}</span>`:'<b>모두 들어왔어요 ✅</b>');
+  const ar=rows.slice().sort((a,b)=>new Date(a.first||a.updated_at)-new Date(b.first||b.updated_at));
+  document.getElementById('att').innerHTML=ar.length?'<tr><th>조·번호</th><th>처음 들어온 시각</th><th>마지막 신호</th><th>지금 보는 장</th></tr>'+ar.map(r=>{const last=r.seen_at||r.updated_at;const off=(Date.now()-new Date(last))>600000;return `<tr><td>${lab(r.seat)}</td><td class="mono">${r.first?hms(new Date(r.first).getTime()):'—'}</td><td class="${off?'now':''}">${ago(last)}${off?' · 화면이 꺼졌거나 나갔을 수 있어요':''}</td><td>${r.cur||r.slide}장</td></tr>`}).join(''):'<tr><td style="color:var(--muted)">아직 들어온 학생이 없어요</td></tr>';
   document.getElementById('n-help').textContent=helpers.length;
   document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${lab(r.seat)} · ${r.slide}장 · ${(()=>{const o=(r.st||[]).filter(e=>!e[2]).slice(-1)[0];return o?hms(o[1])+' ('+dur(Date.now()-o[1])+'째)':''})()}${pair[r.seat]?'<small>← 도우미 '+(G(pair[r.seat])===G(r.seat)?M(pair[r.seat])+'번':lab(pair[r.seat]))+'</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
   const ev=[];rows.forEach(r=>(r.st||[]).forEach(e=>ev.push({seat:r.seat,slide:e[0],t:e[1],done:e[2]})));ev.sort((a,b)=>a.t-b.t);

@@ -1031,7 +1031,9 @@ function bind(){
   g.innerHTML='<option value="">–</option>'+[1,2,3,4,5,6,7,8,9].map(i=>'<option>'+i+'</option>').join('');
   m.innerHTML='<option value="">–</option>'+[1,2,3,4,5,6,7,8].map(i=>'<option>'+i+'</option>').join('');
   if(sv>10){g.value=String(Math.floor(sv/10));m.value=String(sv%10)}
-  const keep=()=>{store.set('seat',seatNo()||0);lastSent=0;sendView()};g.addEventListener('change',keep);m.addEventListener('change',keep);
+  const keep=()=>{store.set('seat',seatNo()||0);lastSent=0;
+    /* 조·번호를 다 고르면 바로 한 번 알린다(현황판 접속 기록: 처음 들어온 시각) */
+    if(seatNo()){lastSent=cur;post({slide:cur,status:'view'},false,true).catch(()=>{lastSent=0})}else sendView()};g.addEventListener('change',keep);m.addEventListener('change',keep);
   $('#pb-cur').textContent=cur;
   $('#pb-done').onclick=()=>send('done');$('#pb-stuck').onclick=()=>send('stuck');
 }
