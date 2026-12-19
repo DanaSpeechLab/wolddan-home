@@ -27,7 +27,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .queue .q{display:flex;gap:8px;flex-wrap:wrap}
 .queue .q span{background:var(--v);color:var(--bg);font:600 18px/1 var(--sans);padding:9px 12px;border-radius:3px;cursor:pointer}
 .front{text-align:center;font:600 13px/1 var(--mono);letter-spacing:3px;color:var(--muted);border:1px dashed var(--tick);padding:8px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .t{border:1px solid var(--tick);background:var(--surface);border-radius:4px;padding:12px 14px;min-height:92px;cursor:default;position:relative}
 .t .s{font:600 14px/1 var(--mono);color:var(--muted);letter-spacing:1px}
 .t .p{font:600 26px/1.1 var(--sans);color:var(--strong);margin-top:10px}
@@ -55,7 +55,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
   <span class="k">AI 체험 연수 · 진행 현황판</span>
   <h1 id="room-t">진행 현황판</h1>
   <div class="ctl">
-    <span>줄</span><input id="rows" type="number" min="1" max="8" value="4"><span>×</span><span>칸</span><input id="cols" type="number" min="1" max="10" value="6">
+    <span>줄</span><input id="rows" type="number" min="1" max="8" value="4"><span>×</span><span>칸</span><input id="cols" type="number" min="1" max="10" value="5">
     <button id="print">자리 번호표 인쇄</button>
     <button id="csv">기록 내려받기 (CSV)</button>
     <button id="reset">새 반 시작</button>
@@ -85,9 +85,9 @@ const API='/edu/ai/meister_highschool/api/progress';
 const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32)||'cmh-1221';
 const q='?room='+encodeURIComponent(room);
 const rowsEl=document.getElementById('rows'),colsEl=document.getElementById('cols');
-try{rowsEl.value=localStorage.getItem('cmh-board-rows')||4;colsEl.value=localStorage.getItem('cmh-board-cols')||6}catch(e){}
+try{rowsEl.value=localStorage.getItem('cmh-board-rows')||4;colsEl.value=localStorage.getItem('cmh-board-cols')||5}catch(e){}
 [rowsEl,colsEl].forEach(el=>el.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-rows',rowsEl.value);localStorage.setItem('cmh-board-cols',colsEl.value)}catch(e){}render()}));
-const RC=()=>[Math.max(1,Math.min(8,parseInt(rowsEl.value,10)||4)),Math.max(1,Math.min(10,parseInt(colsEl.value,10)||6))];
+const RC=()=>[Math.max(1,Math.min(8,parseInt(rowsEl.value,10)||4)),Math.max(1,Math.min(10,parseInt(colsEl.value,10)||5))];
 const pos=n=>{const C=RC()[1];return [Math.floor((n-1)/C),(n-1)%C]};
 const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])};
 document.getElementById('print').onclick=()=>{const [R,C]=RC(),N=Math.min(40,R*C);const w=window.open('','_blank');
