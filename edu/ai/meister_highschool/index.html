@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>[학생용] AI 진로 맵 연수 · 도윤의 7단계</title>
+<title>[학생용] AI 진로 맵 연수 · 도윤의 진로 찾기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
@@ -448,6 +448,10 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 .vn .vn-n{position:absolute;left:16px;top:-11px;font:700 11px/1 var(--sans);background:var(--v);color:#fff;border-radius:999px;padding:5px 8px}
 @media (max-width:520px){.vn-t{font-size:14.5px}.vn{min-height:66px}}
 @media (prefers-reduced-motion: reduce){.vn-next,.vn.typing .vn-t::after{animation:none}}
+
+/* 보너스: 열리기 전엔 장 번호도 지도 칸도 없음 */
+body:not(.cal-open) #jump button.bn{display:none}
+body:not(.cal-open) section.c.bn{display:none!important}
 </style>
 </head>
 <body>
@@ -475,7 +479,7 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 <section class="c" data-n="2"><div class="hd"><span class="no">02</span><h2>🎁 오늘 끝나면 내 손에 남는 것</h2><span class="done-mark">완료</span></div>
   <div class="takes">
     <div><span class="em">🗺️</span><b>내 진로 맵 그림 1장</b><span>목표에서 거꾸로 짠 테크 트리</span></div>
-    <div><span class="em">📅</span><b>내 다음 마감 날짜</b><span>반 전체가 잘 따라오면 캘린더 보너스까지</span></div>
+    <div><span class="em">📅</span><b>내 다음 마감 날짜</b><span>오늘 정한 첫 마감 하나</span></div>
     <div><span class="em">✅</span><b>이번 주 할 일 목록(To Do)</b><span>제미나이가 정리, 매주 일요일 점검</span></div>
   </div>
 </section>
@@ -546,8 +550,8 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
     <tr><td>좋아하는 것</td><td>기차 영상 🚄, 고장 난 물건 뜯어보기 🔧, 게임 🎮</td></tr>
     <tr><td>고민</td><td>"하고 싶은 게 딱히 없는데…"</td></tr>
   </table>
-  <div class="lab">도윤이 오늘 하는 7단계 · 나도 똑같이</div>
-  <div class="steps7"><span>🎤 인터뷰</span><span>🔍 파고들기</span><span>✅ 확인</span><span>🌳 진로 맵</span><span>🔀 Plan B</span><span>📅 캘린더 (보너스)</span><span>✅ To Do</span></div>
+  <div class="lab">도윤이 오늘 하는 6단계 · 나도 똑같이</div>
+  <div class="steps7"><span>🎤 인터뷰</span><span>🔍 파고들기</span><span>✅ 확인</span><span>🌳 진로 맵</span><span>🔀 Plan B</span><span>✅ To Do</span></div>
 </section>
 
 <section class="c" data-n="9"><div class="hd"><span class="no">09</span><h2>🎤 STEP 1 · 도윤은 AI한테 이렇게 물었다</h2><span class="done-mark">완료</span></div>
@@ -590,7 +594,7 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 
 <div class="part">6교시 · STEP 2 🔍 직업 파고들기</div>
 
-<section class="c" data-n="11"><div class="hd"><span class="no">11</span><h2>🧱 AI는 눈치 없는 신입 알바생</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="11" data-nobig><div class="hd"><span class="no">11</span><h2>🧱 AI는 눈치 없는 신입 알바생</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 2</span><span class="stt">파고들기</span><span class="se">🔍</span></div>
   <p class="todo">배달 앱 요청사항에 "맛있는 거 주세요"만 쓰면 사장님은 뭘 보낼까? AI도 똑같아. 엄청 똑똑한데 눈치가 없어서, 대충 물으면 대충 답해. 블록 4개를 하나씩 켜 보면서 답이 어떻게 바뀌나 봐.</p>
   <div class="sim"></div>
@@ -724,9 +728,57 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
   <label class="fld" style="margin-top:10px"><span>내 Plan B</span><input data-save="planb" placeholder="예: 국가철도공단 기계 분야"></label>
 </section>
 
-<section class="c" data-n="23" data-cal><div class="hd"><span class="no">23</span><h2>📅 보너스 STAGE · 소목표를 캘린더에</h2><span class="done-mark">완료</span></div>
+
+
+<section class="c" data-n="23"><div class="hd"><span class="no">23</span><h2>✅ STEP 6 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
+  <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 6</span><span class="stt">To Do</span><span class="se">✅</span></div>
+  <figure class="fig vnf" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption><div class="vn" data-lines='["첫 소목표는 기능사 필기 접수. 1월 5일까지야.", "이번 주에 뭘 하면 되는지 AI한테 잘게 쪼개 달라고 했어.", "30분 안에 끝나는 크기로! 그랬더니 이렇게 나왔어 👇"]'><p class="vn-t" aria-live="polite"></p><button type="button" class="vn-next" aria-label="다음 말 보기">▶</button></div></figure>
+  <div class="todo7"><span>☐ 큐넷 회원가입</span><span>☐ 응시할 기능사 종목 담임 선생님께 묻기</span><span>☐ 증명사진 파일 준비</span><span>☐ 응시료 확인</span><span>☐ 1월 5일 오전 접수 알림</span></div>
+  <p class="note">수업용 예시야. 진짜 할 일은 내 소목표로 만들자.</p>
+  <div class="loop7"><span>📅 일요일 저녁 알림</span><span>📋 점검 문장 붙여 넣기</span><span>✅ 할 일 목록 새로 받기</span><span>🌳 맵 고치기</span></div>
+  <p class="note">이 루프를 제미나이 <b>예약 작업</b>이 저절로 돌리게 하려면 만 18세 이상 개인 계정이 필요해. 그래서 지금은 일요일 알림 오면 붙여 넣기로 직접 돌리자.</p>
+</section>
+
+<section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ 내 차례 · 이번 주 To Do 만들기</h2><span class="done-mark">완료</span></div>
+  <div class="pr" id="p24a">내 첫 번째 소목표: <input class="pin" style="width:10em" placeholder="기능사 필기 접수">. 이걸 위해 이번 주에 할 일을 30분 안에 끝나는 크기로 5개 쪼개서, 내 구글 할 일(Google Tasks)에 '진로 맵' 목록으로 넣어 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p24a">① To Do 문장 복사</button></div>
+  <p class="note">구글 할 일이 연결되지 않으면 "체크박스 목록으로 보여 줘"로 바꿔서 휴대폰 메모에 붙여.</p>
+  <div class="nocal"><b>📝 오늘의 마무리 · 두 줄만 적자</b>
+    <label class="fld"><span>⏰ 내 다음 마감 날짜</span><input data-save="next-dl" placeholder="예: 1월 5일 기능사 필기 접수"></label>
+    <label class="fld"><span>✅ 이번 주에 꼭 할 일 1개</span><input data-save="week1" placeholder="예: 큐넷 회원가입"></label>
+    <span class="note">활동지 마지막 칸이나 휴대폰 메모에도 옮겨 적어 두자.</span></div>
+  <div class="calonly">
+  <div class="lab">② 매주 일요일 점검 문장 (26장 목표·소목표로 자동 완성)</div>
+  <div class="pr" id="p24"></div>
+  <div class="cprow"><button class="cp" data-copy-from="#p24">점검 문장 복사</button></div>
+  <div class="calbtn">
+    <a class="link" id="gc-ck" target="_blank" rel="noopener">🔁 매주 일요일 저녁 7시 → 구글 캘린더</a>
+    <button class="cp" id="ics-2">📥 점검 일정 파일(.ics)</button>
+  </div>
+  <p class="note">일정 메모에 점검 문장이 같이 들어가. 알림 오면 메모 복사해서 AI 창에 붙이면 끝!</p>
+  </div>
+  <div class="shot" tabindex="0" data-shot>
+    <div class="big">📸 내 To Do 목록 캡처해서 올리기</div>
+    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
+    <div class="warn">이름이나 계정 사진이 보이면 그 부분은 빼고 캡처해. 선생님만 봐.</div>
+    <img alt=""><div class="st"></div>
+  </div>
+</section>
+
+<div class="part">마무리 ✅</div>
+
+<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
+  <label class="chk"><input type="checkbox" data-save="ok1"> 🗺️ 내 진로 맵 (확인한 날짜만 보라)</label>
+  <label class="chk"><input type="checkbox" data-save="ok2"> ⏰ 내 다음 마감 날짜</label>
+  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록</label>
+  <label class="fld" style="margin-top:12px"><span>💬 다음 주 일요일의 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
+  <p class="note">이 노트북에만 남아.</p>
+</section>
+
+<div class="part">부록 · 시간이 남으면</div>
+
+<section class="c bn" data-n="26" data-cal><div class="hd"><span class="no">26</span><h2>🎁 보너스 STAGE · 소목표를 캘린더에</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">BONUS</span><span class="stt">캘린더</span><span class="se">📅</span></div>
-  <div class="lockbox"><span class="lk">🔒</span><div><b>아직 잠긴 보너스 스테이지</b><span>반 친구들 90%가 막힘 없이 여기까지 오면 선생님이 열어 줘. 지금은 <b>다음으로 ➡️</b> 눌러서 To Do부터 하자.</span></div></div>
   <div class="calbody">
     <p class="todo">할 일은 딱 두 개. 하나 끝나면 다음 거.</p>
     <div class="onestep"><b>1️⃣ 날짜표 받기</b><span>진로 맵이 나온 AI 창에 붙여 넣어.</span>
@@ -751,54 +803,7 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
   </div>
 </section>
 
-<section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ STEP 7 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
-  <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 7</span><span class="stt">To Do</span><span class="se">✅</span></div>
-  <figure class="fig vnf" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption><div class="vn" data-lines='["첫 소목표는 기능사 필기 접수. 1월 5일까지야.", "이번 주에 뭘 하면 되는지 AI한테 잘게 쪼개 달라고 했어.", "30분 안에 끝나는 크기로! 그랬더니 이렇게 나왔어 👇"]'><p class="vn-t" aria-live="polite"></p><button type="button" class="vn-next" aria-label="다음 말 보기">▶</button></div></figure>
-  <div class="todo7"><span>☐ 큐넷 회원가입</span><span>☐ 응시할 기능사 종목 담임 선생님께 묻기</span><span>☐ 증명사진 파일 준비</span><span>☐ 응시료 확인</span><span>☐ 1월 5일 오전 접수 알림</span></div>
-  <p class="note">수업용 예시야. 진짜 할 일은 내 소목표로 만들자.</p>
-  <div class="loop7"><span>📅 일요일 저녁 알림</span><span>📋 점검 문장 붙여 넣기</span><span>✅ 할 일 목록 새로 받기</span><span>🌳 맵·캘린더 고치기</span></div>
-  <p class="note">이 루프를 제미나이 <b>예약 작업</b>이 저절로 돌리게 하려면 만 18세 이상 개인 계정이 필요해. 그래서 지금은 일요일 알림 오면 붙여 넣기로 직접 돌리자.</p>
-</section>
-
-<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 내 차례 · 이번 주 To Do 만들기</h2><span class="done-mark">완료</span></div>
-  <div class="pr" id="p24a">내 첫 번째 소목표: <input class="pin" style="width:10em" placeholder="기능사 필기 접수">. 이걸 위해 이번 주에 할 일을 30분 안에 끝나는 크기로 5개 쪼개서, 내 구글 할 일(Google Tasks)에 '진로 맵' 목록으로 넣어 줘.</div>
-  <div class="cprow"><button class="cp" data-copy-from="#p24a">① To Do 문장 복사</button></div>
-  <p class="note">구글 할 일이 연결되지 않으면 "체크박스 목록으로 보여 줘"로 바꿔서 휴대폰 메모에 붙여.</p>
-  <div class="nocal"><b>📝 오늘의 마무리 · 두 줄만 적자</b>
-    <label class="fld"><span>⏰ 내 다음 마감 날짜</span><input data-save="next-dl" placeholder="예: 1월 5일 기능사 필기 접수"></label>
-    <label class="fld"><span>✅ 이번 주에 꼭 할 일 1개</span><input data-save="week1" placeholder="예: 큐넷 회원가입"></label>
-    <span class="note">활동지 마지막 칸이나 휴대폰 메모에도 옮겨 적어 두자.</span></div>
-  <div class="calonly">
-  <div class="lab">② 매주 일요일 점검 문장 (23장 목표·소목표로 자동 완성)</div>
-  <div class="pr" id="p24"></div>
-  <div class="cprow"><button class="cp" data-copy-from="#p24">점검 문장 복사</button></div>
-  <div class="calbtn">
-    <a class="link" id="gc-ck" target="_blank" rel="noopener">🔁 매주 일요일 저녁 7시 → 구글 캘린더</a>
-    <button class="cp" id="ics-2">📥 점검 일정 파일(.ics)</button>
-  </div>
-  <p class="note">일정 메모에 점검 문장이 같이 들어가. 알림 오면 메모 복사해서 AI 창에 붙이면 끝!</p>
-  </div>
-  <div class="shot" tabindex="0" data-shot>
-    <div class="big">📸 내 To Do 목록이나 캘린더 캡처해서 올리기</div>
-    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
-    <div class="warn">이름이나 계정 사진이 보이면 그 부분은 빼고 캡처해. 선생님만 봐.</div>
-    <img alt=""><div class="st"></div>
-  </div>
-</section>
-
-<div class="part">마무리 ✅</div>
-
-<section class="c" data-n="26"><div class="hd"><span class="no">26</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
-  <label class="chk"><input type="checkbox" data-save="ok1"> 🗺️ 내 진로 맵 (확인한 날짜만 보라)</label>
-  <label class="chk"><input type="checkbox" data-save="ok2"> ⏰ 내 다음 마감 날짜 (보너스까지 했으면 캘린더에)</label>
-  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록</label>
-  <label class="fld" style="margin-top:12px"><span>💬 다음 주 일요일의 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
-  <p class="note">이 노트북에만 남아.</p>
-</section>
-
-<div class="part">부록 · 시간이 남으면</div>
-
-<section class="c ap" data-n="27"><div class="hd"><span class="no">27</span><h2>🧩 GitHub에서 AI 작업 설명서(스킬) 찾아 쓰기</h2><span class="done-mark">완료</span></div>
+<section class="c ap bn" data-n="27"><div class="hd"><span class="no">27</span><h2>🎁 보너스 STAGE · GitHub에서 AI 작업 설명서(스킬) 찾아 쓰기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li>github.com/anthropics/skills에 들어가</li>
     <li>skills 폴더에서 마음에 드는 스킬을 열어</li>
@@ -827,11 +832,11 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 (function(){
 const store={get(k,d){try{const v=localStorage.getItem('cmh-ai-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cmh-ai-'+k,JSON.stringify(v))}catch(e){}}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const cards=$$('section.c');const N=cards.length;
+const cards=$$('section.c');const NA=cards.length;let N=NA-$$('section.c.bn').length;
 
 /* 장 번호 버튼 */
 const jump=$('#jump');
-cards.forEach(c=>{const b=document.createElement('button');b.textContent=c.dataset.n;b.dataset.n=c.dataset.n;if(c.classList.contains('ap'))b.className='ap';jump.appendChild(b)});
+cards.forEach(c=>{const b=document.createElement('button');b.textContent=c.dataset.n;b.dataset.n=c.dataset.n;if(c.classList.contains('ap'))b.className='ap';if(c.classList.contains('bn'))b.classList.add('bn');jump.appendChild(b)});
 let cur=1;
 function setCur(n,scroll){
   n=Math.max(1,Math.min(N,n));
@@ -919,7 +924,7 @@ function bind(){
   $('#pb-done').onclick=()=>send('done');$('#pb-stuck').onclick=()=>send('stuck');
 }
 /* 반응 묻기는 활동 끝 몇 곳에서만, 장마다 한 번 */
-const RATE=[4,16,21,25];
+const RATE=[4,16,21,24];
 function react(n){
   pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">😆<small>재밌어</small></button><button data-r="ok">🙂<small>그럭저럭</small></button><button data-r="hard">😵<small>어려워</small></button><button data-r="dull">😴<small>지루해</small></button></div>';
   const back=()=>{pbin.innerHTML=btns;bind();say('같은 조 친구가 막히면 도와줘요')};
@@ -996,7 +1001,7 @@ function ev(o){const now=new Date();const L=['BEGIN:VEVENT','UID:'+Date.now()+Ma
 function ics(evs,name){const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wolddan//ai-career-map//KO','CALSCALE:GREGORIAN',...evs,'END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function goals(){const out=[];for(let i=1;i<=4;i++){const n=sv('g'+i),d=sv('d'+i);if(n&&d){const [y,m,dd]=d.split('-').map(Number);out.push({t:'🌳 '+n,allDay:true,day:new Date(y,m-1,dd),x:'진로 맵 소목표'+(sv('goal')?' · 목표: '+sv('goal'):'')})}}return out}
 function checkPrompt(){const goal=sv('goal')||'(내 목표)';const g=goals().map(o=>o.t.replace('🌳 ','')+' ('+ymd(o.day).replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')+')');
-  return '내 진로 목표: '+goal+'. 소목표와 날짜: '+(g.length?g.join(', '):'(23장에 적은 소목표)')+'. 오늘 날짜를 기준으로 1) 바뀐 공식 날짜가 있는지 확인할 누리집 2) 새로 나온 공고나 대회 3) 다음 소목표를 위한 이번 주 할 일 5개를 표로 알려 줘. 확인 못 한 건 \'확인 필요\'라고 적어 줘.'}
+  return '내 진로 목표: '+goal+'. 소목표와 날짜: '+(g.length?g.join(', '):'(26장에 적은 소목표)')+'. 오늘 날짜를 기준으로 1) 바뀐 공식 날짜가 있는지 확인할 누리집 2) 새로 나온 공고나 대회 3) 다음 소목표를 위한 이번 주 할 일 5개를 표로 알려 줘. 확인 못 한 건 \'확인 필요\'라고 적어 줘.'}
 function evCk(){return {t:'🔁 진로 맵 점검',day:nextDay('SU'),h:19,m:0,len:15,r:'FREQ=WEEKLY;BYDAY=SU',x:checkPrompt()}}
 function gHref(o){return gUrl({t:o.t,d:o.allDay?ymd(o.day)+'/'+ymd(new Date(o.day.getFullYear(),o.day.getMonth(),o.day.getDate()+1)):kst(o.day,o.h,o.m)+'/'+kst(o.day,o.h,o.m+o.len),x:o.x,r:o.r})}
 function calPaint(){const gs=goals();const box=$('#gc-list');box.innerHTML='';
@@ -1038,7 +1043,7 @@ function paint(){
   if(c.hasAttribute('data-noguide')){g.remove();lastSay='';return}
   /* 할 일을 다 끝낸 장: 글을 가려도 되니 크게, 아래 막대 바로 위에 */
   const fin=!next&&steps.length>0;if(fin&&!bigAt[cur])bigAt[cur]=Date.now();if(!fin)delete bigAt[cur];
-  const big=fin&&Date.now()-bigAt[cur]>=3000;
+  const big=fin&&Date.now()-bigAt[cur]>=3000&&!c.hasAttribute('data-nobig');
   if(fin&&window.__missionClear&&!(c.hasAttribute('data-cal')&&!document.body.classList.contains('cal-open')))window.__missionClear(cur);
   g.classList.toggle('big',big);
   if(big){g.style.bottom=($('#pbar').offsetHeight+10)+'px';if(g.parentElement!==document.body){document.body.appendChild(g);g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}
@@ -1060,7 +1065,7 @@ setInterval(paint,500);
 
 /* 게임 층: 스테이지 지도, 타이틀 연출, 미션 클리어 (점수·순위 없음) */
 (function(){
-const ST=[[1, 9, 10, "🎤", "인터뷰", 10], [2, 11, 14, "🔍", "파고들기", 14], [3, 15, 16, "✅", "확인", 16], [4, 17, 21, "🌳", "진로 맵", 21], [5, 22, 22, "🔀", "Plan B", 22], [6, 23, 23, "📅", "캘린더 (보너스)", 23], [7, 24, 25, "✅", "To Do", 25]];
+const ST=[[1, 9, 10, "🎤", "인터뷰", 10], [2, 11, 14, "🔍", "파고들기", 14], [3, 15, 16, "✅", "확인", 16], [4, 17, 21, "🌳", "진로 맵", 21], [5, 22, 22, "🔀", "Plan B", 22], [6, 23, 24, "✅", "To Do", 24], [7, 26, 26, "📅", "보너스 캘린더", 26]];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=$('#smap');
 sm.innerHTML='<span class="st0">STAGE</span>'+ST.map((s,i)=>(i?'<span class="ln"></span>':'')+'<span class="nd" title="STAGE '+s[0]+' '+s[4]+'">'+s[3]+'</span>').join('');
@@ -1070,9 +1075,9 @@ const seen=new Set(),cleared=new Set(store.get('clear',[]));let lastCur=0;
 function stageOf(n){let k=-1;ST.forEach((s,i)=>{if(n>=s[1])k=i});return k}
 function upd(){
   const d=store.get('done',[]);const k=stageOf(cur);const inGame=k>=0&&cur<=ST[6][2];
-  nds.forEach((nd,i)=>{const s=ST[i];const ok=d.includes(s[5])||cleared.has(s[5]);nd.classList.toggle('ok',ok);nd.classList.toggle('now',inGame&&i===k);if(i<lns.length)lns[i].classList.toggle('ok',ok)});nds[5].classList.toggle('lock',!document.body.classList.contains('cal-open'));
+  nds.forEach((nd,i)=>{const s=ST[i];const ok=d.includes(s[5])||cleared.has(s[5]);nd.classList.toggle('ok',ok);nd.classList.toggle('now',inGame&&i===k);if(i<lns.length)lns[i].classList.toggle('ok',ok)});const bo=document.body.classList.contains('cal-open');nds[6].style.display=bo?'':'none';if(lns[5])lns[5].style.display=bo?'':'none';
   if(inGame){if(me.parentElement!==nds[k])nds[k].appendChild(me)}else if(me.parentElement)me.remove();
-  sm.style.display=cur>=8&&cur<=ST[6][2]+1?'':'none';document.body.classList.toggle('front',cur<=7);
+  sm.style.visibility=cur>=8&&cur<=Math.max(ST[5][2]+1,bo?ST[6][2]:0)?'visible':'hidden';document.body.classList.toggle('front',cur<=7);
   if(cur!==lastCur){lastCur=cur;const c=cards.find(x=>+x.dataset.n===cur);
     if(c&&!seen.has(cur)&&c.querySelector('.gs,.stage-card')&&!RM){seen.add(cur);c.classList.add('fx');setTimeout(()=>c.classList.remove('fx'),3200)}}
 }
@@ -1083,8 +1088,9 @@ setInterval(upd,400);upd();
 })();
 
 /* 캘린더 보너스: 선생님이 현황판에서 열면 열린다 */
-(function(){const ck=()=>fetch(API+'?gate=1&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d)document.body.classList.toggle('cal-open',!!d.cal)}).catch(()=>{});
-  ck();setInterval(()=>{if(cur>=20)ck()},15000)})();
+(function(){let was=document.body.classList.contains('cal-open');const ck=()=>fetch(API+'?gate=1&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const o=!!d.cal;document.body.classList.toggle('cal-open',o);N=NA-(o?0:$$('section.c.bn').length);if(cur>N)setCur(N,true);
+    if(o&&!was&&!store.get('bonus-seen',false)){store.set('bonus-seen',true);const cl=$('#clear');if(cl){$('.c1',cl).textContent='BONUS STAGE!';$('.c2',cl).textContent='🎁 보너스 스테이지가 열렸어. '+(NA-1)+'장, '+NA+'장으로 가 봐';cl.classList.add('on');setTimeout(()=>{cl.classList.remove('on');$('.c1',cl).textContent='MISSION CLEAR!'},3200)}}was=o}).catch(()=>{});
+  ck();setInterval(()=>{if(cur>=20)ck()},10000)})();
 $('#pb-prev').addEventListener('click',()=>{if(cur>1)setCur(cur-1,true)});
 bind();paintDone();
 cur=0;setCur(store.get('cur',1),false);

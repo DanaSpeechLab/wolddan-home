@@ -73,11 +73,11 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 
 #sched{margin:16px 0 4px}
 .sbar-wrap{position:relative}
-.sbar{display:flex;height:58px;margin-top:20px;border:1px solid var(--tick)}
+.sbar{display:flex;height:64px;margin-top:20px;border:1px solid var(--tick)}
 .sp{display:flex;min-width:0}
 .sp .sg{flex-grow:var(--m);flex-basis:0;min-width:0;border-right:1px solid var(--bg);background:#1C1A2E;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .sp .sg:last-child{border-right:0}
-.sp .sg b{font:600 14px/1.15 var(--sans);color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .sg b{font:600 13px/1.12 var(--sans);color:var(--strong);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
 .sp .sg span{font:600 11.5px/1 var(--mono);color:var(--muted);white-space:nowrap}
 .sp .sg.opt{background:repeating-linear-gradient(135deg,#1C1A2E 0 8px,#24213A 8px 16px)}
 .sp .sg.past{background:#141418}.sp .sg.past b{color:var(--muted)}
@@ -128,7 +128,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
     <div class="sbtn" id="s-btn"></div>
     <div class="sgate" id="s-gate"></div>
   </div>
-  <label class="svl"><input type="checkbox" id="s-survey"> 📝 마지막 10분 만족도 조사 (체크하면 7교시 끝 10분을 비우고, 캘린더 보너스는 시간이 남을 때만)</label>
+  <label class="svl"><input type="checkbox" id="s-survey"> 📝 마지막 10분 만족도 조사 (체크하면 7교시 끝 10분을 비우고, 보너스 스테이지는 시간이 남을 때만)</label>
   <details class="sset"><summary>⏱ 시각 직접 넣기</summary>
     <label>5교시 <input type="time" id="t1"></label><label>6교시 <input type="time" id="t2"></label><label>7교시 <input type="time" id="t3"></label>
     <button id="s-clear">시간 지우기</button><span class="sn">시작 시각을 알게 되면 여기 적어도 돼요. 교시마다 50분, 6·7교시를 비우면 앞 교시 + 60분(쉬는 시간 10분)으로 채워요. 쉬는 시간이 일찍·늦게 시작되면 위 버튼으로 맞추면 돼요.</span>
@@ -179,11 +179,11 @@ document.getElementById('print').onclick=()=>{const [NG,NM]=GM();const w=window.
 let rows=[];
 
 /* 수업 시간표 막대: 50분 수업 · 10분 쉬는 시간, 장별 계획 시간(수업자료 메모와 같음) */
-const MIN={1:2,2:5,3:5,4:6,5:3,6:3,7:4,8:3,9:7,10:12,11:5,12:4,13:2,14:10,15:6,16:5,17:5,18:6,19:3,20:4,21:15,22:4,23:10,24:6,25:10,26:5};
-const TT={1:'표지·인사',2:'오늘 가져갈 3가지·접속',3:'사진과 화풍',4:'AI가 쓴 글 고르기',5:'단톡방 합성 영상',6:'할 수 있는 3가지',7:'실제 판결',8:'도윤 소개 · GAME START',9:'STEP 1 도윤 인터뷰',10:'STEP 1 내 차례',11:'블록 조립기 (신입 알바생)',12:'같은 AI, 다른 질문',13:'4칸 뜯어 보기',14:'STEP 2 내 차례',15:'틀린 줄 찾기',16:'날짜 1개 확인',17:'거꾸로 짜는 법',18:'도윤의 진로 맵',19:'다른 친구 맵',20:'mermaid 그림',21:'STEP 4 내 진로 맵',22:'Plan B',23:'📅 캘린더 보너스 (잠기면 여유 시간)',24:'To Do 예시',25:'To Do 내 차례',26:'마무리',27:'부록'};
+const MIN={1:2,2:5,3:5,4:6,5:3,6:3,7:4,8:3,9:7,10:12,11:5,12:4,13:2,14:10,15:6,16:5,17:5,18:6,19:3,20:4,21:15,22:4,23:6,24:10,25:5,26:10};
+const TT={1:'표지·인사',2:'오늘 가져갈 3가지·접속',3:'사진과 화풍',4:'AI가 쓴 글 고르기',5:'단톡방 합성 영상',6:'할 수 있는 3가지',7:'실제 판결',8:'도윤 소개 · GAME START',9:'STEP 1 도윤 인터뷰',10:'STEP 1 내 차례',11:'블록 조립기 (신입 알바생)',12:'같은 AI, 다른 질문',13:'4칸 뜯어 보기',14:'STEP 2 내 차례',15:'틀린 줄 찾기',16:'날짜 1개 확인',17:'거꾸로 짜는 법',18:'도윤의 진로 맵',19:'다른 친구 맵',20:'mermaid 그림',21:'STEP 4 내 진로 맵',22:'Plan B',23:'To Do 예시',24:'To Do 내 차례',25:'마무리',26:'🎁 보너스 캘린더 (안 열면 여유 시간)',27:'🎁 보너스 부록'};
 const PER=[[1,10,[['👋 시작',1,2],['🖼️ 워밍업',3,4],['⚠️ 딥페이크',5,7],['🎤 STAGE 1',8,10]]],
-  [11,20,[['🧱 STAGE 2',11,14],['✅ STAGE 3',15,16],['🌳 맵 보기',17,20]]],
-  [21,26,[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['📅 보너스·여유',23,23,1],['✅ To Do',24,25],['🏁 마무리',26,26]]]];
+  [11,20,[['🧱 STAGE 2 파고들기',11,14],['✅ STAGE 3 확인',15,16],['🌳 맵 보기',17,20]]],
+  [21,26,[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['✅ To Do',23,24],['🏁 마무리',25,25],['🎁 보너스·여유',26,26,1]]]];
 let MM=MIN;const sum=(a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=MM[i]||0;return t};
 TT[99]='📝 만족도 조사';
 const svBox=document.getElementById('s-survey');try{svBox.checked=localStorage.getItem('cmh-board-survey')==='1'}catch(e){}
@@ -206,9 +206,9 @@ document.getElementById('s-btn').addEventListener('click',e=>{const b=e.target.c
   saveT()});
 let calOpen=false;
 function schedule(){
-  const SV=svBox.checked;MM=Object.assign({},MIN,SV?{23:0,99:10}:{});
-  const PL=[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],SV?[21,22,24,25,26,99]:[21,22,23,24,25,26]];
-  const PG=[PER[0][2],PER[1][2],SV?[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['✅ To Do',24,25],['🏁 마무리',26,26],['📝 만족도 조사',99,99,2]]:PER[2][2]];
+  const SV=svBox.checked;MM=Object.assign({},MIN,SV?{26:0,99:10}:{});
+  const PL=[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],SV?[21,22,23,24,25,99]:[21,22,23,24,25,26]];
+  const PG=[PER[0][2],PER[1][2],SV?[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['✅ To Do',23,24],['🏁 마무리',25,25],['📝 만족도 조사',99,99,2]]:PER[2][2]];
   const st=starts();const d=new Date();const now=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
   const bar=document.getElementById('sbar'),mk=document.getElementById('snowm'),nowEl=document.getElementById('s-now'),pace=document.getElementById('s-pace');
   const S=st||[0,60,120];const E=ends(S);const span=E[2]-S[0];
@@ -218,7 +218,7 @@ function schedule(){
     let t=S[k];
     h+=`<div class="sp" style="flex:${Math.max(E[k]-S[k],5)} 0 0;position:relative"><span class="sper">${k+5}교시${st?' · '+fmt(S[k]):''}</span>`+PG[k].map(g=>{const m=sum(g[1],g[2]);const a=t,b=t+m;t=b;
       const on=st&&now>=a&&now<b,past=st&&now>=b;
-      return `<div class="sg${g[3]===1?' opt':g[3]===2?' svy':''}${on?' on':past?' past':''}" style="--m:${m}"><b>${g[0]}</b><span>${g[1]===99?'설문':g[1]===g[2]?g[1]+'장':g[1]+'–'+g[2]+'장'} · ${m}분</span></div>`}).join('')+'</div>';
+      return `<div title="${g[0]} · ${m}분" class="sg${g[3]===1?' opt':g[3]===2?' svy':''}${on?' on':past?' past':''}" style="--m:${m}"><b>${g[0]}</b><span>${g[1]===99?'설문':g[1]===g[2]?g[1]+'장':g[1]+'–'+g[2]+'장'} · ${m}분</span></div>`}).join('')+'</div>';
     if(st&&now>=S[k]&&now<E[k]){let c=S[k];for(const i of PL[k]){const m=MM[i];if(!m)continue;if(now<c+m){planned=i;state={k,i,left:c+m-now,toEnd:S[k]+50-now};break}c+=m}
       if(!state)state={k,i:null,toEnd:E[k]-now};state.toEnd=E[k]-now}
     if(k&&st&&now>=E[k-1]&&now<S[k])state={brk:k,left:S[k]-now};
@@ -230,7 +230,7 @@ function schedule(){
   else if(now<S[0]){nowEl.innerHTML=`수업 시작 전 <small>5교시 ${fmt(S[0])} 시작까지 ${r(S[0]-now)}분 · 첫 장: 1장 ${TT[1]}</small>`}
   else if(now>=E[2]){nowEl.innerHTML='🏁 오늘 수업 끝 <small>수고하셨어요</small>'}
   else if(state&&state.brk){planned=PER[state.brk][0];nowEl.innerHTML=`☕ 쉬는 시간 <small>${state.brk+5}교시까지 ${r(state.left)}분 · 다음: ${PER[state.brk][0]}장 ${TT[PER[state.brk][0]]}</small>`}
-  else if(state&&state.i){const cal=state.i===23&&!calOpen?' (잠겨 있으면 막힌 학생 돕기·밀린 장 따라잡기)':'';
+  else if(state&&state.i){const cal=state.i===26&&!calOpen?' · 안 열었으면 막힌 학생 돕기·밀린 장 따라잡기':'';
     nowEl.innerHTML=state.i===99?`📝 만족도 조사 <small>끝까지 ${r(state.toEnd)}분</small>`:`${state.k+5}교시 · <b>${state.i}장</b> ${TT[state.i]}${cal} <small>이 장 ${r(state.left)}분 남음 · 쉬는 시간까지 ${r(state.toEnd)}분</small>`}
   else if(state){nowEl.innerHTML=`${state.k+5}교시 마무리 <small>남은 ${r(state.toEnd)}분 · 부록이나 밀린 장</small>`}
   const sb=document.getElementById('s-btn');
@@ -245,11 +245,12 @@ function schedule(){
   if(top&&planned&&planned!==99){const m=+top[0],df=m-planned;pace.className='space '+(df<0?'late':df>0?'early':'ok');
     pace.textContent=`학생 대부분 ${m}장 (${top[1]}명) · `+(df<0?`계획보다 ${-df}장 늦어요`:df>0?`계획보다 ${df}장 빨라요`:'계획대로')}
   else{pace.className='space';pace.textContent=top?`학생 대부분 ${top[0]}장 (${top[1]}명)`:''}
-  /* 캘린더 보너스: 22장(Plan B)까지 끝냈고 지금 ✋ 없는 학생 ÷ 접속한 학생 */
-  const ok=rows.filter(x=>x.slide>=22&&x.status!=='stuck'&&!(x.st||[]).some(e=>!e[2])).length,tot=rows.length,pc=tot?ok/tot:0;
+  /* 보너스 스테이지(26·27장): 24장(To Do 내 차례)까지 끝냈고 지금 ✋ 없는 학생 ÷ 접속한 학생 */
+  const ok=rows.filter(x=>x.slide>=24&&x.status!=='stuck'&&!(x.st||[]).some(e=>!e[2])).length,tot=rows.length,pc=tot?ok/tot:0;
   const g=document.getElementById('s-gate');
-  g.innerHTML=calOpen?'📅 캘린더 보너스 <b>열림</b><button data-gate="0">다시 잠그기</button>'
-    :`📅 캘린더 보너스 · 22장까지 막힘 없이 끝낸 학생 <b>${ok}/${tot}명</b>${tot?' ('+Math.round(pc*100)+'%)':''}<button data-gate="1" ${pc>=0.9&&tot?'class="go"':'disabled'} title="90%가 되면 누를 수 있어요">${pc>=0.9&&tot?'열기':'90%부터 열 수 있어요'}</button>`;
+  g.innerHTML=calOpen?'🎁 보너스 스테이지(26·27장) <b>열림</b><button data-gate="0">다시 숨기기</button>'
+    
+    :`🎁 보너스 스테이지(26·27장) · 24장까지 막힘 없이 끝낸 학생 <b>${ok}/${tot}명</b>${tot?' ('+Math.round(pc*100)+'%)':''}<button data-gate="1" ${pc>=0.9&&tot?'class="go"':'disabled'} title="90%가 되면 누를 수 있어요">${pc>=0.9&&tot?'열기':'90%부터 열 수 있어요'}</button>`;
 }
 document.getElementById('s-gate').addEventListener('click',e=>{const b=e.target.closest('[data-gate]');if(!b||b.disabled)return;const open=b.dataset.gate==='1';
   fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gate:'cal',open})}).then(r=>r.json()).then(d=>{calOpen=!!d.cal;schedule()})});
