@@ -381,6 +381,7 @@ main{padding-bottom:64px}
 .qt-box{max-width:640px;text-align:center;color:#fff;animation:gsBounce .5s both}
 .qt-p{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:2px solid rgba(255,255,255,.25)}
 .qt-p[hidden]{display:none}
+.qt-c{font:500 12px/1.4 var(--sans);color:rgba(255,255,255,.5);margin:6px 0 0}
 .qt-k{font:700 15px/1 var(--sans);color:#9FC6FF;letter-spacing:.5px}
 .qt-q{font:800 clamp(24px,4.6vw,38px)/1.45 var(--sans);margin:22px 0 14px;word-break:keep-all}
 .qt-w{font:600 15px/1.5 var(--sans);color:rgba(255,255,255,.65);margin:0}
@@ -883,7 +884,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
 </main>
 
 <div id="pb-msg"></div>
-<div id="qt" role="dialog" aria-modal="true" hidden><div class="qt-box"><img class="qt-p" alt="" hidden><div class="qt-k">💡 잠깐, 한 문장</div><p class="qt-q"></p><p class="qt-w"></p><button type="button" class="qt-go">계속하기 ▶</button></div></div>
+<div id="qt" role="dialog" aria-modal="true" hidden><div class="qt-box"><img class="qt-p" alt="" hidden><div class="qt-k">💡 잠깐, 한 문장</div><p class="qt-q"></p><p class="qt-w"></p><p class="qt-c"></p><button type="button" class="qt-go">계속하기 ▶</button></div></div>
 <div id="pbar"><div class="in" id="pbin">
   <label class="seat"><span>조</span><select id="pb-g" aria-label="조"></select></label><label class="seat"><span>번호</span><select id="pb-m" aria-label="조 안 번호"></select></label>
   <div class="cur">장<b id="pb-cur">1</b></div>
@@ -1091,12 +1092,12 @@ let TEA=0;
 $$('.go[data-go]').forEach(b=>b.addEventListener('click',()=>setCur(+b.dataset.go,true)));
 /* 쉬어 가기 문장: 이 장에 처음 들어올 때 한 번 */
 const QT={8:['AI가 당신을 대체하지는 않을 것이다. 하지만 AI를 사용하는 사람이 당신을 대체할 것이다.','카림 라카니 · 하버드 경영대학원 교수 (2023)','무서워할 필요 없어. 지금부터 세 시간, AI를 쓰는 쪽이 되어 보자.'],
- 11:['나는 특별한 재능이 없다. 다만 열정적으로 호기심이 많을 뿐이다.','알베르트 아인슈타인 · 1952년 편지에서','정답은 AI가 금방 내. 뭘 물어볼지는 네가 정하는 거야.'],
- 22:['21세기의 문맹은 글을 못 읽는 사람이 아니라, 배우고 잊고 다시 배우지 못하는 사람이다.','『미래 쇼크』(1970)에서 앨빈 토플러가 옮긴 심리학자 허버트 거주이의 말을 줄인 문장','길이 막히면 다시 배우면 돼. 그게 바로 Plan B야.']};
+ 11:['나는 특별한 재능이 없다. 다만 열정적으로 호기심이 많을 뿐이다.','알베르트 아인슈타인 · 1952년 편지에서','정답은 AI가 금방 내. 뭘 물어볼지는 네가 정하는 거야.','img/einstein-1947.jpg','사진: Orren Jack Turner, 1947 · 미국 의회도서관 · 퍼블릭 도메인'],
+ 22:['21세기의 문맹은 글을 못 읽는 사람이 아니라, 배우고 잊고 다시 배우지 못하는 사람이다.','『미래 쇼크』(1970)에서 앨빈 토플러가 옮긴 심리학자 허버트 거주이의 말을 줄인 문장','길이 막히면 다시 배우면 돼. 그게 바로 Plan B야.','img/toffler-evans.jpg','사진: Vern Evans, 2006 · CC BY-SA 2.0 · 얼굴 부분만 잘라 씀']};
 (function(){const box=$('#qt');if(!box)return;const seen=new Set(store.get('qt',[]));
   $('.qt-go',box).addEventListener('click',()=>{box.hidden=true;const c=cards.find(x=>+x.dataset.n===cur);if(c&&c.querySelector('.gs')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx');setTimeout(()=>c.classList.remove('fx'),3200)}});
   const _set=setCur;setCur=function(n,scroll){const before=cur;_set(n,scroll);const q=QT[cur];
-    if(q&&cur!==before&&!seen.has(cur)){seen.add(cur);store.set('qt',[...seen]);$('.qt-q',box).textContent='“'+q[0]+'”';$('.qt-w',box).textContent='— '+q[1];const im=$('.qt-p',box);if(q[3]){im.src=q[3];im.alt='';im.hidden=false}else im.hidden=true;box.hidden=false;$('.qt-go',box).focus()}}})();
+    if(q&&cur!==before&&!seen.has(cur)){seen.add(cur);store.set('qt',[...seen]);$('.qt-q',box).textContent='“'+q[0]+'”';$('.qt-w',box).textContent='— '+q[1];$('.qt-c',box).textContent=q[4]||'';const im=$('.qt-p',box);if(q[3]){im.src=q[3];im.alt='';im.hidden=false}else im.hidden=true;box.hidden=false;$('.qt-go',box).focus()}}})();
 /* 5장 밸런스 게임 투표: 선생님 화면 시간에 맞춰 1분 30초. 조·번호만 저장 */
 (function(){const q=$('.q1[data-q="deepfake"]'),box=$('#dfvt');if(!q||!box)return;const card=q.closest('section.c'),n5=+card.dataset.n;
   let d=null,off=0;const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
