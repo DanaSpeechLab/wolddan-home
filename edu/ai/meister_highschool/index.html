@@ -554,7 +554,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
     <li>노트북 왼쪽엔 이 화면, 오른쪽엔 <b>제미나이 창</b>. 프롬프트는 여기서 복사해서 붙여 넣으면 돼.</li>
   </ol>
   <div class="gem"><span class="gem-l">✨ 오늘 쓰는 AI</span><b class="gem-u">gemini.google.com</b><div class="gem-b"><a class="gem-go" href="https://gemini.google.com" target="_blank" rel="noopener">제미나이 열기 ↗</a><button type="button" class="gem-cp">주소 복사</button></div></div>
-  <p class="note">이름은 안 적어도 돼. 선생님 화면엔 조·번호랑 몇 장인지만 보여. 점수 같은 건 없어.<br>누른 기록(조·번호, 장 번호, 버튼)과 올린 캡처는 이름 없이 수업을 고치는 데만 쓰고 30일 뒤에 지워져. 칸에 쓴 글은 서버로 안 가고 이 노트북에만 남아.</p>
+  <p class="note">이름은 안 적어도 돼. 선생님 화면엔 조·번호랑 몇 장인지만 보여. 점수 같은 건 없어.<br>누른 기록(조·번호, 장 번호, 버튼, 장마다 머문 시간)과 올린 캡처는 이름 없이 수업을 고치는 데만 쓰고 30일 뒤에 지워져. 칸에 쓴 글은 서버로 안 가고 이 노트북에만 남아.</p>
 </section>
 
 <section class="c" data-n="2"><div class="hd"><span class="no">02</span><h2>🎁 오늘 끝나면 내 손에 남는 것</h2><span class="done-mark">완료</span></div>
@@ -1022,10 +1022,11 @@ function post(body,keep,withLog){const n=seatNo();if(!n)return Promise.reject(0)
   return fetch(API+'?room='+encodeURIComponent(room),{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>{if(!r.ok)throw 0})}
 /* 지금 보는 장: 장을 바꾸고 10초 동안 그대로면 한 번만 보낸다(저장 횟수 아끼기) */
 let vt,lastSent=0;
-function sendView(){clearTimeout(vt);vt=setTimeout(()=>{if(cur!==lastSent&&seatNo()){lastSent=cur;post({slide:cur,status:'view'}).catch(()=>{lastSent=0})}},10000)}
+function sendView(){clearTimeout(vt);vt=setTimeout(()=>{if(cur!==lastSent&&seatNo()){lastSent=cur;post({slide:cur,status:'view'},false,true).catch(()=>{lastSent=0})}},10000)}
 /* PoC 기록은 20분마다, 창을 닫거나 숨길 때 */
 setInterval(()=>{post({},false,true).catch(()=>{})},1200000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')post({},true,true).catch(()=>{})});
+/* 다른 창으로 갔다 온 시간은 머문 시간에서 뺀다 */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){log('hide');post({},true,true).catch(()=>{})}else log('show')});
 function bind(){
   const g=$('#pb-g'),m=$('#pb-m'),sv=+store.get('seat',0)||0;
   g.innerHTML='<option value="">–</option>'+[1,2,3,4,5,6,7,8,9].map(i=>'<option>'+i+'</option>').join('');
