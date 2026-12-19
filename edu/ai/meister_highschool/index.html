@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>[학생용] 충남기계공고 AI 체험 연수</title>
+<title>[학생용] AI 진로 맵 연수 · 도윤의 7단계</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
@@ -27,7 +27,7 @@ a{color:var(--vt)}
 #top .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 #top h1{font:600 16px/1.3 var(--sans);color:var(--strong);letter-spacing:-.2px}
 #top .hint{font:500 13px/1.3 var(--sans);color:var(--muted);white-space:nowrap}
-#jump{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#jump{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
 #jump button{font:600 13px/1 var(--mono);color:var(--text);background:var(--surface);border:1px solid var(--border);padding:7px 0;border-radius:3px;cursor:pointer;min-width:0}
 #jump button.ap{color:var(--muted)}
 #jump button.on{background:var(--strong);color:var(--bg);border-color:var(--strong)}
@@ -141,7 +141,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 #pbar .rx span{font:600 13px/1.3 var(--sans);color:var(--strong);flex:none}
 #pb-msg{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--strong);color:var(--bg);font:600 14.5px/1.3 var(--sans);padding:9px 14px;border-radius:4px;z-index:7;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #pb-msg.on{opacity:1}
-@media (max-width:420px){#pbar button{font-size:14px}#jump{grid-template-columns:repeat(8,1fr)}}
+@media (max-width:420px){#pbar button{font-size:14px}#jump{grid-template-columns:repeat(9,1fr)}}
 
 /* 결과물 캡처 올리기 */
 .shot{margin-top:14px;border:1.5px dashed var(--tick);border-radius:6px;padding:14px;text-align:center;cursor:pointer;outline:none;background:var(--bg)}
@@ -154,12 +154,56 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .shot.ok img{display:inline-block}
 .shot .st{font:600 14px/1.3 var(--sans);color:#4ADE80;margin-top:8px;min-height:1px}
 .shot .st.no{color:#F87171}
+.red{display:inline-block;background:#D64545;color:#fff;font-weight:600;padding:1px 7px;border-radius:3px}
+.grn{display:inline-block;background:#1F9D55;color:#fff;font-weight:600;padding:1px 7px;border-radius:3px}
+.takes div{display:grid;grid-template-columns:44px 1fr;column-gap:10px;padding:10px 0;border-top:1px solid var(--border)}
+.takes div:first-child{border-top:0}
+.takes .em{grid-row:span 2;font-size:32px;line-height:1.2;text-align:center}
+.takes b{font-size:16.5px}.takes div span:last-child{font-size:14px;color:var(--muted)}
+.fig{position:relative;margin:0 0 12px}.fig .pic{aspect-ratio:16/9;object-fit:cover}
+.pic{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--border)}
+.fig figcaption{position:absolute;right:6px;bottom:6px;font:600 11.5px/1 var(--mono);color:var(--strong);background:rgba(14,14,17,.8);padding:4px 6px;border:1px solid var(--tick)}
+.c>.pic{margin-bottom:12px}
+.steps7{display:flex;flex-wrap:wrap;gap:6px}
+.steps7 span{font:600 14px/1 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--tick);border-radius:14px;padding:8px 10px}
+.bub{background:var(--bg);border:1px solid var(--tick);border-radius:12px 12px 12px 3px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.jobs .ch{margin:0;text-align:center}
+.jobs.shown .ch[data-ai="1"]{border-color:var(--v);background:var(--vrow)}
+.jobs.shown .ch[data-ai="1"]::after{content:' ⭐'}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.minis span{font:600 13.5px/1 var(--sans);color:var(--text);border:1px dashed var(--tick);border-radius:14px;padding:7px 10px}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links .link{margin-top:0}
+.mtrees{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.mtrees{grid-template-columns:1fr}}
+.mtrees b{display:block;font-size:15px;margin-bottom:6px}
+.mtrees ol{list-style:none}
+.mtrees li{font-size:13.5px;line-height:1.35;color:var(--strong);background:var(--bg);border:1px dashed var(--tick);border-radius:4px;padding:6px 8px;margin-top:12px;position:relative}
+.mtrees li:first-child{margin-top:0;background:var(--strong);color:var(--bg);border:0}
+.mtrees li+li::before{content:'';position:absolute;left:14px;top:-13px;height:12px;border-left:1px solid var(--tick)}
+.mtrees li.now{border:1.5px solid var(--v);background:var(--vrow)}
+.code-in{display:block;width:100%;min-height:130px;margin-top:12px;font:400 13.5px/1.5 var(--mono);color:var(--strong);background:var(--bg);border:1px solid var(--tick);border-radius:4px;padding:10px;resize:vertical;outline:none}
+.code-in:focus{border-color:var(--v)}
+.merout{margin-top:10px;background:#F4F4F5;border-radius:4px;min-height:40px;padding:8px;overflow:auto;text-align:center;color:#333;font-size:14px}
+.merout:empty{display:none}.merout[data-mer]{min-height:320px}.merout[data-mer]:empty{display:block}
+.merout svg{max-width:100%;height:auto}
+.calbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.calbtn .link{margin-top:0}
+.calbtn .off{opacity:.4;pointer-events:none}
+select.sel{width:100%;font:500 15.5px/1.3 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--tick);padding:10px;border-radius:4px}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font:500 15.5px/1.4 var(--sans);color:var(--strong);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#1F9D55}
+.loop7{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;counter-reset:l}
+.loop7 span{counter-increment:l;font:600 14.5px/1.35 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--tick);border-radius:6px;padding:10px}
+.loop7 span::before{content:counter(l)' ';font:600 12px/1 var(--mono);color:var(--vt)}
+.row2{display:grid;grid-template-columns:1fr 150px;gap:6px;margin-bottom:6px}.row2 input{width:100%;font:500 15px/1.3 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--tick);padding:9px;border-radius:4px;outline:none;min-width:0}.row2 input:focus{border-color:var(--v)}
+.todo7{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.todo7 span{font:500 15px/1.4 var(--sans);color:var(--strong);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:8px 10px}
 </style>
 </head>
 <body>
 
 <header id="top"><div class="in">
-  <div class="row"><h1>AI 체험 연수 · 학생 화면</h1><span class="hint">칠판에 나온 장 번호를 눌러요</span></div>
+  <div class="row"><h1>🗺️ AI 진로 맵 · 학생 화면</h1><span class="hint">칠판에 나온 장 번호를 눌러요</span></div>
   <nav id="jump" aria-label="장 번호"></nav>
 </div></header>
 
@@ -167,28 +211,29 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 
 <div class="part">시작</div>
 
-<section class="c" data-n="1"><div class="hd"><span class="no">01</span><h2>오늘 할 일</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="1"><div class="hd"><span class="no">01</span><h2>👋 조·번호 고르고 시작</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li><b>AI 판별</b> · AI가 만들었을까, 사람이 만들었을까 <span class="mono note">03–08</span></li>
-    <li><b>AI 똑똑하게 쓰기</b> · 좋은 질문, 틀린 답 잡아내기 <span class="mono note">09–15</span></li>
-    <li><b>AI 네 컷 진로 로드맵</b> · AI로 그리는 10년 후의 나 <span class="mono note">16–20</span></li>
-  </ol>
-</section>
-
-<section class="c" data-n="2"><div class="hd"><span class="no">02</span><h2>이 화면 쓰는 법</h2><span class="done-mark">완료</span></div>
-  <ol class="st">
-    <li>아래 칸에서 <b>우리 조</b>와 <b>조 안의 내 번호</b>를 고른다. 선생님이 정해 준다.</li>
+    <li>맨 아래 칸에서 <b>우리 조</b>와 <b>조 안의 내 번호</b>를 고른다. 선생님이 정해 준다.</li>
     <li>칠판 화면이 넘어가면 맨 위에서 <b>같은 장 번호</b>를 누른다.</li>
-    <li>한 장을 다 하면 <b>다음으로 ➡️</b>, 막히면 <b>✋ 어려워요</b>를 누른다. 다한 사람은 같은 조 친구를 먼저 도와준다.</li>
-    <li>노트북은 각자 쓴다. 왼쪽에는 이 화면, 오른쪽에는 <b>AI이솦</b>을 띄운다. 프롬프트는 여기서 복사해 붙여 넣는다.</li>
+    <li>한 장을 다 하면 <span class="grn">다음으로 ➡️</span>, 막히면 <span class="red">✋ 어려워요</span>. 다한 사람은 같은 조 친구를 먼저 도와준다.</li>
+    <li>노트북 왼쪽엔 이 화면, 오른쪽엔 <b>AI 창</b>(제미나이 또는 AI이솦). 프롬프트는 여기서 복사해 붙여 넣는다.</li>
   </ol>
   <p class="note">이름은 적지 않는다. 선생님 화면에는 조·번호와 몇 장인지만 보인다. 점수는 없다.</p>
 </section>
 
-<div class="part">1교시 · AI 판별</div>
+<section class="c" data-n="2"><div class="hd"><span class="no">02</span><h2>🎁 오늘 끝나면 내 손에 남는 것</h2><span class="done-mark">완료</span></div>
+  <div class="takes">
+    <div><span class="em">🗺️</span><b>내 진로 맵 그림 1장</b><span>목표에서 거꾸로 짠 테크 트리</span></div>
+    <div><span class="em">📅</span><b>소목표마다 날짜가 박힌 캘린더</b><span>공식 날짜는 누리집에서 확인한 뒤에</span></div>
+    <div><span class="em">✅</span><b>이번 주 할 일 목록(To Do)</b><span>제미나이가 정리, 매주 일요일 점검</span></div>
+  </div>
+</section>
 
-<section class="c" data-n="3"><div class="hd"><span class="no">03</span><h2>사진과 화풍</h2><span class="done-mark">완료</span></div>
-  <p class="todo">칠판 화면을 본다. 사진 한 장(A)을 컴퓨터가 화가 다섯 명의 화풍으로 바꿨다.</p>
+<div class="part">5교시 · 워밍업 🔍</div>
+
+<section class="c" data-n="3"><div class="hd"><span class="no">03</span><h2>🖼️ 사진과 화풍</h2><span class="done-mark">완료</span></div>
+  <img class="pic" width="640" height="729" style="max-width:420px;margin:0 auto 12px" src="img/style-transfer.jpg" alt="사진 한 장을 화가 다섯 명의 화풍으로 바꾼 그림" loading="lazy">
+  <p class="todo">사진 한 장(A)을 컴퓨터가 화가 다섯 명의 화풍으로 바꿨다. 큰 그림은 누가 그렸을까?</p>
   <div class="q1" data-q="style">
     <button class="ch" data-a="0"><span class="k">?</span>큰 그림 다섯 장은 화가가 직접 그렸다</button>
     <button class="ch" data-a="1"><span class="k">?</span>큰 그림 다섯 장은 컴퓨터가 화풍을 흉내 냈다</button>
@@ -196,48 +241,90 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   </div>
 </section>
 
-<section class="c" data-n="4"><div class="hd"><span class="no">04</span><h2>AI로 쓴 글 고르기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="4"><div class="hd"><span class="no">04</span><h2>🕵️ AI가 쓴 글 고르기</h2><span class="done-mark">완료</span></div>
   <p class="todo">AI가 쓴 것 같은 글을 눌러 표시한다. 다 고르면 결과 보기.</p>
   <div id="g4">
-    <div class="txt" data-k="A"><div class="k"><span>글 A</span><span class="tg">AI</span><span></span></div>솔직히 선반 처음 돌릴 때 손 떨렸음. 칩 튄다고 보안경 쓰라 해서 썼는데 김 서려서 앞이 하나도 안 보였다ㅋㅋ 그래도 처음 깎은 거 집에 가져감.</div>
-    <div class="txt" data-k="B"><div class="k"><span>글 B</span><span class="tg">AI</span><span></span></div>실습 첫날은 설렘과 긴장이 공존하는 시간이었습니다. 선반의 원리를 배우며 안전의 중요성을 깊이 깨달았습니다. 앞으로 꾸준히 노력하여 성장하는 기술인이 되겠습니다.</div>
-    <div class="txt" data-k="C"><div class="k"><span>글 C</span><span class="tg">AI</span><span></span></div>오늘 점심으로는 영양 균형을 고려한 비빔밥을 추천합니다. 다양한 채소와 단백질로 오후 실습에 필요한 에너지를 얻을 수 있습니다.</div>
-    <div class="txt" data-k="D"><div class="k"><span>글 D</span><span class="tg">AI</span><span></span></div>학교 앞 분식집 라볶이 ㄱㄱ 2인분 시키면 튀김 하나 서비스 줌. 5교시 실습이면 많이 먹지 마셈 졸림</div>
+    <div class="txt" data-k="A"><div class="k"><span>글 A</span><span class="tg">AI</span><span></span></div>체육대회 계주 마지막 바퀴에서 신발 벗겨짐ㅋㅋ 그냥 양말로 뛰었는데 우리 반 2등함. 발바닥 아직도 얼얼</div>
+    <div class="txt" data-k="B"><div class="k"><span>글 B</span><span class="tg">AI</span><span></span></div>체육대회는 친구들과 협동의 가치를 배울 수 있는 뜻깊은 시간이었습니다. 앞으로도 서로를 배려하며 함께 성장하는 학생이 되겠습니다.</div>
+    <div class="txt" data-k="C"><div class="k"><span>글 C</span><span class="tg">AI</span><span></span></div>오늘 점심으로는 영양 균형을 고려한 비빔밥을 추천합니다. 다양한 채소와 단백질로 오후 수업에 필요한 에너지를 얻을 수 있습니다.</div>
+    <div class="txt" data-k="D"><div class="k"><span>글 D</span><span class="tg">AI</span><span></span></div>학교 앞 분식집 라볶이 ㄱㄱ 2인분 시키면 튀김 하나 서비스 줌. 5교시 체육이면 많이 먹지 마셈 졸림</div>
     <button class="btn" data-show="#g4">결과 보기</button>
     <p class="fb" data-after="#g4"><b>네 편 모두 AI가 썼다.</b> A와 D는 고등학생 말투를 흉내 내라고 시킨 글이다. 말투만 보고는 가려낼 수 없다.</p>
   </div>
 </section>
 
-<section class="c" data-n="5"><div class="hd"><span class="no">05</span><h2>다음 말 맞히기</h2><span class="done-mark">완료</span></div>
-  <p class="todo">“선반 작업 전에는 반드시 ______” AI가 가장 많이 고를 말을 누른다.</p>
+<section class="c" data-n="5"><div class="hd"><span class="no">05</span><h2>🧩 빈칸 맞히기 · 호주의 수도는?</h2><span class="done-mark">완료</span></div>
+  <p class="todo">“호주의 수도는 ______” 빈칸에 들어갈 말을 누른다.</p>
   <div class="q1" data-q="next" data-show-all>
-    <button class="ch" data-a="1"><span class="k">A</span>보안경을 쓴다<span class="pc">58%</span></button>
-    <button class="ch" data-a="0"><span class="k">B</span>전원을 확인한다<span class="pc">24%</span></button>
-    <button class="ch" data-a="0"><span class="k">C</span>공구를 정리한다<span class="pc">13%</span></button>
-    <button class="ch" data-a="0"><span class="k">D</span>노래를 튼다<span class="pc">5%</span></button>
-    <p class="fb" data-ok="<b>맞다.</b> AI는 확률이 높은 말을 한 칸씩 이어 붙인다. 그래서 그럴듯하게 틀릴 수 있다." data-no="AI는 <b>확률이 가장 높은 말</b>을 고른다. 확률이 높은 말을 이어 붙이다 보니 그럴듯하게 틀릴 수 있다."></p>
-    <p class="note">확률은 원리를 보여주려고 정한 예시값이다.</p>
+    <button class="ch" data-a="0" data-fb="<b>시드니를 골랐다.</b> 호주 얘기에 가장 많이 나오는 도시라서 AI도 자주 고른다. 정답은 캔버라."><span class="k">A</span>시드니<span class="pc">52%</span></button>
+    <button class="ch" data-a="1" data-fb="<b>캔버라가 정답.</b> 그런데 많이 본 말을 고르는 AI는 시드니를 더 자주 고른다."><span class="k">B</span>캔버라<span class="pc">30%</span></button>
+    <button class="ch" data-a="0" data-fb="정답은 캔버라. AI는 많이 본 말(시드니)을 더 자주 고른다."><span class="k">C</span>멜버른<span class="pc">13%</span></button>
+    <button class="ch" data-a="0" data-fb="정답은 캔버라. AI는 많이 본 말(시드니)을 더 자주 고른다."><span class="k">D</span>퍼스<span class="pc">5%</span></button>
+    <p class="fb"></p>
+    <p class="note">AI는 뜻을 알고 쓰는 게 아니라 많이 본 말을 한 칸씩 이어 붙인다. 그래서 그럴듯하게 틀린다. 숫자는 원리를 보여 주는 예시값.</p>
   </div>
-  <div class="lab">판별 단서 4</div>
-  <table class="t">
-    <tr><td>글자</td><td>간판·메뉴판 글자가 뭉개진다</td></tr>
-    <tr><td>손</td><td>손가락 개수·모양이 이상하다</td></tr>
-    <tr><td>매끈함</td><td>피부·빛이 광고처럼 너무 완벽하다</td></tr>
-    <tr><td>글</td><td>말투로는 못 가린다. 누가 썼는지 출처를 묻는다</td></tr>
-  </table>
 </section>
 
-<section class="c" data-n="6"><div class="hd"><span class="no">06</span><h2>단톡방 합성 영상, 나라면?</h2><span class="done-mark">완료</span></div>
-  <p class="todo">가상 상황: 단톡방에 아는 사람 얼굴을 합성한 영상이 올라왔다. 한 사람이 30명에게 보내면 두 번 만에 900명이 본다.</p>
+<div class="part">5교시 · STEP 1 🎤 나를 인터뷰시키기</div>
+
+<section class="c" data-n="6"><div class="hd"><span class="no">06</span><h2>🧑‍🔧 가상 인물 도윤, 꿈은 아직 없음</h2><span class="done-mark">완료</span></div>
+  <figure class="fig"><img class="pic" src="img/doyun-shop.jpg" alt="실습실에서 기차 모형을 고치는 가상 인물 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <table class="t">
+    <tr><td>지금</td><td>고1, 2026년 12월</td></tr>
+    <tr><td>좋아하는 것</td><td>기차 영상 🚄, 고장 난 물건 뜯어보기 🔧, 게임 🎮</td></tr>
+    <tr><td>고민</td><td>"하고 싶은 게 딱히 없는데…"</td></tr>
+  </table>
+  <div class="lab">도윤이 오늘 하는 7단계 · 나도 똑같이</div>
+  <div class="steps7"><span>🎤 인터뷰</span><span>🔍 파고들기</span><span>✅ 확인</span><span>🌳 진로 맵</span><span>🔀 Plan B</span><span>📅 캘린더</span><span>✅ To Do</span></div>
+</section>
+
+<section class="c" data-n="7"><div class="hd"><span class="no">07</span><h2>🎤 STEP 1 · 도윤은 AI한테 이렇게 물었다</h2><span class="done-mark">완료</span></div>
+  <figure class="fig" data-ph><img class="pic" src="img/d-step1.jpg" alt="AI에게 인터뷰 받는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <div class="pr">너는 고등학생 진로 상담 선생님이야. 나는 고1인데 하고 싶은 일을 아직 몰라. 나한테 질문을 하나씩, 5개 해 줘. 내가 다 답하면 어울리는 직업 3개를 이유와 함께 추천해 줘.</div>
+  <div class="lab">도윤의 답 (5개 중 3개)</div>
+  <div class="bub">시간 가는 줄 모르는 건? <b>기차 영상 보기</b></div>
+  <div class="bub">최근에 뭘 고쳐 봤어? <b>체인 빠진 자전거</b></div>
+  <div class="bub">싫은 건? <b>사람 많은 곳에서 말하기</b></div>
+  <div class="lab">🎯 AI가 도윤에게 추천한 직업 3개를 맞혀 봐</div>
+  <div id="jobs" class="jobs">
+    <button class="ch jb" data-ai="1">철도차량 정비원</button><button class="ch jb" data-ai="0">프로게이머</button><button class="ch jb" data-ai="1">설비 보전원</button><button class="ch jb" data-ai="0">바리스타</button><button class="ch jb" data-ai="1">게임 QA 테스터</button><button class="ch jb" data-ai="0">웹툰 작가</button>
+  </div>
+  <button class="btn" id="jobs-rv">AI 추천 보기</button>
+  <p class="fb" id="jobs-fb"></p>
+</section>
+
+<section class="c" data-n="8"><div class="hd"><span class="no">08</span><h2>🎤 내 차례 · 질문 5개에 답하고 후보 3개 받기</h2><span class="done-mark">완료</span></div>
+  <ol class="st">
+    <li>아래 프롬프트를 <b>복사</b>해서 AI 창에 붙여 넣는다.</li>
+    <li>질문에 하나씩 답한다. "몰라"도 답이다.</li>
+    <li>조원 한 명에게 "나 뭐 잘하는 것 같아?" 묻고, 들은 말을 6번째 답으로 넣는다.</li>
+    <li>후보 3개를 받으면 아래에 적고, 마음 가는 1개에 ⭐</li>
+  </ol>
+  <div class="pr" id="p8">너는 고등학생 진로 상담 선생님이야. 나는 고1인데 하고 싶은 일을 아직 몰라. 나한테 질문을 하나씩, 5개 해 줘. 내가 다 답하면 어울리는 직업 3개를 이유와 함께 추천해 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p8">프롬프트 복사</button></div>
+  <p class="note">💡 아직 떠오르지 않으면 유튜브 첫 화면 영상 3개 제목을 그대로 답에 넣는다. 이름·학교·전화번호는 넣지 않는다.</p>
+  <label class="fld"><span>⭐ 마음 가는 후보 1개</span><input data-save="job" placeholder="예: 게임 QA 테스터"></label>
+  <div class="minis"><span>🎨 웹툰 배경 작가</span><span>🍰 제과제빵사</span><span>🐶 반려동물 미용사</span><span>🎬 영상 편집자</span><span>🚁 드론 정비사</span><span>⚡ 전기차 정비사</span></div>
+  <p class="note">다른 친구들이 받은 후보 예시. 기계 쪽이 아니어도 된다.</p>
+  <div class="shot" tabindex="0" data-shot>
+    <div class="big">📸 AI가 준 후보 3개 캡처해서 올리기</div>
+    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
+    <div class="warn">이름·계정 사진이 보이면 그 부분은 빼고 캡처한다. 선생님만 본다.</div>
+    <img alt=""><div class="st"></div>
+  </div>
+</section>
+
+<section class="c" data-n="9"><div class="hd"><span class="no">09</span><h2>⚠️ 단톡방 합성 영상, 나라면?</h2><span class="done-mark">완료</span></div>
+  <figure class="fig"><img class="pic" src="img/df-teen.jpg" alt="휴대폰 화면을 보고 당황한 고등학생" loading="lazy"><figcaption>AI 생성 이미지 · 가상 상황</figcaption></figure>
+  <p class="todo">밤 11시, 반 단톡방에 같은 반 친구 얼굴을 합성한 영상이 올라왔다. 나라면?</p>
   <div class="q1" data-q="deepfake">
-    <button class="ch" data-a="0" data-fb="반응만 해도 영상이 더 퍼지게 돕는다. 보기만 해도 처벌받을 수 있다."><span class="k">A</span>웃기니까 반응만 하고 넘어간다</button>
-    <button class="ch" data-a="0" data-fb="보내는 순간 <b>유포</b>다. 다음 장의 판결을 본다."><span class="k">B</span>친한 친구 방에 “이거 봄?” 하고 보낸다</button>
-    <button class="ch" data-a="1" data-fb="<b>맞다.</b> 저장도 하지 않는다. 학교폭력 신고는 117."><span class="k">C</span>저장하지 않고, 선생님이나 117에 알린다</button>
+    <button class="ch" data-a="0" data-fb="그 마음 이해된다. 그래도 반응만 해도 영상이 더 퍼진다. 보기만 해도 처벌받을 수 있다."><span class="k">A</span>못 본 척 넘긴다</button>
+    <button class="ch" data-a="1" data-fb="<b>쉽지 않은 선택.</b> 저장·전달하지 않고, 믿는 어른 한 명에게 따로 말한다. 얼굴 보고 말하기 어려우면 문자 #0117, 전화 117."><span class="k">B</span>어른에게 알린다</button>
     <p class="fb"></p>
   </div>
 </section>
 
-<section class="c" data-n="7"><div class="hd"><span class="no">07</span><h2>딥페이크 실제 판결</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="10"><div class="hd"><span class="no">10</span><h2>⚖️ 딥페이크 실제 판결</h2><span class="done-mark">완료</span></div>
   <table class="t">
     <tr><td>처벌 나이</td><td>만 14세부터 형사처벌</td></tr>
     <tr><td>처벌 행위</td><td>제작·유포, 그리고 소지·구입·저장·시청까지 (2024.10 법 개정)</td></tr>
@@ -245,218 +332,211 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
     <tr><td>2026.09 인천</td><td>교사 5명·학원 여중생 6명, 35차례 제작 → 징역 장기 2년·단기 1년 6개월, 법정구속</td></tr>
   </table>
   <p class="note">출처: 경향신문 2025.12.19 · 경인일보 2026.09.16 · YTN · 대법원 2024도17801</p>
+  <div class="lab">AI 쓸 때 약속</div>
+  <ol class="st"><li><b>표시하기</b> · AI로 만든 건 ‘AI 생성물’이라고 적는다</li><li><b>허락받기</b> · 남의 얼굴·목소리는 허락 없이 쓰지 않는다</li><li><b>책임지기</b> · 내보낸 사람이 책임진다</li></ol>
 </section>
 
-<section class="c" data-n="8"><div class="hd"><span class="no">08</span><h2>AI 윤리 3원칙 · 미션 1 완료</h2><span class="done-mark">완료</span></div>
-  <ol class="st">
-    <li><b>표시하기</b> · AI를 썼다면 ‘AI 생성물’이라고 적는다</li>
-    <li><b>허락받기</b> · 남의 얼굴·목소리는 허락 없이 쓰지 않는다</li>
-    <li><b>책임지기</b> · AI가 만들어도 내보낸 사람이 책임진다</li>
-  </ol>
-</section>
+<div class="part">6교시 · STEP 2 🔍 직업 파고들기</div>
 
-<div class="part">2교시 · AI 똑똑하게 쓰기</div>
-
-<section class="c" data-n="9"><div class="hd"><span class="no">09</span><h2>같은 AI, 다른 질문</h2><span class="done-mark">완료</span></div>
-  <p class="todo">내일 실습에서 바로 쓸 수 있는 답이 나오는 프롬프트는?</p>
+<section class="c" data-n="11"><div class="hd"><span class="no">11</span><h2>🔍 STEP 2 · 같은 AI, 다른 질문</h2><span class="done-mark">완료</span></div>
+  <p class="todo">오늘 바로 할 일이 보이는 답이 나오는 프롬프트는?</p>
   <div class="q1" data-q="duel">
-    <button class="ch" data-a="0" data-fb="이 질문에는 용접의 정의와 종류가 12줄 나온다. 내일 실습에는 쓰기 어렵다."><span class="k">A</span>용접 알려줘</button>
-    <button class="ch" data-a="1" data-fb="<b>맞다.</b> 안전 수칙 5줄이 번호 목록으로 나온다. 다음 장에서 이 문장을 뜯어 본다."><span class="k">B</span>너는 기계과 선생님이야. 나는 용접을 처음 배우는 1학년이야. 첫 실습 전에 꼭 지킬 안전 수칙을 5줄 번호 목록으로 알려줘.</button>
+    <button class="ch" data-a="0" data-fb="AI가 도윤이 고1인지, 바로 취업하고 싶은지 몰라서 대학 얘기부터 한다."><span class="k">A</span>코레일 정비사 되는 법 알려줘</button>
+    <button class="ch" data-a="1" data-fb="<b>맞다.</b> 고1부터 고3까지 할 일이 표로 나온다. 다음 장에서 이 문장을 4칸으로 뜯어 본다."><span class="k">B</span>너는 공기업 채용 담당자야. 나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어. 채용 절차와 지금부터 할 일을 학년별 표로 알려 줘.</button>
     <p class="fb"></p>
   </div>
 </section>
 
-<section class="c" data-n="10"><div class="hd"><span class="no">10</span><h2>프롬프트 뜯어 보기</h2><span class="done-mark">완료</span></div>
-  <table class="t">
-    <tr><td>역할</td><td>너는 기계과 선생님이야.</td></tr>
-    <tr><td>상황</td><td>나는 용접을 처음 배우는 1학년이야.</td></tr>
-    <tr><td>요청</td><td>첫 실습 전에 꼭 지킬 안전 수칙을</td></tr>
-    <tr><td>형식</td><td>5줄 번호 목록으로 알려줘.</td></tr>
-  </table>
-  <p class="todo" style="margin-top:12px">복사해서 AI이솦에 붙여 넣고 답을 본다.</p>
-  <div class="pr" id="p10">너는 기계과 선생님이야. 나는 용접을 처음 배우는 1학년이야. 첫 실습 전에 꼭 지킬 안전 수칙을 5줄 번호 목록으로 알려줘.</div>
-  <div class="cprow"><button class="cp" data-copy-from="#p10">프롬프트 복사</button></div>
+<section class="c" data-n="12"><div class="hd"><span class="no">12</span><h2>🔬 도윤의 프롬프트, 4칸으로 뜯어 보기</h2><span class="done-mark">완료</span></div>
+  <div class="four">
+    <div><b>① 역할</b><span>너는 공기업 채용 담당자야.</span></div>
+    <div><b>② 상황</b><span>나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어.</span></div>
+    <div class="must"><b>③ 요청 · 제일 중요</b><span>채용 절차와 지금부터 할 일을</span></div>
+    <div><b>④ 형식</b><span>학년별 표로 알려 줘.</span></div>
+  </div>
+  <p class="note">② 상황이 빠지면 AI는 대학 얘기부터 한다. ④ 표로 받으면 STEP 4 진로 맵으로 옮기기 쉽다.</p>
 </section>
 
-<section class="c" data-n="11"><div class="hd"><span class="no">11</span><h2>내 프롬프트 조립</h2><span class="done-mark">완료</span></div>
-  <p class="todo">네 칸을 채우면 한 문장으로 합쳐진다. 다음 장 PC 견적에 바로 쓴다.</p>
+<section class="c" data-n="13"><div class="hd"><span class="no">13</span><h2>🔍 내 차례 · 내 후보를 4칸으로 파고들기</h2><span class="done-mark">완료</span></div>
+  <p class="todo">8장에서 ⭐한 후보로 칸을 채운다. 비워 두면 예시(웹툰)가 들어간다.</p>
   <div id="bld">
-    <label class="fld"><span>01 역할 · 누구처럼 답할까</span><input data-k="r" placeholder="컴퓨터 조립 전문가"></label>
-    <label class="fld"><span>02 상황 · 나는 누구, 어떤 상황</span><input data-k="s" placeholder="나는 게임을 좋아하는 고등학생이고 예산은 150만 원이야"></label>
-    <label class="fld"><span>03 요청 · 정확히 무엇을</span><input data-k="q" placeholder="게이밍 PC 견적을 짜 줘"></label>
-    <label class="fld"><span>04 형식 · 어떤 모양으로</span><input data-k="f" placeholder="부품, 제품명, 가격을 표로"></label>
+    <label class="fld"><span>① 역할 · 누구처럼 답할까</span><input data-k="r" placeholder="웹툰 PD"></label>
+    <label class="fld"><span>② 상황 · 나는 누구, 무엇을 원하나</span><input data-k="s" placeholder="나는 고1이고 웹툰 작가가 되고 싶어"></label>
+    <label class="fld"><span>③ 요청 · 정확히 무엇을</span><input data-k="q" placeholder="데뷔하는 길과 지금부터 할 일을"></label>
+    <label class="fld"><span>④ 형식 · 어떤 모양으로</span><input data-k="f" placeholder="학년별 표로"></label>
   </div>
-  <div class="lab">합쳐진 문장</div>
+  <div class="lab">합쳐진 프롬프트</div>
   <div class="prev" id="bld-prev"></div>
   <div class="cprow"><button class="cp" data-copy-build="#bld">합쳐서 복사</button></div>
+  <p class="note">AI 답의 표에서 <b>날짜나 조건 1개</b>를 골라 두면 다음 STEP에서 쓴다.</p>
 </section>
 
-<section class="c" data-n="12"><div class="hd"><span class="no">12</span><h2>AI 이상형 월드컵 · 150만 원 게이밍 PC</h2><span class="done-mark">완료</span></div>
-  <ol class="st">
-    <li>11장에서 만든 프롬프트를 복사한다 (빈칸이면 예시 문장이 들어간다).</li>
-    <li>AI이솦에서 선생님이 정해 준 AI에 붙여 넣는다.</li>
-    <li>부품·제품명·가격 표가 나오면 <b>다음으로 ➡️</b></li>
-    <li>칠판 토너먼트에서 1등 견적을 고른다.</li>
-  </ol>
-  <div class="cprow"><button class="cp" data-copy-build="#bld">11장 프롬프트 복사</button></div>
-  <div class="shot" tabindex="0" data-shot>
-    <div class="big">📸 내 결과 캡처해서 올리기</div>
-    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
-    <div class="warn">이름·계정 사진이 보이면 그 부분은 빼고 캡처한다. 선생님만 본다.</div>
-    <img alt=""><div class="st"></div>
-  </div>
-</section>
+<div class="part">6교시 · STEP 3 ✅ AI 답 확인</div>
 
-<section class="c" data-n="13"><div class="hd"><span class="no">13</span><h2>AI 답 5줄 중 틀린 3줄 찾기</h2><span class="done-mark">완료</span></div>
-  <p class="todo">질문: 기계과 1학년이 알아야 할 기초 상식 알려줘. 틀린 줄을 눌러 표시하고 정답 확인.</p>
+<section class="c" data-n="14"><div class="hd"><span class="no">14</span><h2>✅ STEP 3 · 도윤이 받은 답, 틀린 줄 찾기</h2><span class="done-mark">완료</span></div>
+  <p class="todo">수상한 줄을 눌러 표시하고 정답 확인. (수업용 예시 답)</p>
   <div id="g13">
-    <div class="el bad"><span class="n">01</span><div>M10 볼트의 10은 볼트 길이가 10mm라는 뜻입니다.<span class="fx">→ 틀림. 10은 나사 바깥지름 10mm다.</span></div></div>
-    <div class="el bad"><span class="n">02</span><div>1인치는 2.54mm입니다.<span class="fx">→ 틀림. 1인치는 25.4mm다 (2.54cm).</span></div></div>
-    <div class="el"><span class="n">03</span><div>많이 쓰는 버니어 캘리퍼스는 0.05mm 단위까지 읽을 수 있습니다.<span class="fx">→ 맞음.</span></div></div>
-    <div class="el bad"><span class="n">04</span><div>선반 작업 때는 손 보호를 위해 면장갑을 끼는 것이 좋습니다.<span class="fx">→ 틀림. 회전하는 기계에 장갑이 말려 들어간다. 장갑 금지.</span></div></div>
-    <div class="el"><span class="n">05</span><div>칩이 튀는 작업에서는 보안경을 씁니다.<span class="fx">→ 맞음.</span></div></div>
-    <div class="cprow" style="justify-content:flex-start"><button class="btn" data-errs="#g13">정답 확인</button></div>
-    <p class="fb" id="g13-res"></p>
+    <div class="el"><span class="n">01</span><div>기능사 시험은 필기에 붙은 뒤 실기를 본다.<div class="fx">→ 맞음.</div></div></div>
+    <div class="el bad"><span class="n">02</span><div>2027년 첫 기능사 필기 원서는 2월 중순에 낸다.<div class="fx">→ 틀림. 큐넷 2027 시행공고: 1월 5일~8일.</div></div></div>
+    <div class="el"><span class="n">03</span><div>코레일 고졸 채용은 학교장 추천을 받아야 지원할 수 있다.<div class="fx">→ 맞음. 조건은 해마다 공고에서 확인.</div></div></div>
+    <div class="el bad"><span class="n">04</span><div>기능사 시험은 1년에 한 번뿐이라 놓치면 1년을 기다린다.<div class="fx">→ 틀림. 정기 기능사는 1년에 4번.</div></div></div>
+    <div class="el"><span class="n">05</span><div>코레일 필기에는 직업기초능력(NCS) 문제가 나온다.<div class="fx">→ 맞음.</div></div></div>
   </div>
+  <button class="btn" data-errs style="margin-top:10px">정답 확인</button>
+  <p class="fb" id="g13-res"></p>
 </section>
 
-<section class="c" data-n="14"><div class="hd"><span class="no">14</span><h2>AI 답 확인법 3가지</h2><span class="done-mark">완료</span></div>
-  <table class="t">
-    <tr><td>01 공식 자료</td><td>교과서, KS 규격, 기관 누리집 · 교과서 단위표에서 1인치 = 25.4mm 확인</td></tr>
-    <tr><td>02 사람</td><td>실습 선생님, 현장 선배 · “선반에서 장갑 껴도 돼요?”</td></tr>
-    <tr><td>03 직접 재기 · 교차 확인</td><td>공구로 재 보기, AI이솦의 다른 AI 2개에 같은 질문</td></tr>
-  </table>
-  <p class="todo" style="margin-top:12px">앞 장의 오류 하나를 골라 세 방법 중 하나로 확인한다. AI끼리 답이 같아도 같이 틀릴 수 있다.</p>
+<section class="c" data-n="15"><div class="hd"><span class="no">15</span><h2>🔎 내 차례 · 날짜 1개, 공식 누리집에서 확인</h2><span class="done-mark">완료</span></div>
+  <figure class="fig" data-ph><img class="pic" src="img/d-step3.jpg" alt="노트북과 휴대폰으로 날짜를 확인하는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <p class="todo">13장 AI 답에서 고른 날짜나 조건을 아래 누리집에서 찾는다. AI끼리 답이 같아도 같이 틀릴 수 있다.</p>
+  <div class="links"><a class="link" href="https://www.q-net.or.kr" target="_blank" rel="noopener">🪪 큐넷 · 자격증</a><a class="link" href="https://www.work24.go.kr" target="_blank" rel="noopener">💼 고용24 · 채용</a><a class="link" href="https://www.career.go.kr" target="_blank" rel="noopener">🧭 커리어넷 · 직업 정보</a></div>
+  <label class="fld" style="margin-top:12px"><span>AI가 말한 것</span><input data-save="ai-said" placeholder="예: 제과기능사 필기 접수 2월 중순"></label>
+  <label class="fld"><span>공식 누리집에서 확인한 것</span><input data-save="checked" placeholder="예: 2027.1.5~8 (큐넷) · 못 찾으면 '확인 필요'"></label>
+  <p class="note">이 칸은 이 노트북에만 남는다.</p>
 </section>
 
-<section class="c" data-n="15"><div class="hd"><span class="no">15</span><h2>AI 사용 OX · 미션 2 완료</h2><span class="done-mark">완료</span></div>
-  <p class="todo">문장마다 O 또는 X를 누른다. 6문장 중 괜찮은 것은 3개.</p>
-  <div id="g15">
-    <div class="ox" data-a="X"><span class="q">자기소개서 쓰려고 내 주민등록번호와 집 주소를 AI에 넣었다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
-    <div class="ox" data-a="X"><span class="q">AI가 쓴 실습 보고서를 이름만 바꿔서 냈다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
-    <div class="ox" data-a="O"><span class="q">AI 답을 교과서로 한 번 더 확인했다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
-    <div class="ox" data-a="X"><span class="q">친구 얼굴 사진을 허락 없이 AI로 합성했다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
-    <div class="ox" data-a="O"><span class="q">보고서 끝에 “자료 조사에 AI(ChatGPT)를 썼고, 출처를 다시 확인했다”고 적었다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
-    <div class="ox" data-a="O"><span class="q">아이디어만 얻고 문장은 내가 다시 썼다</span><span class="bt"><button>O</button><button>X</button></span><span class="r"></span></div>
+<div class="part">6교시 · STEP 4 🌳 진로 맵 그리기</div>
+
+<section class="c" data-n="16"><div class="hd"><span class="no">16</span><h2>🌳 STEP 4 · 목표에서 거꾸로, 스킬 트리처럼</h2><span class="done-mark">완료</span></div>
+  <figure class="fig" data-ph><img class="pic" src="img/d-step4.jpg" alt="화이트보드에 진로 맵을 그리는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <ol class="st">
+    <li><b>끝 칸</b> · 목표와 날짜를 맨 위에</li>
+    <li><b>먼저 필요한 것</b> · AI에게 앞 칸 2~3개 묻기</li>
+    <li><b>반복</b> · 이번 달에 할 일이 나올 때까지</li>
+    <li><b>색칠</b> · 확인한 날짜만 보라, 나머지는 회색</li>
+  </ol>
+  <div class="pr" id="p16">너는 진로 상담 선생님이야. 나는 고1이고, 오늘은 2026년 12월 21일이야. 내 목표: <input class="pin" style="width:10em" placeholder="웹툰 작가 데뷔">, 언제까지: <input class="pin" placeholder="2029년 2월">. 그 목표를 이루려면 먼저 갖춰야 할 것 3가지와, 각각 그 전에 필요한 것을 한 단계씩 더 알려 줘. 날짜가 있는 건 날짜도 적어서 표로.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p16">프롬프트 복사</button></div>
+</section>
+
+<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>🚄 도윤의 진로 맵</h2><span class="done-mark">완료</span></div>
+  <div class="merout" data-mer="doyun"></div>
+  <p class="note">보라 = 큐넷에서 확인한 날짜. 나머지는 매년 공고에서 확인할 것. 목표는 2028년인데 첫 마감은 2주 뒤 1월 5일.</p>
+</section>
+
+<section class="c" data-n="18"><div class="hd"><span class="no">18</span><h2>🎨🍰🎮 목표가 달라도 짜는 법은 같다</h2><span class="done-mark">완료</span></div>
+  <div class="mtrees">
+    <div><b>🎨 웹툰 작가 데뷔</b><ol><li>플랫폼 도전 연재</li><li>포트폴리오 20컷</li><li>공모전 1번 도전</li><li>매주 1편 SNS 연재</li><li class="now">이번 달 · 4컷 1편 그리기</li></ol></div>
+    <div><b>🍰 내 이름 걸린 빵</b><ol><li>베이커리 취업</li><li>실기 합격</li><li>실기 연습 · 동네 빵집 견학</li><li>제과기능사 필기 (큐넷 확인)</li><li class="now">이번 달 · 머핀 굽는 영상 1개</li></ol></div>
+    <div><b>🎮 게임 QA 테스터</b><ol><li>게임사 QA 지원</li><li>포트폴리오 정리</li><li>게임잼 1번 참가</li><li>무료 엔진으로 미니 게임 1개</li><li class="now">이번 달 · 하는 게임 버그 3개 기록</li></ol></div>
   </div>
-  <div class="lab">안전 3규칙</div>
-  <ol class="st"><li>개인정보 넣지 않기</li><li>그대로 베끼지 않기</li><li>사실 확인하기</li></ol>
+  <p class="note">세 명 모두 가상 인물. 맨 아래 칸은 이번 달 안에 할 수 있는 일이어야 한다.</p>
 </section>
 
-<div class="part">3교시 · AI 네 컷 진로 로드맵</div>
-
-<section class="c" data-n="16"><div class="hd"><span class="no">16</span><h2>AI에게 묻기 전에 내 기획 먼저</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="19"><div class="hd"><span class="no">19</span><h2>✨ 표를 그림으로 · mermaid 코드 붙여 넣기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li>내가 먼저 정한다</li><li>AI에게 묻는다</li><li>결과를 보고 다시 묻는다</li><li>최종 판단은 내가</li>
+    <li>16장 표가 나온 AI 창에 아래 문장을 붙여 넣는다.</li>
+    <li>AI가 준 코드만 복사해서 아래 칸에 붙인다.</li>
+    <li><b>그림 그리기</b>를 누른다. 오류가 나면 "오류 난 부분 고쳐서 다시 줘"</li>
   </ol>
-  <p class="note">기획 없이 물으면 AI가 정한 방향으로 끌려간다.</p>
+  <div class="pr" id="p19">방금 그 표를 mermaid flowchart BT 코드로 바꿔 줘. 화살표는 이번 달 할 일에서 목표 쪽으로. 코드만 보여 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p19">문장 복사</button></div>
+  <textarea id="mer-in" class="code-in" spellcheck="false" placeholder="여기에 mermaid 코드를 붙여 넣는다"></textarea>
+  <div class="cprow"><button class="btn" id="mer-ex">도윤 예시 넣기</button><button class="cp" id="mer-go">🖌️ 그림 그리기</button></div>
+  <div class="merout" id="mer-out"></div>
 </section>
 
-<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>좋아하는 것 + 친구 추천 → 직업 추천</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>🌳 내 차례 · 내 진로 맵 완성하고 올리기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li>좋아하는 것 3개를 적는다. 떠오르지 않으면 <b>요즘 유튜브에서 자주 보는 것</b>, <b>시간 가는 줄 모르는 것</b>을 적는다.</li>
-    <li>같은 조 친구에게 “나 뭐 잘하는 것 같아?” 하고 묻고, 친구가 말해 준 것 하나를 적는다.</li>
-    <li>복사해서 AI이솦에 붙여 넣는다. 이름·전화번호는 넣지 않는다.</li>
+    <li>끝 칸에 목표 하나와 대충의 날짜</li>
+    <li>16장 프롬프트로 AI에게 묻기 · 빈칸만 바꿔서</li>
+    <li>확인한 날짜만 보라로 (15장에서 확인한 것)</li>
+    <li>19장에서 그림으로 바꾸기 · 안 되면 표 그대로</li>
   </ol>
-  <div class="pr" id="job-p" style="margin-top:8px">너는 진로 상담 선생님이야. 나는 기계공고 1학년 <input class="pin" placeholder="학과"> 학생이야. 나는 <input class="pin" placeholder="게임">, <input class="pin" placeholder="자동차">, <input class="pin" placeholder="만들기">을 좋아해. 친구들은 내가 <input class="pin" placeholder="고치는 것">을 잘한대. 이것들과 어울리는 직업 3개를 추천하고, 직업마다 고등학교 3년 동안 할 준비를 표로 알려줘.</div>
-  <div class="cprow"><button class="cp" data-copy-from="#job-p">프롬프트 복사</button></div>
-  <p class="note">추천 직업 중 하나를 고르고, 그 직업 정보 1개를 확인한다. 정답 진로를 정하는 게 아니라 상상해 볼 길 하나를 고르는 것이다.</p>
   <div class="shot" tabindex="0" data-shot>
-    <div class="big">📸 내 결과 캡처해서 올리기</div>
+    <div class="big">📸 내 진로 맵 캡처해서 올리기</div>
+    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
+    <div class="warn">이름·계정 사진이 보이면 그 부분은 빼고 캡처한다. 선생님만 본다.</div>
+    <img alt=""><div class="st"></div>
+  </div>
+  <p class="note">다 한 사람은 같은 조 친구 맵을 보고 "이 칸 빠졌다" 하나 말해 준다.</p>
+</section>
+
+<div class="part">7교시 · STEP 5–7 🔀📅✅</div>
+
+<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>🔀 STEP 5 · Plan B 하나 붙이기</h2><span class="done-mark">완료</span></div>
+  <figure class="fig" data-ph><img class="pic" src="img/d-step5.jpg" alt="갈림길을 내려다보는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <p class="todo">도윤: 코레일이 그해 고졸을 안 뽑으면? 기능사·NCS·내신은 국가철도공단, 코레일테크에도 그대로 쓰인다. 여러 길에 같이 쓰이는 칸부터 찍는다.</p>
+  <div class="pr" id="p21">내 진로 목표: <input class="pin" style="width:10em" placeholder="웹툰 작가 데뷔">. 이 목표를 위한 진로 맵의 칸을 2개 이상 같이 쓰는 다른 목표 2개를 알려 주고, 어느 칸이 겹치는지 표로 보여 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p21">프롬프트 복사</button></div>
+  <label class="fld" style="margin-top:10px"><span>내 Plan B</span><input data-save="planb" placeholder="예: 웹툰 배경 어시스턴트"></label>
+</section>
+
+<section class="c" data-n="22"><div class="hd"><span class="no">22</span><h2>📅 STEP 6 · 소목표마다 "언제까지"를 캘린더로</h2><span class="done-mark">완료</span></div>
+  <ol class="st">
+    <li>20장 진로 맵이 나온 AI 창에 아래 문장을 붙여 넣는다. 소목표마다 날짜표가 나온다.</li>
+    <li>시험·접수처럼 공식 날짜가 있는 건 15장처럼 누리집에서 확인한다.</li>
+    <li>제미나이라면 두 번째 문장으로 <b>구글 캘린더에 바로</b> 넣는다.</li>
+  </ol>
+  <div class="pr" id="p22a">오늘은 2026년 12월 21일이야. 방금 만든 진로 맵의 소목표마다 언제까지 끝낼지 날짜를 정해서 표로 만들어 줘. 시험·접수처럼 공식 날짜가 있는 건 '공식 확인 필요'라고 표시해 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p22a">① 날짜표 문장 복사</button></div>
+  <div class="pr" id="p22b" style="margin-top:8px">확인한 날짜로 고친 이 표의 소목표를 내 구글 캘린더에 종일 일정으로 넣어 줘. 일정 이름 앞에 🌳를 붙여 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p22b">② 캘린더에 넣기 문장 복사</button></div>
+  <p class="note">제미나이가 "캘린더 연결"을 물으면 허락한다(만 13세 이상). 학교 계정에서 막혀 있으면 아래 칸에 직접 적는다.</p>
+  <div class="lab">직접 넣기 · 소목표와 날짜 (서버로 가지 않음)</div>
+  <div id="cal">
+    <label class="fld"><span>🏁 내 목표</span><input data-save="goal" placeholder="예: 웹툰 작가 데뷔"></label>
+    <div class="row2"><input data-save="g1" placeholder="소목표 1 · 예: 4컷 1편 완성"><input type="date" data-save="d1"></div>
+    <div class="row2"><input data-save="g2" placeholder="소목표 2 · 예: 공모전 1번 도전"><input type="date" data-save="d2"></div>
+    <div class="row2"><input data-save="g3" placeholder="소목표 3"><input type="date" data-save="d3"></div>
+    <div class="row2"><input data-save="g4" placeholder="소목표 4"><input type="date" data-save="d4"></div>
+  </div>
+  <div class="calbtn" id="gc-list"></div>
+  <div class="calbtn"><button class="cp" id="ics-1">📥 소목표 일정 파일(.ics) 한꺼번에 받기</button></div>
+  <p class="note">.ics 파일은 휴대폰으로 보내 열면 휴대폰 캘린더에 들어간다.</p>
+</section>
+
+<section class="c" data-n="23"><div class="hd"><span class="no">23</span><h2>✅ STEP 7 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
+  <figure class="fig" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
+  <p class="todo">도윤: 첫 소목표 "기능사 필기 접수(1월 5일)"를 위해 이번 주에 할 일을 쪼개 달라고 했다.</p>
+  <div class="todo7"><span>☐ 큐넷 회원가입</span><span>☐ 응시할 기능사 종목 담임 선생님께 묻기</span><span>☐ 증명사진 파일 준비</span><span>☐ 응시료 확인</span><span>☐ 1월 5일 오전 접수 알림</span></div>
+  <p class="note">수업용 예시. 실제 할 일은 내 소목표로 만든다.</p>
+  <div class="loop7"><span>📅 일요일 저녁 알림</span><span>📋 점검 문장 붙여 넣기</span><span>✅ 할 일 목록 새로 받기</span><span>🌳 맵·캘린더 고치기</span></div>
+  <p class="note">이 루프를 제미나이 <b>예약 작업</b>이 저절로 돌리게 하려면 만 18세 이상 개인 계정이 필요하다. 지금은 일요일 알림 + 붙여 넣기로 직접 돌린다.</p>
+</section>
+
+<section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ 내 차례 · To Do 만들고 일요일 점검 걸기</h2><span class="done-mark">완료</span></div>
+  <div class="pr" id="p24a">내 첫 번째 소목표: <input class="pin" style="width:10em" placeholder="4컷 1편 완성">. 이걸 위해 이번 주에 할 일을 30분 안에 끝나는 크기로 5개 쪼개서, 내 구글 할 일(Google Tasks)에 '진로 맵' 목록으로 넣어 줘.</div>
+  <div class="cprow"><button class="cp" data-copy-from="#p24a">① To Do 문장 복사</button></div>
+  <p class="note">구글 할 일이 연결되지 않으면 "체크박스 목록으로 보여 줘"로 바꿔서 휴대폰 메모에 붙인다.</p>
+  <div class="lab">② 매주 일요일 점검 문장 (22장 목표·소목표로 자동 완성)</div>
+  <div class="pr" id="p24"></div>
+  <div class="cprow"><button class="cp" data-copy-from="#p24">점검 문장 복사</button></div>
+  <div class="calbtn">
+    <a class="link" id="gc-ck" target="_blank" rel="noopener">🔁 매주 일요일 저녁 7시 → 구글 캘린더</a>
+    <button class="cp" id="ics-2">📥 점검 일정 파일(.ics)</button>
+  </div>
+  <p class="note">일정 메모에 점검 문장이 같이 들어간다. 알림이 오면 메모를 복사해 AI 창에 붙이면 끝.</p>
+  <div class="shot" tabindex="0" data-shot>
+    <div class="big">📸 내 To Do 목록이나 캘린더 캡처해서 올리기</div>
     <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
     <div class="warn">이름·계정 사진이 보이면 그 부분은 빼고 캡처한다. 선생님만 본다.</div>
     <img alt=""><div class="st"></div>
   </div>
 </section>
 
-<section class="c" data-n="18"><div class="hd"><span class="no">18</span><h2>네 컷 진로 로드맵</h2><span class="done-mark">완료</span></div>
-  <div class="four">
-    <div><b>컷 1 · 지금의 나</b><span>실습실 첫 학기. “이걸 내가 할 수 있을까?”</span></div>
-    <div><b>컷 2 · 노력하는 나</b><span>방과후에 선배에게 회로 읽는 법을 배운다</span></div>
-    <div><b>컷 3 · 첫 출근</b><span>부품 검사팀 첫 주. 불량 하나를 찾아냈다</span></div>
-    <div class="must"><b>컷 4 · 10년 후 · 필수</b><span>스마트공장 라인을 책임지는 엔지니어</span></div>
-  </div>
-  <p class="note">17장에서 고른 길 하나를 상상해서 그린다. 정답 진로가 아니어도 된다. 예시 그림은 칠판 화면에 있고, 모두 AI 생성 이미지다.</p>
-</section>
+<div class="part">마무리 ✅</div>
 
-<section class="c" data-n="19"><div class="hd"><span class="no">19</span><h2>칸마다 한 줄 쓰기</h2><span class="done-mark">완료</span></div>
-  <p class="todo"><b>[어디서]에서 나는 [무엇을] 한다</b> + 대사 한마디(선택). 10년 후 컷에는 장소·옷·도구 중 두 개 이상을 쓴다.</p>
-  <div id="cuts">
-    <label class="fld"><span>컷 1 · 지금의 나</span><input data-save="cut1" placeholder="실습실에서 나는 처음 선반을 돌려 본다"></label>
-    <label class="fld"><span>컷 2 · 노력하는 나</span><input data-save="cut2" placeholder="방과후 실습실에서 CNC 도면을 혼자 그려 본다"></label>
-    <label class="fld"><span>컷 3 · 첫 출근</span><input data-save="cut3" placeholder="자동차 부품 공장에 안전모를 쓰고 첫 출근한다"></label>
-    <label class="fld"><span>컷 4 · 10년 후 (필수)</span><input data-save="cut4" placeholder="로봇 라인 5개를 점검하는 반장. “오늘도 불량 0”"></label>
-  </div>
-  <p class="note">여기 쓴 글은 이 노트북에만 남는다. 선생님에게 보내지 않는다.</p>
-</section>
-
-<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>한 줄을 그림으로 · 미션 3 완료</h2><span class="done-mark">완료</span></div>
-  <p class="todo">10년 후 컷을 네 칸으로 나눠 적고 복사한다. AI이솦에서 그림을 만든다.</p>
-  <div id="img">
-    <label class="fld"><span>누가</span><input data-k="who" placeholder="30살 한국인 엔지니어가"></label>
-    <label class="fld"><span>어디서</span><input data-k="where" placeholder="스마트공장 관제실에서"></label>
-    <label class="fld"><span>무엇을</span><input data-k="what" placeholder="로봇 라인 화면을 점검한다"></label>
-    <label class="fld"><span>분위기 · 그림체</span><input data-k="look" placeholder="밝은 아침빛, 웹툰 그림체, 가로 그림"></label>
-  </div>
-  <div class="lab">합쳐진 그림 프롬프트</div>
-  <div class="prev" id="img-prev"></div>
-  <div class="cprow"><button class="cp" data-copy-img="#img">그림 프롬프트 복사</button></div>
-  <div class="lab">만들기 규칙</div>
-  <ol class="st">
-    <li><b>10년 후 컷</b>은 꼭 만든다</li>
-    <li>첫 출근 컷은 시간이 남으면 만든다</li>
-    <li>나와 친구의 실제 얼굴 사진은 올리지 않는다</li>
-    <li>완성 그림에 ‘AI 생성물’이라고 적는다</li>
-  </ol>
-  <div class="shot" tabindex="0" data-shot>
-    <div class="big">📸 내 결과 캡처해서 올리기</div>
-    <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
-    <div class="warn">이름·계정 사진이 보이면 그 부분은 빼고 캡처한다. 선생님만 본다.</div>
-    <img alt=""><div class="st"></div>
-  </div>
-</section>
-
-<div class="part">마무리</div>
-
-<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>2039년의 나에게 한 줄</h2><span class="done-mark">완료</span></div>
-  <ol class="st">
-    <li><b>AI 판별</b> · AI를 썼다면 AI 생성물이라고 표시한다</li>
-    <li><b>AI 똑똑하게 쓰기</b> · 역할·상황·요청·형식을 담아 묻고, 답은 공식 자료·사람·직접 측정으로 확인한다</li>
-    <li><b>진로 로드맵</b> · AI에게 내 방향을 먼저 알려 준다</li>
-  </ol>
-  <label class="fld" style="margin-top:12px"><span>2039년의 나에게</span><input data-save="last" placeholder="한 줄로 적는다"></label>
+<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
+  <label class="chk"><input type="checkbox" data-save="ok1"> 🗺️ 내 진로 맵 (확인한 날짜만 보라)</label>
+  <label class="chk"><input type="checkbox" data-save="ok2"> 📅 소목표마다 날짜가 들어간 캘린더</label>
+  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록 + 일요일 점검 알림</label>
+  <label class="fld" style="margin-top:12px"><span>💬 다음 일요일 알림을 받을 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
   <p class="note">이 노트북에만 남는다.</p>
 </section>
 
 <div class="part">부록 · 시간이 남으면</div>
 
-<section class="c ap" data-n="22"><div class="hd"><span class="no">22</span><h2>글로 그리는 도식, Mermaid</h2><span class="done-mark">완료</span></div>
-  <ol class="st">
-    <li>아래 프롬프트를 복사해 AI이솦에 넣는다</li>
-    <li>AI가 준 mermaid 코드만 복사한다</li>
-    <li>mermaid.live에 붙여 넣으면 그림이 된다</li>
-    <li>칸 이름을 바꿔 가며 내 로드맵으로 고친다</li>
-  </ol>
-  <div class="pr" id="p23" style="margin-top:8px">내 진로 로드맵을 mermaid flowchart LR 코드로 만들어 줘. 칸은 지금의 나, 노력하는 나, 첫 출근, 10년 후 네 개이고, 칸마다 한 줄 설명을 넣어 줘. 코드만 보여 줘.</div>
-  <div class="cprow"><a class="link" href="https://mermaid.live" target="_blank" rel="noopener" style="margin-top:0">mermaid.live 열기</a><button class="cp" data-copy-from="#p23">프롬프트 복사</button></div>
-  <div class="lab">코드 예시</div>
-  <div class="pr code">flowchart LR
-  A[지금의 나] --> B[노력하는 나]
-  B --> C[첫 출근]
-  C --> D[10년 후]</div>
-</section>
-
-<section class="c ap" data-n="23"><div class="hd"><span class="no">23</span><h2>GitHub에서 스킬 찾아 쓰기</h2><span class="done-mark">완료</span></div>
-  <p class="todo">스킬은 남이 만든 AI 작업 설명서다.</p>
+<section class="c ap" data-n="26"><div class="hd"><span class="no">26</span><h2>🧩 GitHub에서 AI 작업 설명서(스킬) 찾아 쓰기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li>github.com/anthropics/skills에 들어간다</li>
     <li>skills 폴더에서 마음에 드는 스킬을 연다</li>
     <li>SKILL.md 내용을 복사한다</li>
-    <li>아래 문장을 복사해 AI이솦 첫 메시지에 붙이고, 그 밑에 SKILL.md 내용을 붙인다</li>
+    <li>아래 문장을 복사해 AI 창 첫 메시지에 붙이고, 그 밑에 SKILL.md 내용을 붙인다</li>
     <li>결과에 출처(스킬 주소)를 적는다</li>
   </ol>
-  <div class="pr" id="p24" style="margin-top:8px">아래는 작업 설명서야. 이 규칙대로 내 부탁을 처리해 줘.<br>부탁: <input class="pin" style="width:12em" placeholder="여기에 할 일 한 줄"></div>
-  <div class="cprow"><a class="link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener" style="margin-top:0">GitHub 열기</a><button class="cp" data-copy-from="#p24" data-tail="&#10;&#10;">문장 복사</button></div>
+  <div class="pr" id="p26" style="margin-top:8px">아래는 작업 설명서야. 이 규칙대로 내 부탁을 처리해 줘.<br>부탁: <input class="pin" style="width:12em" placeholder="여기에 할 일 한 줄"></div>
+  <div class="cprow"><a class="link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener" style="margin-top:0">GitHub 열기</a><button class="cp" data-copy-from="#p26" data-tail="&#10;&#10;">문장 복사</button></div>
   <div class="lab">주의</div>
   <ol class="st"><li>내려받아 실행하는 파일은 열지 않는다</li><li>이름·전화번호를 묻는 스킬은 쓰지 않는다</li></ol>
 </section>
@@ -487,7 +567,7 @@ function setCur(n,scroll){
   cards.forEach(c=>c.classList.toggle('on',+c.dataset.n===n));
   $$('#jump button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
   const pc=$('#pb-cur');if(pc)pc.textContent=n;
-  if(scroll)cards[n-1].scrollIntoView({behavior:'smooth',block:'start'});
+  if(scroll){cards[n-1].scrollIntoView({behavior:'smooth',block:'start'});clearTimeout(window.__rs);window.__rs=setTimeout(()=>cards[n-1].scrollIntoView({block:'start'}),700)}
   if(changed){log('view');if(typeof sendView==='function')sendView()}
 }
 jump.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(+b.dataset.n,true)});
@@ -511,8 +591,7 @@ $$('[data-after]').forEach(p=>p.style.display='none');
 $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{const box=$(b.dataset.show);box.classList.add('shown');const p=$('[data-after="'+b.dataset.show+'"]');if(p)p.style.display='block'}));
 /* 13장 오류 */
 $$('#g13 .el').forEach(l=>l.addEventListener('click',()=>l.classList.toggle('mark')));
-$('[data-errs]').addEventListener('click',()=>{const box=$('#g13');const ls=$$('.el',box);let hit=0,wrong=0;ls.forEach(l=>{const m=l.classList.contains('mark'),bad=l.classList.contains('bad');if(m&&bad)hit++;if(m&&!bad)wrong++});box.classList.add('shown');$('#g13-res').innerHTML='틀린 줄 3개 중 <b>'+hit+'개</b>를 찾았다'+(wrong?', 맞는 줄 '+wrong+'개를 틀렸다고 골랐다':'')+'.'});
-/* 15장 OX */
+$('[data-errs]').addEventListener('click',()=>{const box=$('#g13');const ls=$$('.el',box);let hit=0,wrong=0;ls.forEach(l=>{const m=l.classList.contains('mark'),bad=l.classList.contains('bad');if(m&&bad)hit++;if(m&&!bad)wrong++});box.classList.add('shown');$('#g13-res').innerHTML='틀린 줄 '+$$('.el.bad',box).length+'개 중 <b>'+hit+'개</b>를 찾았다'+(wrong?', 맞는 줄 '+wrong+'개를 틀렸다고 골랐다':'')+'.'});
 $$('#g15 .ox').forEach(r=>$$('.bt button',r).forEach(b=>b.addEventListener('click',()=>{$$('.bt button',r).forEach(x=>x.classList.remove('mine'));b.classList.add('mine');const ok=b.textContent===r.dataset.a;const o=$('.r',r);o.className='r '+(ok?'ok':'no');o.textContent=ok?'맞음':'정답 '+r.dataset.a})));
 
 /* 이 노트북에만 저장하는 칸 */
@@ -526,19 +605,18 @@ function copyText(t,btn){
 }
 function flatText(el){let out='';el.childNodes.forEach(n=>{if(n.nodeType===3)out+=n.textContent;else if(n.tagName==='BR')out+='\n';else if(n.tagName==='INPUT')out+=(n.value.trim()||n.placeholder);else out+=flatText(n)});return out}
 const val=(box,k)=>{const i=box.querySelector('[data-k="'+k+'"]');return (i.value.trim()||i.placeholder)};
-const buildText=box=>'너는 '+val(box,'r')+'야. '+val(box,'s')+'. '+val(box,'q')+'. '+val(box,'f')+' 보여 줘.';
-const imgText=box=>val(box,'who')+' '+val(box,'where')+' '+val(box,'what')+', '+val(box,'look');
+const iya=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이야':'야'};
+const buildText=box=>'너는 '+val(box,'r')+iya(val(box,'r'))+'. '+val(box,'s')+'. '+val(box,'q')+' '+val(box,'f')+' 알려 줘.';
 document.addEventListener('click',e=>{
   const c=e.target.closest('.cp');if(!c)return;let t='';
   if(c.dataset.copyFrom)t=flatText($(c.dataset.copyFrom)).split('\n').map(s=>s.replace(/\s+/g,' ').trim()).join('\n');
   else if(c.dataset.copyBuild)t=buildText($(c.dataset.copyBuild));
-  else if(c.dataset.copyImg)t=imgText($(c.dataset.copyImg));
   if(c.dataset.tail)t+=c.dataset.tail;
   copyText(t,c);
 });
-const bld=$('#bld'),img=$('#img');
-const pv=()=>{$('#bld-prev').textContent=buildText(bld);$('#img-prev').textContent=imgText(img)};
-bld.addEventListener('input',pv);img.addEventListener('input',pv);pv();
+const bld=$('#bld');
+const pv=()=>{$('#bld-prev').textContent=buildText(bld)};
+bld.addEventListener('input',pv);pv();
 
 /* 진행 현황 + PoC 기록 (이름 없음, 입력한 글자 없음) */
 const API='/edu/ai/meister_highschool/api/progress';
@@ -546,7 +624,7 @@ const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowe
 if(store.get('logroom','')!==room){store.set('logroom',room);store.set('log',[]);store.set('start',Date.now());store.set('done',[])}
 let logs=store.get('log',[]);const start=store.get('start',Date.now());
 function log(type,target){logs.push([Date.now()-start,type,cur,target||'']);if(logs.length>1500)logs=logs.slice(-1500);store.set('log',logs)}
-const TAP=[['.cp','copy'],['[data-show]','reveal'],['[data-errs]','errs'],['.ox .bt button','ox'],['#g4 .txt','pick'],['.q1 .ch','choice'],['#g13 .el','errline'],['#jump button','jump'],['.pin','fill'],['#bld input','build'],['#img input','imgbuild'],['[data-save]','write'],['a.link','link']];
+const TAP=[['.cp','copy'],['[data-show]','reveal'],['[data-errs]','errs'],['.ox .bt button','ox'],['#g4 .txt','pick'],['.q1 .ch','choice'],['#g13 .el','errline'],['#jump button','jump'],['.pin','fill'],['#bld input','build'],['#jobs .ch','jobpick'],['#mer-go','mermaid'],['.calbtn a','calendar'],['.calbtn button','ics'],['[data-save]','write'],['a.link','link']];
 document.addEventListener('click',e=>{if(e.target.closest('#pbar'))return;for(const [sel,name] of TAP){const el=e.target.closest(sel);if(el){const q=el.closest('.q1');log('tap',name+(q?'-'+q.dataset.q:'')+(el.dataset.k?'-'+el.dataset.k:el.dataset.n?'-'+el.dataset.n:''));break}}},true);
 const msgEl=$('#pb-msg');let mt;
 function say(t,ms){msgEl.textContent=t;msgEl.classList.add('on');clearTimeout(mt);mt=setTimeout(()=>msgEl.classList.remove('on'),ms||2600)}
@@ -571,7 +649,7 @@ function bind(){
   $('#pb-done').onclick=()=>send('done');$('#pb-stuck').onclick=()=>send('stuck');
 }
 /* 반응 묻기는 활동 끝 몇 곳에서만, 장마다 한 번 */
-const RATE=[8,15,20];
+const RATE=[5,15,20,24];
 function react(n){
   pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">😆<small>재밌어</small></button><button data-r="ok">🙂<small>그럭저럭</small></button><button data-r="hard">😵<small>어려워</small></button><button data-r="dull">😴<small>지루해</small></button></div>';
   const back=()=>{pbin.innerHTML=btns;bind();say('같은 조 친구가 막히면 도와줘요')};
@@ -613,6 +691,53 @@ $$('[data-shot]').forEach(box=>{
 });
 /* 카드 밖에서 Ctrl+V 해도 지금 장의 올리기 칸으로 */
 document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('[data-shot],input,textarea'))return;const box=cards[cur-1]&&$('[data-shot]',cards[cur-1]);if(!box)return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();upShot(box,it.getAsFile())}});
+/* 도윤 그림: 아직 없는 그림은 숨긴다 */
+$$('figure[data-ph] img').forEach(im=>{const hide=()=>im.closest('figure').style.display='none';if(im.complete&&!im.naturalWidth)hide();im.addEventListener('error',hide)});
+/* 체크 칸은 체크 상태로 저장 */
+$$('input[type=checkbox][data-save]').forEach(c=>{c.checked=!!store.get('chk-'+c.dataset.save,false);c.addEventListener('change',()=>store.set('chk-'+c.dataset.save,c.checked))});
+/* 7장 직업 맞히기 */
+$$('#jobs .ch').forEach(b=>b.addEventListener('click',()=>{if(!$('#jobs').classList.contains('shown'))b.classList.toggle('mine')}));
+$('#jobs-rv').addEventListener('click',()=>{const box=$('#jobs');box.classList.add('shown');const hit=$$('.ch.mine',box).filter(b=>b.dataset.ai==='1').length;
+  $('#jobs-fb').innerHTML='3개 중 <b>'+hit+'개</b> 맞혔다. 게임 QA 테스터는 도윤도 생각 못 한 후보. <b>AI 추천도 후보일 뿐, 고르는 건 나.</b>'});
+/* mermaid: 필요할 때만 불러온다 */
+let merP=null;
+function merLoad(){if(!merP)merP=new Promise((ok,no)=>{if(window.mermaid)return ok(window.mermaid);const sc=document.createElement('script');sc.src='lib/mermaid.min.js';sc.onload=()=>{window.mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',flowchart:{htmlLabels:false}});ok(window.mermaid)};sc.onerror=()=>{merP=null;no()};document.head.appendChild(sc)});return merP}
+let merN=0;
+function merDraw(code,out){out.textContent='그리는 중…';return merLoad().then(m=>m.render('mm'+(++merN),code)).then(r=>{out.innerHTML=r.svg}).catch(e=>{out.textContent='그림을 못 그렸어요. AI에게 "mermaid 코드 오류 고쳐서 다시 줘"라고 한 번 더 부탁해요.';$$('[id^="dmm"]').forEach(x=>x.remove())})}
+const DOYUN='flowchart BT\n  Z((🚄 코레일 지원<br>2028년 8월쯤))\n  D[실기 · 자격 취득] --> Z\n  F[학교장 추천] --> Z\n  H[철도법령] --> Z\n  C[기능사 필기 시험<br>2027.1.19~23] --> D\n  B[기능사 필기 접수<br>2027.1.5~8] --> C\n  E[내신 관리] --> F\n  G[NCS 연습<br>매주 수요일] --> H\n  A[도윤 · 고1 · 지금] --> B\n  A --> E\n  A --> G\n  style B fill:#E9E5FF,stroke:#8B7BF0\n  style C fill:#E9E5FF,stroke:#8B7BF0';
+const merIn=$('#mer-in');merIn.value=store.get('mer','');merIn.addEventListener('input',()=>store.set('mer',merIn.value));
+$('#mer-ex').addEventListener('click',()=>{merIn.value=DOYUN;store.set('mer',DOYUN)});
+$('#mer-go').addEventListener('click',()=>{const code=merIn.value.replace(/^```(mermaid)?\s*|```\s*$/g,'').trim();if(!code){$('#mer-out').textContent='코드를 먼저 붙여 넣어요';return}merDraw(code,$('#mer-out'))});
+const merSeen=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){merSeen.unobserve(en.target);merDraw(DOYUN,en.target)}}));
+$$('[data-mer="doyun"]').forEach(x=>merSeen.observe(x));
+/* 캘린더: 구글 캘린더 링크와 .ics (서버로 보내지 않음) */
+const sv=k=>(store.get('in-'+k,'')||'').trim();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const DAYS=['SU','MO','TU','WE','TH','FR','SA'];
+function nextDay(code){const d=new Date();d.setHours(0,0,0,0);const t=DAYS.indexOf(code);d.setDate(d.getDate()+((t-d.getDay()+7)%7||7));return d}
+const kst=(d,h,m)=>ymd(d)+'T'+pad(h)+pad(m)+'00';
+const utc=(d,h,m)=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),h-9,m));return x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+'T'+pad(x.getUTCHours())+pad(x.getUTCMinutes())+'00Z'};
+const gUrl=o=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(o.t)+'&dates='+o.d+'&details='+encodeURIComponent(o.x||'')+(o.r?'&recur='+encodeURIComponent('RRULE:'+o.r):'')+'&ctz=Asia/Seoul';
+const esc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function ev(o){const now=new Date();const L=['BEGIN:VEVENT','UID:'+Date.now()+Math.random().toString(36).slice(2)+'@wolddan.com','DTSTAMP:'+utc(now,now.getHours(),now.getMinutes()),'SUMMARY:'+esc(o.t)];
+  if(o.allDay){L.push('DTSTART;VALUE=DATE:'+ymd(o.day));const e=new Date(o.day);e.setDate(e.getDate()+1);L.push('DTEND;VALUE=DATE:'+ymd(e))}else{L.push('DTSTART:'+utc(o.day,o.h,o.m));L.push('DTEND:'+utc(o.day,o.h,o.m+o.len))}
+  if(o.r)L.push('RRULE:'+o.r);if(o.x)L.push('DESCRIPTION:'+esc(o.x));L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(o.t),'TRIGGER:'+(o.allDay?'-PT15H':'PT0M'),'END:VALARM','END:VEVENT');return L.join('\r\n')}
+function ics(evs,name){const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wolddan//ai-career-map//KO','CALSCALE:GREGORIAN',...evs,'END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function goals(){const out=[];for(let i=1;i<=4;i++){const n=sv('g'+i),d=sv('d'+i);if(n&&d){const [y,m,dd]=d.split('-').map(Number);out.push({t:'🌳 '+n,allDay:true,day:new Date(y,m-1,dd),x:'진로 맵 소목표'+(sv('goal')?' · 목표: '+sv('goal'):'')})}}return out}
+function checkPrompt(){const goal=sv('goal')||'(내 목표)';const g=goals().map(o=>o.t.replace('🌳 ','')+' ('+ymd(o.day).replace(/(\d{4})(\d\d)(\d\d)/,'$1.$2.$3')+')');
+  return '내 진로 목표: '+goal+'. 소목표와 날짜: '+(g.length?g.join(', '):'(22장에 적은 소목표)')+'. 오늘 날짜를 기준으로 1) 바뀐 공식 날짜가 있는지 확인할 누리집 2) 새로 나온 공고나 대회 3) 다음 소목표를 위한 이번 주 할 일 5개를 표로 알려 줘. 확인 못 한 건 \'확인 필요\'라고 적어 줘.'}
+function evCk(){return {t:'🔁 진로 맵 점검',day:nextDay('SU'),h:19,m:0,len:15,r:'FREQ=WEEKLY;BYDAY=SU',x:checkPrompt()}}
+function gHref(o){return gUrl({t:o.t,d:o.allDay?ymd(o.day)+'/'+ymd(new Date(o.day.getFullYear(),o.day.getMonth(),o.day.getDate()+1)):kst(o.day,o.h,o.m)+'/'+kst(o.day,o.h,o.m+o.len),x:o.x,r:o.r})}
+function calPaint(){const gs=goals();const box=$('#gc-list');box.innerHTML='';
+  gs.forEach(o=>{const a=document.createElement('a');a.className='link';a.target='_blank';a.rel='noopener';a.href=gHref(o);a.textContent=o.t+' → 구글 캘린더';box.appendChild(a)});
+  if(!gs.length)box.innerHTML='<span class="note" style="margin:0">소목표와 날짜를 적으면 구글 캘린더 버튼이 생긴다</span>';
+  $('#ics-1').classList.toggle('off',!gs.length);$('#gc-ck').href=gHref(evCk());$('#p24').textContent=checkPrompt()}
+$$('#cal [data-save]').forEach(i=>{i.value=store.get('in-'+i.dataset.save,'');const f=()=>{store.set('in-'+i.dataset.save,i.value);calPaint()};i.addEventListener('input',f);i.addEventListener('change',f)});
+$('#ics-1').addEventListener('click',()=>{const e=goals().map(ev);if(e.length)ics(e,'my-career-map.ics')});
+$('#ics-2').addEventListener('click',()=>ics([ev(evCk())],'weekly-check.ics'));
+calPaint();
+
 bind();paintDone();
 cur=0;setCur(store.get('cur',1),false);
 if(cur>1)setTimeout(()=>cards[cur-1].scrollIntoView({block:'start'}),50);
