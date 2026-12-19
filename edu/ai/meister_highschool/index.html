@@ -349,14 +349,8 @@ main{padding-bottom:64px}
 
 <div class="part">5교시 · 워밍업 🔍</div>
 
-<section class="c" data-n="3"><div class="hd"><span class="no">03</span><h2>🖼️ 사진과 화풍</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="3" data-noguide><div class="hd"><span class="no">03</span><h2>🖼️ 사진과 화풍</h2><span class="done-mark">완료</span></div>
   <img class="pic" width="640" height="729" style="max-width:420px;margin:0 auto 12px" src="img/style-transfer.jpg" alt="사진 한 장을 화가 다섯 명의 화풍으로 바꾼 그림" loading="lazy">
-  <p class="todo">사진 한 장(A)을 컴퓨터가 화가 다섯 명 화풍으로 바꿨대. 그럼 큰 그림은 누가 그린 걸까?</p>
-  <div class="q1" data-q="style">
-    <button class="ch" data-a="0"><span class="k">?</span>큰 그림 다섯 장은 화가가 직접 그렸다</button>
-    <button class="ch" data-a="1"><span class="k">?</span>큰 그림 다섯 장은 컴퓨터가 화풍을 흉내 냈다</button>
-    <p class="fb"></p>
-  </div>
 </section>
 
 <section class="c" data-n="4"><div class="hd"><span class="no">04</span><h2>🕵️ AI가 쓴 글 고르기</h2><span class="done-mark">완료</span></div>
@@ -879,10 +873,11 @@ function paint(){
   const c=cards.find(x=>+x.dataset.n===cur);if(!c)return;
   const steps=$$(SEL,c).filter(x=>!x.parentElement.closest(SEL)&&x.offsetParent!==null);
   let next=steps.find(x=>!done.has(keyOf(x)));const nb=$('#pb-done');
-  const say=next?(SAY.find(([s])=>next.matches(s))||[0,'여기!'])[1]:(cur<N?'다 했으면 아래 다음으로 눌러 👇':'오늘 끝! 수고했어 🎉');
+  const say=next?(SAY.find(([s])=>next.matches(s))||[0,'여기!'])[1]:(c.dataset.say||(cur<N?'다 했으면 아래 다음으로 눌러 👇':'오늘 끝! 수고했어 🎉'));
   const tgt=next||nb;
   if(tgt!==last){$$('.glow-next').forEach(x=>x.classList.remove('glow-next'));tgt.classList.add('glow-next');last=tgt}
   /* 캐릭터는 가릴 일 없게 글 흐름 안, 다음 할 곳 바로 위 줄에 들어간다 */
+  if(c.hasAttribute('data-noguide')){g.remove();lastSay='';return}
   let anchor=null,after=false;
   if(next){anchor=next;if(anchor.parentElement.classList.contains('cprow'))anchor=anchor.parentElement;if(next.matches('.pin'))anchor=next.closest('p,li,div')||next;}
   else{anchor=c;after=true}
