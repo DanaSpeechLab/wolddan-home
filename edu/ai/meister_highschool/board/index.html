@@ -168,6 +168,8 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 const API='/edu/ai/meister_highschool/api/progress';
 const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32)||'cmh-1221';
 const q='?room='+encodeURIComponent(room);
+const tq=()=>q+'&t='+encodeURIComponent((document.getElementById('tkey')||{}).value||'');
+const need=r=>{if(r.status===401){alert('선생님 열쇠가 필요해요. 결과물 칸 옆 "선생님 열쇠"에 넣고 다시 눌러 주세요.');throw 1}return r};
 const rowsEl=document.getElementById('rows'),colsEl=document.getElementById('cols');
 try{rowsEl.value=localStorage.getItem('cmh-board-groups')||5;colsEl.value=localStorage.getItem('cmh-board-members')||4}catch(e){}
 [rowsEl,colsEl].forEach(el=>el.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-groups',rowsEl.value);localStorage.setItem('cmh-board-members',colsEl.value)}catch(e){}render()}));
@@ -253,7 +255,7 @@ function schedule(){
     :`🎁 보너스 스테이지(26·27장) · 24장까지 막힘 없이 끝낸 학생 <b>${ok}/${tot}명</b>${tot?' ('+Math.round(pc*100)+'%)':''}<button data-gate="1" ${pc>=0.9&&tot?'class="go"':'disabled'} title="90%가 되면 누를 수 있어요">${pc>=0.9&&tot?'열기':'90%부터 열 수 있어요'}</button>`;
 }
 document.getElementById('s-gate').addEventListener('click',e=>{const b=e.target.closest('[data-gate]');if(!b||b.disabled)return;const open=b.dataset.gate==='1';
-  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gate:'cal',open})}).then(r=>r.json()).then(d=>{calOpen=!!d.cal;schedule()})});
+  fetch(API+tq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gate:'cal',open})}).then(need).then(r=>r.json()).then(d=>{calOpen=!!d.cal;schedule()})});
 setInterval(schedule,15000);
 const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:27},(_,i)=>`<span>${i+1}</span>`).join('');
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
@@ -300,14 +302,15 @@ function render(){
 }
 function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(r.status===503){document.getElementById('err').textContent='· 저장소(D1 AI4HS_DB)가 아직 연결되지 않았어요';throw 1}if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];calOpen=!!d.cal;document.getElementById('err').textContent='';render()}).catch(e=>{if(e!==1)document.getElementById('err').textContent='· 연결이 안 돼요. 다시 시도하는 중'})}
 document.addEventListener('click',e=>{const t=e.target.closest('.t.stuck,.queue span[data-seat]');if(!t)return;
-  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})});
+  fetch(API+tq(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})}).then(need).catch(()=>{});
   const r=rows.find(x=>x.seat===+t.dataset.seat);if(r){r.status='clear';r.updated_at=new Date().toISOString()}render()});
-document.getElementById('csv').onclick=()=>{location.href=API+q+'&export=csv'};
-document.getElementById('reset').onclick=()=>{if(confirm('현황판을 비우고 새 반을 시작할까요? (내려받을 기록은 30일 동안 남아요)'))fetch(API+q,{method:'DELETE'}).then(()=>{rows=[];render()})};
+document.getElementById('csv').onclick=()=>{location.href=API+tq()+'&export=csv'};
+document.getElementById('reset').onclick=()=>{if(confirm('현황판을 비우고 새 반을 시작할까요? (내려받을 기록은 30일 동안 남아요)'))fetch(API+tq(),{method:'DELETE'}).then(need).then(()=>{rows=[];render()})};
 load();setInterval(load,5000);
 /* 결과물: 선생님 열쇠(AI4HS_TEACHER)가 있어야 보인다 */
 const SHOT='/edu/ai/meister_highschool/api/shot';const tk=document.getElementById('tkey');
 try{tk.value=localStorage.getItem('cmh-board-t')||''}catch(e){}
+tk.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-t',tk.value)}catch(e){}});
 const gq=()=>q+'&t='+encodeURIComponent(tk.value);
 function gload(){try{localStorage.setItem('cmh-board-t',tk.value)}catch(e){}
   const m=document.getElementById('gmsg');

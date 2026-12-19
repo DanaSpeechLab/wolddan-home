@@ -15,6 +15,9 @@ const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
 const roomOf = url => ((url.searchParams.get('room') || 'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32)) || 'cmh-1221';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const noDB = () => json({ error: 'no_db' }, 503);
+// 선생님 기능(진도·보너스·투표 타이머·해결 표시·새 반·CSV)은 선생님 열쇠(?t=)가 AI4HS_TEACHER 와 같아야 한다. 열쇠가 설정되지 않은 곳(미리보기·로컬)에서는 열어 둔다.
+const teacherOk = (env, url) => !env.AI4HS_TEACHER || url.searchParams.get('t') === env.AI4HS_TEACHER;
+const denied = () => json({ error: 'teacher_only' }, 401);
 const iso = t => t ? new Date(t).toISOString() : null;
 
 function cleanLog(log) {
@@ -38,7 +41,7 @@ async function exportCsv(db, room) {
 export async function onRequestGet({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   const url = new URL(request.url), room = roomOf(url);
-  if (url.searchParams.get('export') === 'csv') return exportCsv(db, room);
+  if (url.searchParams.get('export') === 'csv') return teacherOk(env, url) ? exportCsv(db, room) : denied();
   if (url.searchParams.get('vote') === 'dp') {
     const [t, v] = await db.batch([
       db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 1').bind(room),
@@ -79,7 +82,8 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
-  const room = roomOf(new URL(request.url));
+  const url = new URL(request.url), room = roomOf(url);
+  if ((d.gate != null || d.deck != null || d.vtimer != null || d.status === 'clear') && !teacherOk(env, url)) return denied();
   if (d.gate === 'cal') {
     await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, 0, NULL, ?2, 'gate', ?3)
       ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3`).bind(room, d.open ? 1 : 0, Date.now()).run();
@@ -155,7 +159,8 @@ export async function onRequestPost({ request, env }) {
 
 export async function onRequestDelete({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
-  const room = roomOf(new URL(request.url));
+  const url = new URL(request.url), room = roomOf(url);
+  if (!teacherOk(env, url)) return denied();
   // 새 반: 현황판(지금 상태·어려워요 기록)만 비운다. PoC 기록(logs)은 남긴다.
   await db.batch([
     db.prepare('DELETE FROM progress WHERE room = ?').bind(room),
