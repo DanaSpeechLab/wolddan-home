@@ -27,13 +27,13 @@ function cleanLog(log) {
 
 async function exportCsv(kv, room) {
   const keys = await listAll(kv, `lg:${room}:`);
-  const lines = ['room,seat,time_iso,ms_from_start,type,slide,target'];
+  const lines = ['room,seat,group,member,time_iso,ms_from_start,type,slide,target'];
   for (const k of keys) {
     const seat = k.name.split(':')[2];
     const v = await kv.get(k.name, 'json');
     if (!v || !Array.isArray(v.log)) continue;
     for (const [t, type, slide, target] of v.log) {
-      lines.push([room, seat, new Date((v.start || 0) + t).toISOString(), t, type, slide, '"' + String(target).replace(/"/g, '""') + '"'].join(','));
+      lines.push([room, seat, Math.floor(seat / 10), seat % 10, new Date((v.start || 0) + t).toISOString(), t, type, slide, '"' + String(target).replace(/"/g, '""') + '"'].join(','));
     }
   }
   return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="ai4hs-${room}.csv"`, 'cache-control': 'no-store' } });
@@ -54,7 +54,8 @@ export async function onRequestPost({ request, env }) {
   let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
   const room = roomOf(new URL(request.url));
   const seat = parseInt(d.seat, 10);
-  if (!(seat >= 1 && seat <= 40)) return json({ error: 'bad' }, 400);
+  // 조별 진행: seat = 조×10 + 조 안 번호 (예: 23 = 2조 3번)
+  if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
   const jobs = [];
   if (d.status != null) {
     const slide = parseInt(d.slide, 10), status = String(d.status);
