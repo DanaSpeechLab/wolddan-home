@@ -295,6 +295,54 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
 .lp0{left:171px;top:10px}.lp1{left:342px;top:185px}.lp2{left:171px;top:360px}.lp3{left:0;top:185px}
 .lpc{position:absolute;left:235px;top:170px;width:100px;height:100px;border:1.5px dashed var(--v);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px;line-height:1.1;color:var(--v)}
 .lpc b{font:600 18px/1 var(--sans);color:var(--strong)}
+.dfv{margin-top:20px;background:var(--surface);border:1px solid var(--tick);border-radius:8px;padding:14px 16px}
+.dfv-row{display:flex;align-items:center;gap:10px}
+.dfv-t{font:300 44px/1 var(--mono);color:var(--strong);min-width:118px;letter-spacing:-1px}
+.dfv.run .dfv-t{color:var(--v)}.dfv.low .dfv-t{color:#F87171}
+.dfv-b{font:600 15px/1 var(--sans);color:var(--text);background:#111114;border:1px solid var(--tick);border-radius:6px;padding:10px 12px;cursor:pointer}
+.dfv-b.pri{background:var(--v);color:var(--bg);border-color:var(--v)}
+.dfv-b:hover{border-color:var(--strong)}
+#dfv-reset{margin-left:auto;padding:10px 11px}
+.dfv-bar{height:6px;background:#1c1c21;border-radius:3px;margin-top:12px;overflow:hidden}
+.dfv-bar i{display:block;height:100%;width:100%;background:var(--v);transition:width .25s linear}
+.dfv.low .dfv-bar i{background:#F87171}
+.dfv-msg{margin-top:10px;font:500 17px/1.4 var(--sans);color:var(--text)}
+.vs-r{display:none;width:100%;margin-top:4px}
+.vs-r i{display:block;height:12px;width:0;background:var(--v);border-radius:3px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.vs-r b{display:block;margin-top:8px;font:400 34px/1 var(--mono);color:var(--strong)}
+#df-vs.shown .vs-r{display:block}
+#df-vs .vs-c{cursor:default}
+.spr{position:absolute;left:0;right:0;top:10px;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.sp-n{display:flex;flex-direction:column;align-items:center;text-align:center;width:250px}
+.sp-ic{height:92px;display:flex;align-items:flex-end;margin-bottom:12px}
+.sp-n b{font:300 120px/1 var(--mono);color:var(--strong);letter-spacing:-3px}
+.sp-n.hot b{color:#A99BFF}
+.sp-n span{font:600 26px/1.3 var(--sans);color:var(--text);margin-top:10px}
+.sp-ar{flex:none;width:150px;height:2px;margin:0 6px 70px;position:relative}
+.sp-ar i{position:absolute;inset:0;background:var(--v);transform-origin:left;transform:scaleX(0)}
+.sp-ar i::after{content:'';position:absolute;right:-3px;top:-7px;border:8px solid transparent;border-left:12px solid var(--v)}
+.sp-dim{position:absolute;left:120px;right:120px;top:318px;display:flex;align-items:center;gap:16px}
+.sp-dim i{flex:1;border-top:1px solid var(--muted)}
+.sp-dim span{font:600 24px/1 var(--sans);color:var(--strong);white-space:nowrap}
+.sp-cap{position:absolute;left:0;right:0;top:372px;text-align:center;font:500 22px/1.5 var(--sans);color:var(--text)}
+.sp-src{position:absolute;right:0;top:432px;font:500 13px/1 var(--mono);color:var(--muted)}
+.s .sp1,.s .sp3,.s .sp5,.s .sp6,.s .sp7{opacity:0;transform:translateY(14px)}
+.s.cur .sp1,.s.cur .sp3,.s.cur .sp5,.s.cur .sp6,.s.cur .sp7{animation:spIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+.s.cur .sp2 i,.s.cur .sp4 i{animation:spAr .5s ease-out forwards}
+.s.cur .sp1{animation-delay:.2s}.s.cur .sp2 i{animation-delay:.9s}.s.cur .sp3{animation-delay:1.3s}.s.cur .sp4 i{animation-delay:2.1s}.s.cur .sp5{animation-delay:2.5s}.s.cur .sp6{animation-delay:3.3s}.s.cur .sp7{animation-delay:3.9s}
+@keyframes spIn{to{opacity:1;transform:none}}
+@keyframes spAr{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.s .sp1,.s .sp3,.s .sp5,.s .sp6,.s .sp7{opacity:1;transform:none;animation:none!important}.s .sp-ar i{transform:none;animation:none!important}}
+
+#df-vs.shown .vs-s{display:none}
+#df-vs.shown .vs-c{gap:8px}
+
+.qd{position:absolute;left:60px;right:60px;top:-70px;text-align:center}
+.qd-p{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:2px solid var(--tick)}
+.qd-k{font:600 16px/1 var(--mono);color:var(--v);letter-spacing:2px}
+.qd-q{font:600 44px/1.45 var(--sans);color:var(--strong);margin-top:34px;letter-spacing:-1px;word-break:keep-all}
+.qd-w{font:500 19px/1.4 var(--sans);color:var(--muted);margin-top:24px}
+.qd-l{display:inline-block;font:500 24px/1.45 var(--sans);color:var(--strong);margin-top:40px;padding:14px 24px;border:1px solid var(--tick);border-radius:999px;background:var(--surface)}
 /* 프롬프트 블록 조립기 */
 .sim{--r:#E5484D;--rd:#A8323A;--c:#F5A524;--cd:#B9770A;--t:#0071EC;--td:#0050A8;--f:#2E9E4F;--fd:#1E7039}
 .sim button{font:inherit;cursor:pointer}
@@ -369,7 +417,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
 <body>
 <div id="stage">
 
-<section class="s" data-title="표지">
+<section class="s" data-no="01" data-tot="27" data-title="표지">
   <div class="glow g-tr" style="--a:.30;width:760px;height:760px;right:-120px;top:-60px"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <img src="../img/guide.jpg" alt="수업 가이드 캐릭터 (AI 생성 이미지)" style="position:absolute;right:40px;top:0;height:720px;
@@ -394,7 +442,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">입장하면서 화면 띄워 두기. 접속 주소를 칠판에 적어 두기. "반가워요. 오늘 세 시간 동안 도윤이라는 가상의 고1 친구가 AI로 진로 맵을 만드는 걸 단계마다 먼저 보고, 바로 여러분 것으로 따라 해요. 끝나면 내 진로 맵, 다음 마감 날짜, 이번 주 할 일 목록이 생겨요." 노트북 충전 확인. (2분)</aside>
 </section>
 
-<section class="s" data-title="오늘 가져갈 3가지">
+<section class="s" data-no="02" data-tot="27" data-title="오늘 가져갈 3가지">
   <div class="glow g-bl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§00 / 오늘의 결과물</div><div class="dl">SHEET 02 / 27</div>
@@ -427,7 +475,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생들이 주소로 들어와 조·번호를 고르게 한다(조는 수업 전에 앉힌 대로). "오늘 끝나면 이 세 개가 여러분 손에 남아요. 진로 맵 그림, 내 다음 마감 날짜, 이번 주 할 일 목록." 버튼 두 개 설명: 빨강은 손들기, 초록은 다음 장. 누르면 선생님 현황판에 조·번호와 장 번호만 뜬다(이름 없음). (5분)</aside>
 </section>
 
-<section class="s" data-title="사진과 화풍" data-bare>
+<section class="s" data-no="03" data-tot="27" data-title="사진과 화풍" data-bare>
   <img class="zoom" src="../img/style-transfer.jpg" alt="" style="position:absolute;left:77px;top:44px;height:640px;cursor:zoom-in">
   <button class="btn" data-reveal="#style-cap" style="position:absolute;right:77px;bottom:40px">설명 보기</button>
   <div class="rv" id="style-cap" style="position:absolute;left:740px;top:60px;width:463px">
@@ -448,10 +496,10 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
 - 정답: B~F는 AI가 A 사진에 왼쪽 아래 작은 명화의 화풍을 입혀서 만든 그림. Gatys·Ecker·Bethge의 '화풍 전이' 연구(Journal of Vision, 2016). 원본 사진은 사진작가 안드레아스 프레프케 작품. '설명 보기' 버튼을 누르면 출처와 화가 이름이 뜬다.
 - 작은 그림: C 고흐 「별이 빛나는 밤」, D 뭉크 「절규」 등. 사람이 몇 달 걸릴 그림을 AI는 순식간에 만든다.
 - "이게 10년 전 연구예요. 지금은 사진인지 그림인지 구별하기 더 어렵죠. 그래서 오늘 1교시는 AI가 만든 것을 가려내는 연습부터 해요."
-- 그림을 클릭하면 크게 볼 수 있음. (5분)</aside>
+- 그림을 클릭하면 크게 볼 수 있음. (4분)</aside>
 </section>
 
-<section class="s" data-title="판별 게임 R2">
+<section class="s" data-no="04" data-tot="27" data-title="판별 게임 R2">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§01 / 5교시 · 워밍업 · 글</div><div class="dl">SHEET 04 / 27</div>
@@ -480,7 +528,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생들이 AI가 쓴 것 같은 글을 클릭해 고른다. 두세 명에게 왜 골랐는지 묻고 '결과 보기' → 네 편 모두 AI. "고등학생 말투로 써 달라고 하면 AI도 'ㅋㅋ'를 쓰고 양말로 뛴 장면도 지어내요. 말투만 보고 판단하면 속아요. 오늘 진로 정보를 AI한테 받을 때도 똑같아요." (6분)</aside>
 </section>
 
-<section class="s" data-title="딥페이크">
+<section class="s" data-no="05" data-tot="27" data-title="딥페이크">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§01 / 5교시 · 진짜일까 가짜일까</div><div class="dl">SHEET 05 / 27</div>
@@ -494,18 +542,43 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="lab">가상 상황</div>
       <div style="font:500 23px/1.45 var(--sans);color:var(--strong);margin-top:10px">밤 11시, 반 단톡방에<br>같은 반 친구 얼굴을 합성한 영상이 올라왔다.</div>
       <div id="df-vs" class="vs">
-        <button class="vs-c" data-k="A"><span class="vs-k">A</span><span class="vs-t">못 본 척<br>넘긴다</span><span class="vs-s">괜히 나섰다가 나만 이상해질까 봐</span></button>
+        <button class="vs-c" data-k="A"><span class="vs-k">A</span><span class="vs-t">못 본 척<br>넘긴다</span><span class="vs-s">괜히 나섰다가 나만 이상해질까 봐</span><span class="vs-r"><i></i><b>0명</b></span></button>
         <span class="vs-x">VS</span>
-        <button class="vs-c" data-k="B"><span class="vs-k">B</span><span class="vs-t">어른에게<br>알린다</span><span class="vs-s">내가 말한 걸 친구들이 알까 봐 무섭지만</span></button>
+        <button class="vs-c" data-k="B"><span class="vs-k">B</span><span class="vs-t">어른에게<br>알린다</span><span class="vs-s">내가 말한 걸 친구들이 알까 봐 무섭지만</span><span class="vs-r"><i></i><b>0명</b></span></button>
       </div>
-      <div class="rv" id="df-fb" style="margin-top:22px"><div class="p sm">골랐지? 다음 장에서 같이 보자 ➡️</div></div>
+      <div id="dfv" class="dfv">
+        <div class="dfv-row"><span id="dfv-t" class="dfv-t">1:30</span><button id="dfv-go" class="dfv-b pri">▶ 투표 시작</button><button id="dfv-show" class="dfv-b">결과 보기</button><button id="dfv-reset" class="dfv-b" title="투표를 비우고 처음부터">↺</button></div>
+        <div class="dfv-bar"><i id="dfv-fill"></i></div>
+        <div id="dfv-msg" class="dfv-msg">학생 화면 5장에서 A·B 중 하나를 눌러요</div>
+      </div>
     </div>
   </div>
   
-  <aside class="notes">연결: "AI한테 내 얘기를 하다 보면 사진도 올리고 싶어지죠. 그런데 AI는 얼굴도 만들어요." "가상 상황이에요"라고 먼저 말하고 시작. 그림 속 학생 표정부터 같이 본다: "이런 영상 받으면 어떤 기분일까?" 정답 맞히기가 아니라 솔직하게 고르는 밸런스 게임이라고 말한다. 학생 화면에서 각자 A·B를 누르게 하고, 손 들기로 몇 명씩인지만 센다. 설명은 다음 장에서. (3분)</aside>
+  <aside class="notes">연결: "AI한테 내 얘기를 하다 보면 사진도 올리고 싶어지죠. 그런데 AI는 얼굴도 만들어요." "가상 상황이에요"라고 먼저 말하고 시작. 그림 속 학생 표정부터 같이 본다: "이런 영상 받으면 어떤 기분일까?" 정답 맞히기가 아니라 솔직하게 고르는 밸런스 게임이라고 말한다. ▶ 투표 시작을 누르면 1분 30초가 흐르고, 학생 화면 5장에도 같은 시간이 보인다. 학생은 각자 노트북에서 A·B를 누른다(조·번호만 저장, 이름 없음, 시간 안에는 바꿀 수 있음). 가운데에는 투표한 사람 수만 보이고, 시간이 끝나거나 [결과 보기]를 누르면 A·B 막대에 실제 인원이 뜬다. 결과를 평가하지 않는다: "A를 고른 마음도 이해돼요." ↺는 투표를 비우고 다시 할 때만. 연결이 안 되면 손 들기로 센다. 다음 장에서 퍼지는 속도를 보고, 그다음 장에서 할 수 있는 3가지. (4분)</aside>
 </section>
 
-<section class="s" data-title="딥페이크 할 일">
+<section class="s" data-no="05+" data-tot="27" data-title="퍼지는 속도">
+  <div class="glow g-tl"></div>
+  <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
+  <div class="k">§01 / 5교시 · 퍼지는 속도</div><div class="dl">SHEET 05+ / 27</div>
+  <div class="t">공유 두 번이면<br>900명</div>
+  <div class="body">
+    <div class="spr">
+      <div class="sp-n sp1"><div class="sp-ic"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div><b>1</b><span>만든 사람</span></div>
+      <div class="sp-ar sp2"><i></i></div>
+      <div class="sp-n sp3"><div class="sp-ic"><svg viewBox="0 0 36 24" width="124" height="84" fill="none" stroke="#9CA3AF" stroke-width="1.4" stroke-linecap="round"><circle cx="18" cy="7" r="3.2"/><path d="M11.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="7" cy="9" r="2.6"/><path d="M1.5 20c0-3 2.4-5.4 5.5-5.4"/><circle cx="29" cy="9" r="2.6"/><path d="M34.5 20c0-3-2.4-5.4-5.5-5.4"/></svg></div><b>30</b><span>우리 반 단톡방</span></div>
+      <div class="sp-ar sp4"><i></i></div>
+      <div class="sp-n sp5 hot"><div class="sp-ic"><svg viewBox="0 0 36 24" width="124" height="84" fill="none" stroke="#8B7BF0" stroke-width="1.3" stroke-linecap="round"><circle cx="18" cy="12" r="2.6"/><circle cx="5" cy="5" r="2"/><circle cx="31" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="31" cy="19" r="2"/><circle cx="18" cy="2.5" r="1.6"/><circle cx="18" cy="21.5" r="1.6"/><path d="M16 11L7 6M20 11l9-5M16 13l-9 5M20 13l9 5M18 9.5V4M18 14.5V20"/></svg></div><b>900</b><span>다른 방까지</span></div>
+    </div>
+    <div class="sp-dim sp6"><i></i><span>공유 2번 · 10분이면 충분해</span><i></i></div>
+    <div class="sp-cap sp7">30명이 각자 다른 방 하나에 한 번씩만 옮겨도 900명. 지우고 싶어도 이미 900개의 휴대폰에 있어.</div>
+    <div class="sp-src">계산해 본 예시 · 단톡방 30명 기준</div>
+  </div>
+  
+  <aside class="notes">투표 결과 바로 다음 장. 숫자는 통계가 아니라 계산 예시라고 먼저 말한다: "단톡방 30명. 그 30명이 각자 다른 방 하나에만 옮겨도 900명이에요. 두 번 공유되는 데 10분도 안 걸리죠." 화면이 1 → 30 → 900 순서로 하나씩 뜬다. "저장만 했어요, 한 방에만 보냈어요도 이 고리의 한 칸이 돼요." 다음 장(할 수 있는 3가지)으로 바로 넘어간다. (1분)</aside>
+</section>
+
+<section class="s" data-no="06" data-tot="27" data-title="딥페이크 할 일">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§01 / 5교시 · 밸런스 게임, 그다음</div><div class="dl">SHEET 06 / 27</div>
@@ -527,7 +600,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">"A 고른 사람 많죠? 이상한 거 아니에요." 그다음 1·2·3을 짚는다. 1번만 지켜도 퍼지는 걸 내가 멈춘다. 2번은 단톡방 말고 따로, 한 명에게. 3번 #0117 문자는 얼굴 안 보고 할 수 있다. 영상 속 친구에게 "네 잘못 아니야" 한마디 해 주는 것도 큰 도움. 실제 학생 이름은 절대 꺼내지 않기. (3분)</aside>
 </section>
 
-<section class="s" data-title="실제 판결">
+<section class="s" data-no="07" data-tot="27" data-title="실제 판결">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§01 / 5교시 · 실제 판결</div><div class="dl">SHEET 07 / 27</div>
@@ -563,10 +636,27 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
 - 보기만, 갖고만 있어도 처벌: 2024년 10월 개정으로 소지·구입·저장·시청도 처벌. 피해자가 아동·청소년이면 훨씬 무겁다.
 - 피해 교사는 교단을 떠나 복귀하지 못했다는 점도 짚기(2025 사건 1심 양형 이유).
 - 대법원 판결문 화면: 아동·청소년 얼굴 사진으로 만든 합성물 사건(2025.8.14 선고, 상고 기각). 쟁점은 합성물이 아동·청소년 성착취물인지 판단하는 기준이니, 형량으로 설명하지 말고 "대법원까지 간 사건"으로만 짚기.
-마무리 한 줄: "AI를 썼다면 AI 생성물이라고 표시하고, 남의 얼굴은 허락 없이 쓰지 않는다." 다음 장부터 도윤이의 진로 찾기 게임 시작. (4분)</aside>
+마무리 한 줄: "AI를 썼다면 AI 생성물이라고 표시하고, 남의 얼굴은 허락 없이 쓰지 않는다." 다음 장부터 도윤이의 진로 찾기 게임 시작. (3분)</aside>
 </section>
 
-<section class="s" data-title="도윤 소개">
+<section class="s" data-no="07+" data-tot="27" data-title="한 문장 · 라카니">
+  <div class="glow g-tl"></div>
+  <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
+  <div class="k">§잠깐 / 한 문장</div><div class="dl">SHEET 07+ / 27</div>
+  <div class="t"></div>
+  <div class="body">
+    <div class="qd">
+      <div class="qd-k">💡 잠깐, 한 문장</div>
+      <div class="qd-q">“AI가 당신을 대체하지는 않을 것이다.<br>하지만 AI를 사용하는 사람이 당신을 대체할 것이다.”</div>
+      <div class="qd-w">— 카림 라카니 · 하버드 경영대학원 교수</div>
+      <div class="qd-l">무서워할 필요 없어. 지금부터 세 시간, AI를 쓰는 쪽이 되어 보자.</div>
+    </div>
+  </div>
+  <div class="foot"><em>출처:</em> 하버드 경영대학원 D^3 연구소 인터뷰 (2023)</div>
+  <aside class="notes">쉬어 가는 장. 문장을 한 번 소리 내어 읽고, 아래 한 줄만 말하고 넘어간다. 학생 화면에도 다음 장에 처음 들어갈 때 같은 문장이 크게 뜬다(계속하기 누르면 닫힘). (30초)</aside>
+</section>
+
+<section class="s" data-no="08" data-tot="27" data-title="도윤 소개">
   <div class="glow g-bl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§02 / 5교시 · 가상 인물 도윤</div><div class="dl">SHEET 08 / 27</div>
@@ -590,7 +680,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">도윤은 가상 인물이라고 먼저 말한다. "도윤도 여러분처럼 하고 싶은 게 딱히 없었어요. 좋아하는 건 있었죠. 기차 영상, 뭐 뜯어보기, 게임." 아래 6단계 띠를 손으로 짚으며 오늘 흐름 안내: 단계마다 도윤이 먼저 하고, 여러분이 바로 따라 한다. "기계 쪽 아니어도 괜찮아요. 짜는 법은 웹툰이든 빵이든 똑같아요." (3분)</aside>
 </section>
 
-<section class="s" data-title="STEP 1 도윤">
+<section class="s" data-no="09" data-tot="27" data-title="STEP 1 도윤">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§02 / 5교시 · STEP 1 🎤 나를 인터뷰시키기</div><div class="dl">SHEET 09 / 27</div>
@@ -615,7 +705,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">"꿈이 없으면 AI한테 뭘 물어야 할지도 모르죠. 그럴 땐 AI가 나한테 묻게 시키면 돼요." 프롬프트를 소리 내 읽는다. 도윤의 답 세 개를 보여 주고 학생들이 AI 추천 3개를 클릭해 맞혀 보게 한 뒤 'AI 추천 보기'. 제미나이에 도윤의 답을 실제로 넣었더니 나온 추천(2026.12.19): 기계공학자·메카트로닉스(또는 철도·차량 정비 및 설계), 로봇·자동화 시스템 엔지니어, 게임 시스템 디자이너. 왼쪽 실제 화면을 클릭해 크게 보여 준다. "게임 시스템 디자이너는 도윤도 생각 못 했대요. AI는 이렇게 내가 몰랐던 후보를 던져 줘요. 그래도 고르는 건 나." (7분)</aside>
 </section>
 
-<section class="s" data-title="STEP 1 내 차례">
+<section class="s" data-no="10" data-tot="27" data-title="STEP 1 내 차례">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§02 / 5교시 · STEP 1 🎤 내 차례</div><div class="dl">SHEET 10 / 27</div>
@@ -641,7 +731,24 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생 화면 10장의 복사 버튼으로 프롬프트를 붙인다. 조원끼리 "너는 이거 잘하더라" 한마디씩 해 주게 한다(장점만, 놀리기 금지). 오른쪽 예시는 기계 쪽이 아니어도 된다는 신호. 다 한 학생은 결과를 캡처해 학생 화면에 올린다(선생님만 봄). 현황판에서 ✋ 뜨는 조부터 순회. 끝나면 쉬는 시간. (12분)</aside>
 </section>
 
-<section class="s" data-title="블록 조립기">
+<section class="s" data-no="10+" data-tot="27" data-title="한 문장 · 아인슈타인">
+  <div class="glow g-tl"></div>
+  <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
+  <div class="k">§잠깐 / 한 문장</div><div class="dl">SHEET 10+ / 27</div>
+  <div class="t"></div>
+  <div class="body">
+    <div class="qd">
+      <div class="qd-k">💡 잠깐, 한 문장</div>
+      <div class="qd-q">“나는 특별한 재능이 없다.<br>다만 열정적으로 호기심이 많을 뿐이다.”</div>
+      <div class="qd-w">— 알베르트 아인슈타인 · 1952년 카를 젤리히에게 보낸 편지</div>
+      <div class="qd-l">정답은 AI가 금방 내. 뭘 물어볼지는 네가 정하는 거야.</div>
+    </div>
+  </div>
+  <div class="foot"><em>출처:</em> 아인슈타인이 카를 젤리히에게 보낸 편지 (1952.3.11)</div>
+  <aside class="notes">쉬어 가는 장. 문장을 한 번 소리 내어 읽고, 아래 한 줄만 말하고 넘어간다. 학생 화면에도 다음 장에 처음 들어갈 때 같은 문장이 크게 뜬다(계속하기 누르면 닫힘). (30초)</aside>
+</section>
+
+<section class="s" data-no="11" data-tot="27" data-title="블록 조립기">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 2 🔍 AI한테 제대로 부탁하기</div><div class="dl">SHEET 11 / 27</div>
@@ -653,7 +760,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">2교시 시작. 먼저 묻는다: "배달 앱 요청사항에 맛있는 거 주세요라고만 쓰면 사장님이 뭘 보낼까요?" 몇 명 대답 듣기. "AI는 엄청 똑똑한데 눈치 없는 신입 알바생이에요. 대충 물으면 대충 답해요." 어려운 말(프롬프트 엔지니어링) 대신 블록 조립이라고만 한다. 탭 3개(자격증·발표·알바) 중 하나를 골라 블록을 하나씩 켠다. 지시만 빼 보면 AI가 뭘 해 드릴까요 하고 되묻는다: 제일 중요한 블록이 지시라는 걸 보여 주는 장면. 4개 다 켜면 바로 쓸 수 있는 답. 학생도 자기 화면 같은 장에서 직접 눌러 본다. 답은 수업용 예시이고 실제 AI는 매번 조금 다르다고 말해 둔다. (5분)</aside>
 </section>
 
-<section class="s" data-title="프롬프트 대결">
+<section class="s" data-no="12" data-tot="27" data-title="프롬프트 대결">
   <div class="glow g-tr"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 2 🔍 직업 파고들기</div><div class="dl">SHEET 12 / 27</div>
@@ -683,7 +790,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생이 A·B 답 상자 중 하나를 클릭하면 B가 강조된다. A는 대학 얘기부터 한다: AI가 도윤이 고1인지, 바로 취업하고 싶은지 모르니까. B에는 누가 답할지, 나는 누군지, 뭘 원하는지, 어떤 모양으로 받을지가 다 있다. B 상자 오른쪽 위 작은 화면을 누르면 제미나이 실제 답(2026.12.19)이 크게 뜬다: 서류→필기(NCS·직무)→면접, 고2에 철도차량정비기능사 도전. A의 답은 수업용 예시. (4분)</aside>
 </section>
 
-<section class="s" data-title="프롬프트 구문 분석">
+<section class="s" data-no="13" data-tot="27" data-title="프롬프트 구문 분석">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 2 🔍 프롬프트 뜯어 보기</div><div class="dl">SHEET 13 / 27</div>
@@ -703,7 +810,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">'구문 분석'을 누를 때마다 형광펜과 풀이가 하나씩 나온다. ① 역할: AI에게 누구처럼 답할지 정해 준다. ② 상황: 고1, 바로 취업. 이게 빠지면 대학 얘기가 나온다. ③ 지시: 제일 중요한 칸. ④ 형식: 표로 받으면 다음 STEP의 진로 맵으로 바로 옮기기 쉽다. 앞 장 블록 조립기의 4블록이 도윤의 문장 안에 그대로 있다는 것만 짚고 넘어간다. "다음 장에서 여러분 직업으로 이 4칸을 채워요." (2분)</aside>
 </section>
 
-<section class="s" data-title="STEP 2 내 차례">
+<section class="s" data-no="14" data-tot="27" data-title="STEP 2 내 차례">
   <div class="glow g-tr"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 2 🔍 내 차례</div><div class="dl">SHEET 14 / 27</div>
@@ -727,7 +834,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생 화면 14장에 4칸 입력란이 있다. 비워 두면 예시가 들어가니 꼭 자기 후보로 바꾸게 한다. 03이 다음 STEP의 재료: AI 답에서 날짜나 조건 하나를 골라 둔다. 개인정보(이름·학교명)는 넣지 않는다. 첫 답이 어렵거나 길면 초록 상자처럼 이어서 고쳐 달라고 하게 한다. 한 번에 완벽한 프롬프트보다 대화하듯 고치는 습관이 핵심. (10분)</aside>
 </section>
 
-<section class="s" data-title="STEP 3 틀린 줄">
+<section class="s" data-no="15" data-tot="27" data-title="STEP 3 틀린 줄">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 3 ✅ AI 답 확인</div><div class="dl">SHEET 15 / 27</div>
@@ -748,7 +855,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">"AI는 그럴듯하게 틀린다"를 도윤의 진짜 진로 정보로 확인하는 장. 학생이 각자 수상한 줄을 클릭해 표시하고 '정답 확인'. 02가 제일 위험: 도윤이 AI 말만 믿었으면 2주 뒤 접수를 놓친다. 04는 겁주는 오답: 실제로는 연 4회라 놓쳐도 다음 회차가 있다. 근거: 한국산업인력공단 2027 국가기술자격 시행계획(큐넷). (6분)</aside>
 </section>
 
-<section class="s" data-title="AI 날짜 확인">
+<section class="s" data-no="16" data-tot="27" data-title="AI 날짜 확인">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 3 ✅ 공식 누리집에서 확인</div><div class="dl">SHEET 16 / 27</div>
@@ -772,7 +879,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">'큐넷에서 확인'을 누르면 공식 일정과 보라 노드가 나온다. "AI 답은 공식 누리집에서 확인하기 전까지 회색이에요." 큐넷 검색어: "큐넷 기능사 시험일정". 내 차례: 14장에서 동그라미 친 날짜 하나를 공식 누리집에서 찾아 학생 화면에 적는다. 못 찾으면 '확인 필요'로 두고 넘어가도 된다. AI이솦·제미나이끼리 답이 같아도 같이 틀릴 수 있다. (5분)</aside>
 </section>
 
-<section class="s" data-title="테크 트리 짜는 법">
+<section class="s" data-no="17" data-tot="27" data-title="테크 트리 짜는 법">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 4 🌳 진로 맵 짜는 법</div><div class="dl">SHEET 17 / 27</div>
@@ -799,7 +906,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">핵심은 "끝에서부터"와 "반복". 03에서 멈추는 기준: 이번 달 안에 내가 할 수 있는 일이 나오면 멈춘다. 04는 STEP 3 확인법을 그대로 쓰는 단계 — AI가 준 날짜는 공식 누리집에서 확인하기 전까지 회색. 프롬프트는 학생 페이지에서 복사할 수 있다. 이름·전화번호는 넣지 않는다. (5분)</aside>
 </section>
 
-<section class="s" data-title="도윤의 테크 트리" >
+<section class="s" data-no="18" data-tot="27" data-title="도윤의 테크 트리" >
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 4 🌳 도윤의 진로 맵</div><div class="dl">SHEET 18 / 27</div>
@@ -822,7 +929,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">버튼으로 갈래를 하나씩 연다. 오른쪽 목표에서 왼쪽으로 손가락으로 따라가며 설명. 보라 테두리 = 공식 날짜 확인, 점선 = 매년 공고에서 확인할 것. 한 방: "목표는 2028년인데, 첫 마감은 2주 뒤 1월 5일이에요." 근거: 2027 정기 기능사 1회 필기 접수 1.5~8, 시험 1.19~23(한국산업인력공단 2027 시행공고). 코레일 고졸 채용 절차: 학교장 추천 → 서류 → 필기(직업기초능력·철도법령) → 면접. 도윤의 기능사 종목은 학교에서 준비하는 학과 기능사로 말한다. (6분)</aside>
 </section>
 
-<section class="s" data-title="다른 친구의 맵">
+<section class="s" data-no="19" data-tot="27" data-title="다른 친구의 맵">
   <div class="glow g-tr"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 4 🌳 목표가 달라도</div><div class="dl">SHEET 19 / 27</div>
@@ -834,7 +941,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">세 명 모두 가상 인물. 맨 위 목표에서 아래로 "그 전에 뭐가 필요해?"를 반복해 맨 아래 '이번 달에 할 일'까지 내려온다. 기계 쪽이 아닌 학생도 똑같이 짤 수 있다는 걸 보여 주는 장. 날짜는 일부러 안 적었다: 각자 공식 누리집에서 확인할 부분. "여러분 트리 맨 아래 칸은 이번 달 안에 할 수 있는 일이어야 해요." (3분)</aside>
 </section>
 
-<section class="s" data-title="글로 그리는 맵">
+<section class="s" data-no="20" data-tot="27" data-title="글로 그리는 맵">
   <div class="glow g-bl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 4 🌳 AI가 그려 주는 맵</div><div class="dl">SHEET 20 / 27</div>
@@ -862,7 +969,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">Mermaid는 글로 쓰는 도식 언어. 제미나이·AI이솦 둘 다 코드를 써 준다. 학생 화면 20장에 코드를 붙여 넣으면 그 자리에서 그림이 된다(인터넷 연결 필요). 코드가 깨지면 "오류 난 부분 고쳐서 다시 줘"라고 한 번 더 시키면 된다. 끝나면 쉬는 시간 10분. 7교시는 다음 장(내 진로 맵 완성)부터. (4분)</aside>
 </section>
 
-<section class="s" data-title="STEP 4 내 차례">
+<section class="s" data-no="21" data-tot="27" data-title="STEP 4 내 차례">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§03 / 6교시 · STEP 4 🌳 내 차례</div><div class="dl">SHEET 21 / 27</div>
@@ -884,7 +991,24 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생 화면 21장에서 진행. 목표가 막연한 학생은 "이번 학기 안에 자격증 1개" 같은 작은 목표도 괜찮다. 순회하며 03(확인한 날짜만 보라)을 했는지 본다. 그림이 안 그려지면 표 캡처만 올려도 된다. 현황판에서 어려워요가 오래 기다린 조부터. (15분)</aside>
 </section>
 
-<section class="s" data-title="Plan B">
+<section class="s" data-no="21+" data-tot="27" data-title="한 문장 · 토플러">
+  <div class="glow g-tl"></div>
+  <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
+  <div class="k">§잠깐 / 한 문장</div><div class="dl">SHEET 21+ / 27</div>
+  <div class="t"></div>
+  <div class="body">
+    <div class="qd">
+      <div class="qd-k">💡 잠깐, 한 문장</div>
+      <div class="qd-q">“21세기의 문맹은 글을 못 읽는 사람이 아니라,<br>배우고 잊고 다시 배우지 못하는 사람이다.”</div>
+      <div class="qd-w">— 『미래 쇼크』(1970)에서 앨빈 토플러가 심리학자 허버트 거주이의 말을 옮긴 문장을 줄임</div>
+      <div class="qd-l">길이 막히면 다시 배우면 돼. 그게 바로 Plan B야.</div>
+    </div>
+  </div>
+  <div class="foot"><em>출처:</em> 앨빈 토플러 『미래 쇼크』(1970) · 심리학자 허버트 거주이의 말을 옮긴 대목</div>
+  <aside class="notes">쉬어 가는 장. 문장을 한 번 소리 내어 읽고, 아래 한 줄만 말하고 넘어간다. 학생 화면에도 다음 장에 처음 들어갈 때 같은 문장이 크게 뜬다(계속하기 누르면 닫힘). (30초)</aside>
+</section>
+
+<section class="s" data-no="22" data-tot="27" data-title="Plan B">
   <div class="glow g-bl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§04 / 7교시 · STEP 5 🔀 Plan B</div><div class="dl">SHEET 22 / 27</div>
@@ -908,7 +1032,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">"코레일이 2028년에 고졸을 안 뽑는다면?" 질문으로 시작. 왼쪽 공통 노드는 어느 길에도 쓰인다 → 버리는 공부가 아니다. Plan B 인정 기준: 내 트리의 노드를 2개 이상 같이 쓰는 목표. 근거: 국가철도공단 실무직 공고에 기계 분야 "해당 분야 기능사 이상 자격증 보유자" 조건, 코레일테크 2026년 차량정비 공무직 채용(정규직과 처우·전형이 달라 비교 필요). 메시지: "목표는 바뀔 수 있다. 그래서 여러 길에 같이 쓰이는 노드부터 찍는다." 내 차례: 학생 화면 22장 프롬프트로 내 맵의 칸을 2개 이상 같이 쓰는 다른 목표 1개 받기. (4분)</aside>
 </section>
 
-<section class="s" data-title="STEP 6 To Do">
+<section class="s" data-no="23" data-tot="27" data-title="STEP 6 To Do">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§04 / 7교시 · STEP 6 ✅ 이번 주 할 일 목록</div><div class="dl">SHEET 23 / 27</div>
@@ -930,7 +1054,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">핵심: 소목표를 "30분 안에 끝나는 크기"로 쪼개야 실제로 한다. 제미나이가 구글 할 일(Tasks)에 목록을 만들어 준다(연결된 앱, 만 13세 이상). 이어서 선생님 계정(만 18세 이상 개인 계정)으로 예약 작업을 시연: "매주 일요일 저녁 7시에 큐넷 기능사 일정과 코레일 채용 공고를 확인해서 내 진로 맵 날짜와 달라진 게 있으면 알려 주고, 다음 주 할 일 5개를 구글 할 일에 넣어 줘." 학생은 18살 전까지 같은 루프를 일요일 알림 + 붙여 넣기로 돌린다(다음 장). (6분)</aside>
 </section>
 
-<section class="s" data-title="STEP 6 내 차례">
+<section class="s" data-no="24" data-tot="27" data-title="STEP 6 내 차례">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§04 / 7교시 · STEP 6 ✅ 내 차례</div><div class="dl">SHEET 24 / 27</div>
@@ -956,28 +1080,28 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">학생 화면 24장: ① 첫 소목표로 이번 주 To Do 5개를 구글 할 일에 넣게 한다(연결이 막히면 체크박스 목록으로 받아 휴대폰 메모에). ② 아래 "오늘의 마무리" 칸에 내 다음 마감 날짜와 이번 주 꼭 할 일 1개를 적고 활동지에도 옮긴다. 매주 일요일 점검 문장과 반복 일정은 보너스 캘린더가 열렸을 때만 이 장에 나타난다. 다 한 학생은 캡처를 올린다. (10분)</aside>
 </section>
 
-<section class="s" data-title="마무리">
+<section class="s" data-no="25" data-tot="27" data-title="마무리">
   <div class="glow g-br"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§05 / 연수 종료</div><div class="dl">SHEET 25 / 27</div>
-  <div class="t">오늘 만든 것 3개 ✅</div>
+  <div class="t">오늘 만든 것<br>점검하고 끝 🏁</div>
   <div class="body">
     <div style="position:absolute;left:0;top:0;width:620px">
       <div class="take"><span class="em">🗺️</span><div><b>내 진로 맵 (테크 트리)</b><span>하고 싶은 것 → 해야 할 것 → mermaid 그림</span></div></div>
       <div class="take"><span class="em">📅</span><div><b>내 다음 마감 날짜</b><span>공식 날짜는 누리집에서 확인한 뒤에</span></div></div>
-      <div class="take"><span class="em">✅</span><div><b>이번 주 To Do + 일요일 점검</b><span>18살이 되면 예약 작업에 그대로</span></div></div>
+      <div class="take"><span class="em">✅</span><div><b>이번 주 To Do 목록</b><span>30분 안에 끝나는 크기로</span></div></div>
     </div>
     <div style="position:absolute;left:680px;top:0;width:446px">
       <div class="lab" style="margin-bottom:12px">AI 쓸 때 약속</div>
       <table class="tt"><tr><td class="no">01</td><td class="nm">AI로 만든 건 표시하기</td></tr><tr><td class="no">02</td><td class="nm">남의 얼굴은 허락받기</td></tr><tr><td class="no">03</td><td class="nm">내보낸 사람이 책임지기</td></tr></table>
-      <div class="blk" style="margin-top:22px;padding:18px 20px"><div class="lab vio">마지막 한 줄</div><div style="font:500 21px/1.45 var(--sans);color:var(--strong);margin-top:8px">다음 주 일요일의 나에게 한 줄 💬</div></div>
+      <div class="blk" style="margin-top:22px;padding:18px 20px"><div class="lab vio">빠진 게 있으면</div><div style="font:500 21px/1.45 var(--sans);color:var(--strong);margin-top:8px">학생 화면 25장의 [가기] 버튼으로 그 장에 가서 마저 하기 🔁</div></div>
     </div>
   </div>
   
-  <aside class="notes">"도윤이 한 6단계를 여러분도 다 해 봤어요." 세 개가 다 있는지 손으로 확인하게 한다. 첫 소목표는 조원끼리 서로 말해 주기(발표 없음). 마지막 한 줄은 학생 화면에만 남는다. 반응 이모지 누르고 마침. (5분)</aside>
+  <aside class="notes">"도윤이 한 6단계를 여러분도 다 해 봤어요." 학생 화면 25장에서 실제로 만든 것만 체크하게 한다(캐릭터 없음). 빠진 게 있으면 [가기]로 그 장에 가서 마저 한다. 적은 내용은 그 노트북 브라우저에만 저장되니 활동지에도 옮겨 적었는지 확인. 첫 소목표는 조원끼리 서로 말해 주기(발표 없음). 반응 이모지 누르고 마침. (5분)</aside>
 </section>
 
-<section class="s" data-title="보너스 캘린더">
+<section class="s" data-no="26" data-tot="27" data-title="보너스 캘린더">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§보너스 / 🎁 선택 · 현황판 90% 넘으면</div><div class="dl">SHEET 26 / 27</div>
@@ -1001,7 +1125,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
   <aside class="notes">🎁 보너스(선택). 학생 화면에는 열기 전까지 이 장이 아예 보이지 않는다(번호·탭·지도 칸 모두 없음). 현황판 시간표 아래에 24장까지 막힘 없이 온 학생 비율이 나온다. 90%를 넘을 때 [열기]를 누르면 학생 화면에 "BONUS STAGE!"가 뜨고 이 장과 다음 장이 생긴다. 안 열면 마무리에서 끝내고, 남는 10분은 막힌 학생 돕기에 쓴다. 흐름: STEP 4에서 만든 진로 맵의 소목표마다 "언제까지"를 정한다. ① 문장으로 날짜표를 받고, 공식 날짜(시험·접수·공고)는 STEP 3처럼 누리집에서 확인한 뒤 ② 문장으로 제미나이가 구글 캘린더에 넣게 한다. 제미나이의 구글 캘린더·할 일 연결은 만 13세 이상, 개인·학교 계정 모두 쓸 수 있다고 도움말에 나와 있다(학교 관리자가 막았을 수는 있음). 막히면 학생 화면 26장에 소목표·날짜를 적어 구글 캘린더 버튼이나 .ics 파일로 넣는다. 도윤의 1월 캘린더를 예로 보여 준다. (10분)</aside>
 </section>
 
-<section class="s" data-title="부록 · 스킬">
+<section class="s" data-no="27" data-tot="27" data-title="부록 · 스킬">
   <div class="glow g-tl"></div>
   <div class="reg r1"></div><div class="reg r2"></div><div class="reg r3"></div><div class="reg r4"></div>
   <div class="k">§보너스 / 🎁 선택 · 캘린더와 함께 열림</div><div class="dl">SHEET 27 / 27</div>
@@ -1043,19 +1167,19 @@ slides.forEach((s,i)=>{
   const r=document.createElement('div');r.className='ruler';s.appendChild(r);
   if(true){
     const tb=document.createElement('div');tb.className='tb';
-    tb.innerHTML=`<span>DWG AI-3H</span><span>REV A</span><span>SHEET <b class="n">${String(i+1).padStart(2,'0')}</b> / ${slides.length}</span>`;s.appendChild(tb);
+    tb.innerHTML=`<span>DWG AI-3H</span><span>REV A</span><span>SHEET <b class="n">${s.dataset.no}</b> / ${s.dataset.tot}</span>`;s.appendChild(tb);
   }else{
     const tb=document.createElement('div');tb.className='tb';
-    tb.innerHTML=`<span>SHEET <b class="n">${String(i+1).padStart(2,'0')}</b> / ${slides.length}</span>`;s.appendChild(tb);
+    tb.innerHTML=`<span>SHEET <b class="n">${s.dataset.no}</b> / ${s.dataset.tot}</span>`;s.appendChild(tb);
   }
 });
 
 function go(n){
   n=Math.max(0,Math.min(slides.length-1,n));
   slides[cur].classList.remove('cur');cur=n;slides[cur].classList.add('cur');
-  document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('pg').textContent=slides[cur].dataset.no+' / '+slides[cur].dataset.tot;
   const nt=slides[cur].querySelector('aside.notes');
-  document.getElementById('ntitle').textContent='NOTES · '+String(cur+1).padStart(2,'0')+' '+(slides[cur].dataset.title||'');
+  document.getElementById('ntitle').textContent='NOTES · '+slides[cur].dataset.no+' '+(slides[cur].dataset.title||'');
   document.getElementById('ntext').textContent=nt?nt.textContent:'';
   store.set('cur',cur);
 }
@@ -1115,7 +1239,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('.guess');
   if(g&&!g.closest('#nextword').dataset.done){const box=g.closest('#nextword');box.dataset.done=1;g.classList.add('mine');box.querySelectorAll('.bf').forEach(f=>f.style.width=f.dataset.w+'%');
     const ok=g.classList.contains('top');const r=document.getElementById('nw-res');r.innerHTML=g.dataset.ans?'<b>캔버라가 정답.</b> 그런데 호주 얘기에 가장 많이 나오는 도시는 시드니라서, 많이 본 말을 고르면 시드니가 된다.':(ok?'<b>시드니를 골랐다.</b> 가장 많이 나오는 말이라 그럴듯하지만, 호주의 수도는 <b>캔버라</b>다.':'호주 얘기에 가장 많이 나오는 말은 시드니. 하지만 수도는 <b>캔버라</b>다.');r.classList.add('on');document.getElementById('nw-hint').style.display='none';}
-  const vc=e.target.closest('#df-vs .vs-c');
+  const vc=null;
   if(vc&&!vc.parentNode.classList.contains('done')){const box=vc.parentNode;box.classList.add('done');vc.classList.add('mine');
     document.getElementById('df-fb').classList.add('on');}
   const ob=e.target.closest('.oxb .opt');
@@ -1296,6 +1420,33 @@ document.querySelectorAll('.sim').forEach(mount);
 
 go(Math.min(store.get('cur',0),slides.length-1));
 })();
+</script>
+<script>(function(){const P=document.getElementById('dfv');if(!P)return;
+const room=((new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32))||'cmh-1221';
+const API='../api/progress?room='+encodeURIComponent(room);
+const $=id=>document.getElementById(id),sec=P.closest('section'),vs=$('df-vs');
+let d=null,off=0,busy=false,fail=0;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const left=()=>!d?90:!d.start?d.dur:Math.max(0,Math.ceil((d.start+d.dur*1000-(Date.now()+off))/1000));
+function draw(){
+  if(!d){if(fail>1)$('dfv-msg').textContent='투표 저장소에 연결하지 못했어요. 손 들기로 세 주세요.';return}
+  const L=left(),run=!!d.start&&L>0&&!d.shown,over=d.shown||(!!d.start&&L===0),n=d.a+d.b;
+  $('dfv-t').textContent=fmt(over?0:L);$('dfv-fill').style.width=(d.start&&!d.shown?L/d.dur*100:over?0:100)+'%';
+  P.classList.toggle('run',run);P.classList.toggle('low',run&&L<=10);
+  $('dfv-go').textContent=d.start?'▶ 1분 30초 다시':'▶ 투표 시작';
+  if(over){vs.classList.add('shown');const mx=Math.max(1,d.a,d.b);
+    [['A',d.a],['B',d.b]].forEach(([k,v])=>{const b=vs.querySelector('[data-k="'+k+'"]');b.querySelector('.vs-r i').style.width=(v/mx*100)+'%';b.querySelector('.vs-r b').textContent=v+'명'});
+    $('dfv-msg').textContent=n?'우리 반 '+n+'명이 투표했어요':'아직 아무도 투표하지 않았어요';}
+  else{vs.classList.remove('shown');$('dfv-msg').textContent=run?'투표한 사람 '+n+'명 · 학생 화면 5장에서 A·B를 눌러요':(n?'먼저 누른 사람 '+n+'명 · ':'')+'학생 화면 5장에서 A·B 중 하나를 눌러요';}
+}
+async function pull(){try{const r=await fetch(API+'&vote=dp',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json();off=d.now-Date.now();fail=0}catch(e){fail++;if(fail>1)d=null}draw()}
+async function act(a){if(busy)return;busy=true;try{await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vtimer:'dp',action:a})})}catch(e){}busy=false;pull()}
+$('dfv-go').addEventListener('click',e=>{e.stopPropagation();act('start')});
+$('dfv-show').addEventListener('click',e=>{e.stopPropagation();act('reveal')});
+$('dfv-reset').addEventListener('click',e=>{e.stopPropagation();if(confirm('투표를 비우고 처음부터 할까요?'))act('reset')});
+setInterval(()=>{if(sec.classList.contains('cur'))pull()},2000);
+setInterval(()=>{if(d&&sec.classList.contains('cur'))draw()},250);
+pull();})();
 </script>
 </body>
 </html>

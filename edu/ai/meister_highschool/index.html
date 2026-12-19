@@ -352,6 +352,33 @@ main{padding-bottom:64px}
 #smap .me{position:absolute;bottom:24px;left:50%;height:26px;transform:translateX(-50%);pointer-events:none}
 #smap .st0{font:700 11px/1 var(--sans);color:var(--muted);margin-right:8px;flex:none}
 #top .row{margin-bottom:2px}
+
+/* 5장 투표 시간 */
+.vt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--fill2);border-radius:14px;padding:12px 14px;margin:10px 0 4px}
+.vt-t{font:800 28px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px}
+.vt-m{font:600 15px/1.4 var(--sans);color:var(--text);flex:1}
+.vt i{flex-basis:100%;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden}
+.vt u{display:block;height:100%;width:100%;background:#0071E3;transition:width .5s linear}
+.vt.run .vt-t{color:#0071E3}.vt.low .vt-t{color:#E5484D}.vt.low u{background:#E5484D}
+.vt.over{background:#EAF6EC}.vt.over .vt-t{color:#2E9E4F}
+.q1.locked .ch{pointer-events:none;opacity:.5}.q1.locked .ch.mine{opacity:1}
+/* 25장 점검 */
+.fin{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+.fin .chk{border-bottom:1px solid rgba(0,0,0,.08)}
+.go{font:600 14px/1 var(--sans);color:#0071E3;background:rgba(0,113,227,.08);border:0;border-radius:999px;padding:9px 12px;cursor:pointer}
+/* 쉬어 가기 문장 */
+#qt{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.92);padding:24px}
+#qt[hidden]{display:none}
+.qt-box{max-width:640px;text-align:center;color:#fff;animation:gsBounce .5s both}
+.qt-p{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:2px solid rgba(255,255,255,.25)}
+.qt-p[hidden]{display:none}
+.qt-k{font:700 15px/1 var(--sans);color:#9FC6FF;letter-spacing:.5px}
+.qt-q{font:800 clamp(24px,4.6vw,38px)/1.45 var(--sans);margin:22px 0 14px;word-break:keep-all}
+.qt-w{font:600 15px/1.5 var(--sans);color:rgba(255,255,255,.65);margin:0}
+.qt-l{font:600 18px/1.5 var(--sans);color:#fff;margin:26px 0 0;word-break:keep-all}
+.qt-go{margin-top:30px;font:700 17px/1 var(--sans);color:#fff;background:#2E9E4F;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;box-shadow:0 0 0 0 rgba(46,158,79,.6);animation:qtGlow 1.6s infinite}
+@keyframes qtGlow{70%{box-shadow:0 0 0 14px rgba(46,158,79,0)}100%{box-shadow:0 0 0 0 rgba(46,158,79,0)}}
+@media (prefers-reduced-motion:reduce){.qt-box,.qt-go{animation:none}}
 #clear{position:fixed;left:0;right:0;top:30%;z-index:8;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #clear.on{display:flex}
 #clear .c1{font-size:clamp(40px,9vw,72px);-webkit-text-stroke:6px #7A2E00;animation:gsPop .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -506,6 +533,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
   <figure class="fig"><img class="pic" src="img/df-teen.jpg" alt="휴대폰 화면을 보고 당황한 고등학생" loading="lazy"><figcaption>AI 생성 이미지 · 가상 상황</figcaption></figure>
   <p class="todo">AI가 쓴 글, 진짜랑 구분 안 됐지? 사진·영상도 똑같아. 그럼 이런 게 우리 반 단톡방에 올라오면?</p>
   <p class="todo">밤 11시, 반 단톡방에 같은 반 친구 얼굴을 합성한 영상이 올라왔어. 너라면?</p>
+  <div class="vt" id="dfvt"><b class="vt-t">1:30</b><span class="vt-m">선생님이 시작하면 1분 30초 동안 투표해</span><i><u></u></i></div>
   <div class="q1" data-q="deepfake">
     <button class="ch" data-a="0" data-fb="덜컥 겁이 나니까 말은 못하지. 그 마음은 이해하는데, 영상에 반응을 하거나 저장도 하면 안돼."><span class="k">A</span>못 본 척 넘긴다</button>
     <button class="ch" data-a="1" data-fb="쉽지 않은 선택인데 용기 냈네. 어떻게 알리면 되는지 다음 장에서 같이 보자 ➡️"><span class="k">B</span>어른에게 알린다</button>
@@ -767,12 +795,15 @@ body:not(.cal-open) section.c.bn{display:none!important}
 
 <div class="part">마무리 ✅</div>
 
-<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
-  <label class="chk"><input type="checkbox" data-save="ok1"> 🗺️ 내 진로 맵 (확인한 날짜만 보라)</label>
-  <label class="chk"><input type="checkbox" data-save="ok2"> ⏰ 내 다음 마감 날짜</label>
-  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록</label>
-  <label class="fld" style="margin-top:12px"><span>💬 다음 주 일요일의 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
-  <p class="note">이 노트북에만 남아.</p>
+<section class="c" data-n="25" data-noguide><div class="hd"><span class="no">25</span><h2>🏁 오늘 만든 것 점검하고 끝!</h2><span class="done-mark">완료</span></div>
+  <p class="todo">세 시간 동안 만든 거, 진짜 내 노트북에 있는지 하나씩 확인하자. 만든 것만 체크해.</p>
+  <div class="fin">
+    <label class="chk"><input type="checkbox" data-save="fin1"> 🗺️ 내 진로 맵</label><button class="go" data-go="21">21장 가기</button>
+    <label class="chk"><input type="checkbox" data-save="fin2"> ⏰ 내 다음 마감 날짜</label><button class="go" data-go="24">24장 가기</button>
+    <label class="chk"><input type="checkbox" data-save="fin3"> ✅ 이번 주 To Do 목록</label><button class="go" data-go="24">24장 가기</button>
+  </div>
+  <p class="note">빠진 게 있으면 그 장으로 가서 마저 하고 와도 돼. 다 체크했으면 오늘 끝! 🎉</p>
+  <p class="note">오늘 적은 건 이 노트북 브라우저에만 저장돼. 활동지에도 옮겨 적었는지 마지막으로 확인!</p>
 </section>
 
 <div class="part">부록 · 시간이 남으면</div>
@@ -820,6 +851,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
 </main>
 
 <div id="pb-msg"></div>
+<div id="qt" role="dialog" aria-modal="true" hidden><div class="qt-box"><img class="qt-p" alt="" hidden><div class="qt-k">💡 잠깐, 한 문장</div><p class="qt-q"></p><p class="qt-w"></p><p class="qt-l"></p><button type="button" class="qt-go">계속하기 ▶</button></div></div>
 <div id="pbar"><div class="in" id="pbin">
   <label class="seat"><span>조</span><select id="pb-g" aria-label="조"></select></label><label class="seat"><span>번호</span><select id="pb-m" aria-label="조 안 번호"></select></label>
   <div class="cur">장<b id="pb-cur">1</b></div>
@@ -1013,6 +1045,29 @@ $('#ics-1').addEventListener('click',()=>{const e=goals().map(ev);if(e.length)ic
 $('#ics-2').addEventListener('click',()=>ics([ev(evCk())],'weekly-check.ics'));
 calPaint();
 
+
+/* 25장: 그 장으로 가기 */
+$$('.go[data-go]').forEach(b=>b.addEventListener('click',()=>setCur(+b.dataset.go,true)));
+/* 쉬어 가기 문장: 이 장에 처음 들어올 때 한 번 */
+const QT={8:['AI가 당신을 대체하지는 않을 것이다. 하지만 AI를 사용하는 사람이 당신을 대체할 것이다.','카림 라카니 · 하버드 경영대학원 교수 (2023)','무서워할 필요 없어. 지금부터 세 시간, AI를 쓰는 쪽이 되어 보자.'],
+ 11:['나는 특별한 재능이 없다. 다만 열정적으로 호기심이 많을 뿐이다.','알베르트 아인슈타인 · 1952년 편지에서','정답은 AI가 금방 내. 뭘 물어볼지는 네가 정하는 거야.'],
+ 22:['21세기의 문맹은 글을 못 읽는 사람이 아니라, 배우고 잊고 다시 배우지 못하는 사람이다.','『미래 쇼크』(1970)에서 앨빈 토플러가 옮긴 심리학자 허버트 거주이의 말을 줄인 문장','길이 막히면 다시 배우면 돼. 그게 바로 Plan B야.']};
+(function(){const box=$('#qt');if(!box)return;const seen=new Set(store.get('qt',[]));
+  $('.qt-go',box).addEventListener('click',()=>{box.hidden=true});
+  const _set=setCur;setCur=function(n,scroll){const before=cur;_set(n,scroll);const q=QT[cur];
+    if(q&&cur!==before&&!seen.has(cur)){seen.add(cur);store.set('qt',[...seen]);$('.qt-q',box).textContent='“'+q[0]+'”';$('.qt-w',box).textContent='— '+q[1];$('.qt-l',box).textContent=q[2];const im=$('.qt-p',box);if(q[3]){im.src=q[3];im.alt='';im.hidden=false}else im.hidden=true;box.hidden=false;$('.qt-go',box).focus()}}})();
+/* 5장 밸런스 게임 투표: 선생님 화면 시간에 맞춰 1분 30초. 조·번호만 저장 */
+(function(){const q=$('.q1[data-q="deepfake"]'),box=$('#dfvt');if(!q||!box)return;const card=q.closest('section.c'),n5=+card.dataset.n;
+  let d=null,off=0;const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+  const left=()=>!d||!d.start?90:Math.max(0,Math.ceil((d.start+d.dur*1000-(Date.now()+off))/1000));
+  function draw(){if(!d)return;const L=left(),run=!!d.start&&L>0&&!d.shown,over=d.shown||(!!d.start&&L===0),mine=!!$('.ch.mine',q);
+    box.classList.toggle('run',run);box.classList.toggle('low',run&&L<=10);box.classList.toggle('over',over);q.classList.toggle('locked',over);
+    $('.vt-t',box).textContent=fmt(over?0:L);$('u',box).style.width=(run?L/d.dur*100:over?0:100)+'%';
+    $('.vt-m',box).textContent=over?'투표 끝! 선생님 화면에서 우리 반 결과를 보자 👀':run?(mine?'투표했어. 시간 안에는 바꿔도 돼':'시간 안에 A·B 중 하나를 눌러 줘 👇'):'선생님이 시작하면 1분 30초 동안 투표해'}
+  const pull=()=>fetch(API+'?vote=dp&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x){d=x;off=x.now-Date.now();draw()}}).catch(()=>{});
+  setInterval(()=>{if(cur===n5)pull()},3000);setInterval(()=>{if(cur===n5)draw()},500);if(cur===n5)pull();
+  $$('.ch',q).forEach(b=>b.addEventListener('click',()=>{if(q.classList.contains('locked'))return;const fb=$('.fb',q);
+    post({vote:'dp',choice:+b.dataset.a}).then(draw).catch(()=>{if(!seatNo())fb.innerHTML+='<br><small>⚠️ 아래에서 조와 번호를 먼저 골라야 투표가 들어가.</small>'})}))})();
 /* 다음에 누를 곳 빛내기 + 안내 캐릭터 */
 (function(){
 const SEL='.sim-blocks,.q1,#g4,#jobs,#g13,.cp,#bld,.pin,[data-save],[data-shot],#mer-go,.calbtn';
