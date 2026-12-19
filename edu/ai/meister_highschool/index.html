@@ -434,6 +434,20 @@ body:not(.cal-open) .calonly,body.cal-open .nocal{display:none}
 details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:10px 14px}details.alt summary{cursor:pointer;font-weight:600;color:var(--strong)}
 .nocal{display:flex;flex-direction:column;gap:8px;background:#EAF7EE;border-radius:18px;padding:14px;margin:12px 0}.nocal>b{color:#1E7039;font-size:16px}
 #smap .nd.lock{opacity:.55}#smap .nd.lock::before{content:'🔒';position:absolute;right:-5px;top:-6px;font-size:11px}
+
+/* 대화창: 그림 위에서 한 문장씩 */
+.fig.vnf figcaption{bottom:auto;top:8px}
+.vn{position:absolute;left:10px;right:10px;bottom:10px;min-height:74px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:12px 56px 12px 16px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;border:2px solid #fff}
+.vn-t{margin:0;font:600 16px/1.5 var(--sans);color:var(--strong);word-break:keep-all}
+.vn-t::after{content:'';display:inline-block;width:2px;height:1em;background:var(--v);margin-left:2px;vertical-align:-2px;opacity:0}
+.vn.typing .vn-t::after{opacity:1;animation:vnc .6s steps(1) infinite}
+@keyframes vnc{50%{opacity:0}}
+.vn-next{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--v);color:#fff;font-size:15px;cursor:pointer;animation:vnGlow 1.3s ease-in-out infinite}
+@keyframes vnGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,113,236,.55)}50%{box-shadow:0 0 0 9px rgba(0,113,236,0)}}
+.vn.end .vn-next{animation:none;background:var(--fill2);color:var(--muted)}
+.vn .vn-n{position:absolute;left:16px;top:-11px;font:700 11px/1 var(--sans);background:var(--v);color:#fff;border-radius:999px;padding:5px 8px}
+@media (max-width:520px){.vn-t{font-size:14.5px}.vn{min-height:66px}}
+@media (prefers-reduced-motion: reduce){.vn-next,.vn.typing .vn-t::after{animation:none}}
 </style>
 </head>
 <body>
@@ -704,8 +718,7 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 
 <section class="c" data-n="22"><div class="hd"><span class="no">22</span><h2>🔀 STEP 5 · Plan B 하나 붙이기</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 5</span><span class="stt">Plan B</span><span class="se">🔀</span></div>
-  <figure class="fig" data-ph><img class="pic" src="img/d-step5.jpg" alt="갈림길을 내려다보는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
-  <p class="todo">도윤: 코레일이 그해 고졸을 안 뽑으면? 기능사·NCS·내신은 국가철도공단, 코레일테크에도 그대로 쓰인다. 그래서 여러 길에 같이 쓰이는 칸부터 찍는 거야.</p>
+  <figure class="fig vnf" data-ph><img class="pic" src="img/d-step5.jpg" alt="갈림길을 내려다보는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption><div class="vn" data-lines='["코레일이 그해 고졸을 안 뽑으면 어떡하지? 😥", "기능사 자격증이랑 NCS 공부는 국가철도공단, 코레일테크 같은 다른 철도 회사에서도 그대로 쓰여.", "그러니까 여러 길에 같이 쓰이는 칸부터 채우는 거야.", "너도 내 진로 맵에서 겹치는 칸을 찾아보자 👇"]'><p class="vn-t" aria-live="polite"></p><button type="button" class="vn-next" aria-label="다음 말 보기">▶</button></div></figure>
   <div class="pr" id="p21">내 진로 목표: <input class="pin" style="width:10em" placeholder="코레일 공채 입사">. 이 목표를 위한 진로 맵의 칸을 2개 이상 같이 쓰는 다른 목표 2개를 알려 주고, 어느 칸이 겹치는지 표로 보여 줘.</div>
   <div class="cprow"><button class="cp" data-copy-from="#p21">프롬프트 복사</button></div>
   <label class="fld" style="margin-top:10px"><span>내 Plan B</span><input data-save="planb" placeholder="예: 국가철도공단 기계 분야"></label>
@@ -740,8 +753,7 @@ details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:1
 
 <section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ STEP 7 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 7</span><span class="stt">To Do</span><span class="se">✅</span></div>
-  <figure class="fig" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
-  <p class="todo">도윤: 첫 소목표 "기능사 필기 접수(1월 5일)"를 위해 이번 주에 할 일을 쪼개 달라고 했어.</p>
+  <figure class="fig vnf" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption><div class="vn" data-lines='["첫 소목표는 기능사 필기 접수. 1월 5일까지야.", "이번 주에 뭘 하면 되는지 AI한테 잘게 쪼개 달라고 했어.", "30분 안에 끝나는 크기로! 그랬더니 이렇게 나왔어 👇"]'><p class="vn-t" aria-live="polite"></p><button type="button" class="vn-next" aria-label="다음 말 보기">▶</button></div></figure>
   <div class="todo7"><span>☐ 큐넷 회원가입</span><span>☐ 응시할 기능사 종목 담임 선생님께 묻기</span><span>☐ 증명사진 파일 준비</span><span>☐ 응시료 확인</span><span>☐ 1월 5일 오전 접수 알림</span></div>
   <p class="note">수업용 예시야. 진짜 할 일은 내 소목표로 만들자.</p>
   <div class="loop7"><span>📅 일요일 저녁 알림</span><span>📋 점검 문장 붙여 넣기</span><span>✅ 할 일 목록 새로 받기</span><span>🌳 맵·캘린더 고치기</span></div>
@@ -1159,6 +1171,18 @@ function mount(root){
 }
 document.querySelectorAll('.sim').forEach(mount);
 })();
+</script>
+<script>
+/* 대화창: 누를 때마다 다음 문장, 타자 치듯 (움직임 줄이기면 바로) */
+(function(){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.vn').forEach(v=>{let L=[];try{L=JSON.parse(v.dataset.lines)}catch(e){}if(!L.length)return;
+  const t=v.querySelector('.vn-t'),b=v.querySelector('.vn-next');const n=document.createElement('span');n.className='vn-n';v.appendChild(n);
+  let i=0,timer=null,full='';
+  function show(k){i=k;full=L[i];n.textContent=(i+1)+' / '+L.length;clearInterval(timer);v.classList.toggle('end',i===L.length-1);b.textContent=i===L.length-1?'↺':'▶';b.setAttribute('aria-label',i===L.length-1?'처음부터 다시':'다음 말 보기');
+    if(RM){t.textContent=full;return}let c=0;t.textContent='';v.classList.add('typing');timer=setInterval(()=>{c+=1;t.textContent=full.slice(0,c);if(c>=full.length){clearInterval(timer);timer=null;v.classList.remove('typing')}},28)}
+  v.addEventListener('click',e=>{e.preventDefault();if(timer){clearInterval(timer);timer=null;t.textContent=full;v.classList.remove('typing');return}show(i<L.length-1?i+1:0)});
+  t.textContent=L[0];n.textContent='1 / '+L.length;
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();show(0)}});io.observe(v)})})();
 </script>
 </body>
 </html>
