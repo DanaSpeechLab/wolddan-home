@@ -410,6 +410,7 @@ section.c[data-n="5"] .q1 .ch{padding-right:96px}
 .gem-go{font:700 15px/1 var(--sans);color:#fff;background:#0071E3;border-radius:999px;padding:12px 16px;text-decoration:none}
 .gem-cp{font:700 15px/1 var(--sans);color:#0071E3;background:#fff;border:1px solid rgba(0,113,227,.3);border-radius:999px;padding:11px 14px;cursor:pointer}
 .gemtop{margin-left:8px;font-weight:700;color:#0071E3;text-decoration:none;white-space:nowrap}
+#jump button.lock{opacity:.35}
 #clear{position:fixed;left:0;right:0;top:30%;z-index:8;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #clear.on{display:flex}
 #clear .c1{font-size:clamp(40px,9vw,72px);-webkit-text-stroke:6px #7A2E00;animation:gsPop .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -1079,6 +1080,13 @@ calPaint();
 
 /* 제미나이 주소 복사 */
 $$('.gem-cp').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText('https://gemini.google.com').then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='주소 복사',1500)}).catch(()=>{})}));
+/* 선생님 수업자료보다 앞으로 못 가기: 수업자료가 지금 보여주는 장까지만 열림 */
+let TEA=0;
+(function(){const _set=setCur;setCur=function(n,scroll){if(TEA&&n>TEA&&n>cur){if(cur<TEA)_set(TEA,scroll);say('선생님이랑 같이 가자 🙌 '+TEA+'장까지 열려 있어',2600);paintLock();return}_set(n,scroll)};
+  function paintLock(){$$('#jump button').forEach(b=>b.classList.toggle('lock',!!TEA&&+b.dataset.n>TEA))}
+  const pull=()=>fetch(API+'?deck=1&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+    const fresh=d.no&&d.at&&Date.now()-d.at<6*3600*1000;TEA=fresh?d.no:0;paintLock()}).catch(()=>{});
+  pull();setInterval(pull,5000);})();
 /* 25장: 그 장으로 가기 */
 $$('.go[data-go]').forEach(b=>b.addEventListener('click',()=>setCur(+b.dataset.go,true)));
 /* 쉬어 가기 문장: 이 장에 처음 들어올 때 한 번 */
@@ -1128,7 +1136,7 @@ function paint(){
   const tgt=next||nb;
   if(tgt!==last){$$('.glow-next').forEach(x=>x.classList.remove('glow-next'));tgt.classList.add('glow-next');last=tgt}
   /* 캐릭터는 가릴 일 없게 글 흐름 안, 다음 할 곳 바로 위 줄에 들어간다 */
-  if(c.hasAttribute('data-noguide')){g.remove();lastSay='';return}
+  if(c.hasAttribute('data-noguide')||(!next&&steps.length===0)){g.remove();lastSay='';return}
   /* 할 일을 다 끝낸 장: 글을 가려도 되니 크게, 아래 막대 바로 위에 */
   const fin=!next&&steps.length>0;if(fin&&!bigAt[cur])bigAt[cur]=Date.now();if(!fin)delete bigAt[cur];
   const big=fin&&Date.now()-bigAt[cur]>=3000&&!c.hasAttribute('data-nobig');

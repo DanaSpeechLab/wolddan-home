@@ -1446,6 +1446,13 @@ $('dfv-reset').addEventListener('click',e=>{e.stopPropagation();if(confirm('투�
 setInterval(()=>{if(sec.classList.contains('cur'))pull()},2000);
 setInterval(()=>{if(d&&sec.classList.contains('cur'))draw()},250);
 pull();})();
+
+/* deck-pace: 지금 보여주는 장 번호를 학생 화면에 알린다(학생은 이 장까지만 갈 수 있음) */
+(function(){const room=((new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32))||'cmh-1221';
+const API='../api/progress?room='+encodeURIComponent(room);let last=0,t=0;
+function send(force){const s=document.querySelector('.s.cur');if(!s)return;const n=parseInt(s.dataset.no,10);if(!n||(n===last&&!force))return;last=n;
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deck:'cur',no:n})}).catch(()=>{last=0})}
+setInterval(()=>send(false),1000);setInterval(()=>send(true),30000);})();
 </script>
 </body>
 </html>

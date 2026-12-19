@@ -6,6 +6,7 @@
 // 학생: GET ?gate=1 → {cal} 만 (캘린더 단계가 열렸는지). 열림 표시는 progress 의 seat 0 줄(slide 없음, cur 1=열림)에 둔다.
 // 밸런스 게임 투표(5장): 학생 POST {vote:'dp', seat, choice:0|1} · 수업자료 POST {vtimer:'dp', action:'start'|'reveal'|'reset'} · GET ?vote=dp → {now, dur, start, shown, a, b}
 //   타이머는 progress 의 seat 1 줄(cur 1=진행, 2=결과 공개, seen_at=시작 시각), 표는 seat 1000+조번호 줄(cur 1=A, 2=B). 이름 없음.
+// 수업자료 진도: 수업자료 POST {deck:'cur', no} → seat 2 줄(cur=장 번호). 학생 GET ?deck=1 → {no}. 학생 화면은 이 장보다 앞으로 못 간다.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
 const VOTE_SEC = 90;
@@ -45,6 +46,10 @@ export async function onRequestGet({ request, env }) {
     const tr = t.results[0], cnt = k => (v.results.find(r => r.cur === k) || { n: 0 }).n;
     return json({ now: Date.now(), dur: VOTE_SEC, start: tr && tr.seen_at || null, shown: !!(tr && tr.cur === 2), a: cnt(1), b: cnt(2) });
   }
+  if (url.searchParams.get('deck')) {
+    const t = await db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 2').bind(room).first();
+    return json({ no: t ? t.cur : null, at: t ? t.seen_at : null });
+  }
   if (url.searchParams.get('gate')) {
     const g = await db.prepare('SELECT cur FROM progress WHERE room = ? AND seat = 0').bind(room).first();
     return json({ cal: !!(g && g.cur === 1) });
@@ -68,6 +73,13 @@ export async function onRequestPost({ request, env }) {
     await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, 0, NULL, ?2, 'gate', ?3)
       ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3`).bind(room, d.open ? 1 : 0, Date.now()).run();
     return json({ ok: true, cal: !!d.open });
+  }
+  if (d.deck === 'cur') {
+    const no = parseInt(d.no, 10);
+    if (!(no >= 1 && no <= 40)) return json({ error: 'bad' }, 400);
+    await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 2, NULL, ?2, 'deck', ?3, ?3)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3, seen_at = ?3`).bind(room, no, Date.now()).run();
+    return json({ ok: true });
   }
   if (d.vtimer === 'dp') {
     const now = Date.now();
