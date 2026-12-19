@@ -11,7 +11,7 @@
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
 const VOTE_SEC = 90;
-const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
+const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap', 'hide', 'show']);
 const roomOf = url => ((url.searchParams.get('room') || 'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32)) || 'cmh-1221';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const noDB = () => json({ error: 'no_db' }, 503);
@@ -24,6 +24,27 @@ function cleanLog(log) {
   if (!Array.isArray(log)) return null;
   return log.slice(-2000).map(e => Array.isArray(e) ? [Math.max(0, Math.floor(+e[0] || 0)), String(e[1] || ''), Math.max(0, Math.min(40, parseInt(e[2], 10) || 0)), String(e[3] || '').replace(/[^\w\-가-힣 .#·]/g, '').slice(0, 40)] : null)
     .filter(e => e && TYPES.has(e[1]));
+}
+
+// 장별 머문 시간(초): 'view'(장 바뀜)부터 다음 'view'까지. 'hide'~'show'(다른 창·화면 꺼짐)는 뺀다.
+// 지금 보고 있는 장은 open=[장, 시작 시각(ms)]으로 따로 돌려주고, 현황판이 지금까지 흐른 시간을 더한다.
+function dwellOf(r) {
+  let log; try { log = JSON.parse(r.log); } catch (e) { return null; }
+  const out = {}; let slide = 0, since = null, hidden = false;
+  const add = t => { if (slide && since != null && !hidden) out[slide] = (out[slide] || 0) + Math.max(0, t - since); };
+  for (const [t, type, s] of log) {
+    if (type === 'view') { add(t); slide = s; since = t; hidden = false; }
+    else if (type === 'hide') { add(t); hidden = true; }
+    else if (type === 'show') { if (hidden) { hidden = false; since = t; } }
+    else if (!slide && s) { slide = s; since = t; }
+  }
+  for (const k in out) out[k] = Math.round(out[k] / 1000);
+  return { d: out, open: slide && since != null && !hidden && r.start ? [slide, r.start + since] : null };
+}
+
+async function dwellRows(db, room) {
+  const { results } = await db.prepare('SELECT seat, start, log, updated_at FROM logs WHERE room = ? ORDER BY seat').bind(room).all();
+  return results.map(r => Object.assign({ seat: r.seat }, dwellOf(r) || {})).filter(x => x.d);
 }
 
 async function exportCsv(db, room) {
@@ -42,6 +63,15 @@ export async function onRequestGet({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   const url = new URL(request.url), room = roomOf(url);
   if (url.searchParams.get('export') === 'csv') return teacherOk(env, url) ? exportCsv(db, room) : denied();
+  if (url.searchParams.get('dwell')) return json({ rows: await dwellRows(db, room) });
+  if (url.searchParams.get('export') === 'dwell') {
+    if (!teacherOk(env, url)) return denied();
+    const rows = await dwellRows(db, room); const now = Date.now();
+    for (const r of rows) if (r.open) r.d[r.open[0]] = (r.d[r.open[0]] || 0) + Math.round(Math.min(1200000, Math.max(0, now - r.open[1])) / 1000);
+    const lines = ['room,seat,group,member,slide,seconds,m_ss'];
+    for (const r of rows) for (const k of Object.keys(r.d).sort((a, b) => a - b)) { const v = r.d[k]; lines.push([room, r.seat, Math.floor(r.seat / 10), r.seat % 10, k, v, Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0')].join(',')); }
+    return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="ai4hs-${room}-dwell.csv"`, 'cache-control': 'no-store' } });
+  }
   if (url.searchParams.get('vote') === 'dp') {
     const [t, v] = await db.batch([
       db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 1').bind(room),
