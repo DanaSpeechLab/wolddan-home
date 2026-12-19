@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>진행 현황판 · AI 체험 연수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0E0E11;--surface:#16161A;--tick:#3F3F48;--border:#26262C;--text:#9CA3AF;--strong:#F4F4F5;--muted:#6B7280;--v:#8B7BF0;--vt:#B9AFF6;--vrow:#1E1B30;
+  --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;padding:28px 36px;word-break:keep-all}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--tick);padding-bottom:14px}
+.k{font:600 14px/1 var(--mono);letter-spacing:2px;color:var(--v)}
+h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
+.ctl{margin-left:auto;display:flex;gap:10px;align-items:center;font:600 15px/1 var(--sans)}
+.ctl input{width:64px;background:var(--surface);color:var(--strong);border:1px solid var(--tick);padding:7px;font:600 16px/1 var(--mono);text-align:center;border-radius:3px}
+.ctl button{background:transparent;color:var(--text);border:1px solid var(--tick);padding:8px 12px;font:600 14px/1 var(--sans);cursor:pointer;border-radius:3px}
+.ctl button:hover{color:var(--strong);border-color:var(--text)}
+.sum{display:flex;gap:40px;margin:22px 0 18px;align-items:flex-end;flex-wrap:wrap}
+.sum .n{font:300 54px/1 var(--mono);color:var(--strong)}
+.sum .n.v{color:var(--v)}
+.sum .l{font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin-top:8px}
+.queue{flex:1;min-width:300px}
+.queue .l{margin:0 0 10px}
+.queue .q{display:flex;gap:8px;flex-wrap:wrap}
+.queue .q span{background:var(--v);color:var(--bg);font:600 18px/1 var(--sans);padding:9px 12px;border-radius:3px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.t{border:1px solid var(--tick);background:var(--surface);border-radius:4px;padding:12px 14px;min-height:92px;cursor:default;position:relative}
+.t .s{font:600 14px/1 var(--mono);color:var(--muted);letter-spacing:1px}
+.t .p{font:600 26px/1.1 var(--sans);color:var(--strong);margin-top:10px}
+.t .x{font:500 15px/1.3 var(--sans);color:var(--text);margin-top:4px}
+.t.done{border-color:var(--text)}
+.t.stuck{background:var(--v);border-color:var(--v);cursor:pointer}
+.t.stuck .s,.t.stuck .p,.t.stuck .x{color:var(--bg)}
+.t.idle{opacity:.45}
+.t.empty .p{color:var(--tick)}
+.dist{margin-top:26px}
+.dist .row{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:90px}
+.dist .bar{background:var(--tick);min-height:2px}
+.dist .bar.has{background:var(--text)}
+.dist .bar.st{background:var(--v)}
+.dist .ax{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
+.foot{margin-top:18px;font:500 14px/1.5 var(--sans);color:var(--muted)}
+#err{color:var(--vt)}
+</style>
+</head>
+<body>
+<header>
+  <span class="k">AI 체험 연수 · 진행 현황판</span>
+  <h1 id="room-t">진행 현황판</h1>
+  <div class="ctl">
+    <span>자리 수</span><input id="seats" type="number" min="1" max="40" value="24">
+    <button id="csv">기록 내려받기 (CSV)</button>
+    <button id="reset">새 반 시작</button>
+  </div>
+</header>
+
+<div class="sum">
+  <div><div class="n v" id="n-stuck">0</div><div class="l">막힘</div></div>
+  <div><div class="n" id="n-in">0</div><div class="l">참여</div></div>
+  <div class="queue"><div class="l" style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">먼저 막힌 순서 · 누르면 해결</div><div class="q" id="queue"></div></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="dist">
+  <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">장별 인원 (마지막으로 누른 장)</div>
+  <div class="row" id="dist"></div>
+  <div class="ax" id="ax"></div>
+</div>
+<div class="foot">15초마다 새로 고칩니다. 누른 뒤 화면에 뜨기까지 길게는 1분쯤 걸릴 수 있습니다. 10분 넘게 소식이 없는 자리는 흐리게 보입니다. <span id="err"></span></div>
+
+<script>
+(function(){
+const API='/edu/ai/meister_highschool/api/progress';
+const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32)||'cmh-1221';
+const q='?room='+encodeURIComponent(room);
+const seatsEl=document.getElementById('seats');
+try{seatsEl.value=localStorage.getItem('cmh-board-seats')||24}catch(e){}
+seatsEl.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-seats',seatsEl.value)}catch(e){}render()});
+let rows=[];
+const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:24},(_,i)=>`<span>${i+1}</span>`).join('');
+function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
+function render(){
+  const N=Math.max(1,Math.min(40,parseInt(seatsEl.value,10)||24));
+  const by={};rows.forEach(r=>by[r.seat]=r);
+  let h='';
+  for(let i=1;i<=N;i++){const r=by[i];
+    if(!r||r.status==='clear'&&!r.slide){h+=`<div class="t empty"><div class="s">${String(i).padStart(2,'0')}</div><div class="p">—</div></div>`;continue}
+    const idle=(Date.now()-new Date(r.updated_at))>600000;
+    const cls=r.status==='stuck'?'stuck':(r.status==='done'?'done':'');
+    const word=r.status==='stuck'?'막힘':(r.status==='done'?'완료':'해결');
+    h+=`<div class="t ${cls}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${String(i).padStart(2,'0')}</div><div class="p">${r.slide}장</div><div class="x">${word} · ${ago(r.updated_at)}</div></div>`;
+  }
+  document.getElementById('grid').innerHTML=h;
+  const st=rows.filter(r=>r.status==='stuck').sort((a,b)=>new Date(a.updated_at)-new Date(b.updated_at));
+  document.getElementById('n-stuck').textContent=st.length;
+  document.getElementById('n-in').textContent=rows.length;
+  document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${r.seat}번 · ${r.slide}장</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
+  const cnt=Array(24).fill(0),sc=Array(24).fill(0);rows.forEach(r=>{if(r.slide>=1&&r.slide<=24){cnt[r.slide-1]++;if(r.status==='stuck')sc[r.slide-1]++}});
+  const mx=Math.max(1,...cnt);
+  document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
+}
+function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(r.status===503){document.getElementById('err').textContent='· 저장소(KV)가 아직 연결되지 않았어요';throw 1}if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];document.getElementById('err').textContent='';render()}).catch(e=>{if(e!==1)document.getElementById('err').textContent='· 연결이 안 돼요. 다시 시도하는 중'})}
+document.addEventListener('click',e=>{const t=e.target.closest('.t.stuck,.queue span[data-seat]');if(!t)return;
+  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})});
+  const r=rows.find(x=>x.seat===+t.dataset.seat);if(r){r.status='clear';r.updated_at=new Date().toISOString()}render()});
+document.getElementById('csv').onclick=()=>{location.href=API+q+'&export=csv'};
+document.getElementById('reset').onclick=()=>{if(confirm('현황판을 비우고 새 반을 시작할까요? (내려받을 기록은 30일 동안 남아요)'))fetch(API+q,{method:'DELETE'}).then(()=>{rows=[];render()})};
+load();setInterval(load,15000);
+})();
+</script>
+</body>
+</html>
