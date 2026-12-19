@@ -237,7 +237,7 @@ aside.notes{display:none}
 #pbar #pb-stuck{border-color:var(--v);color:var(--vt)}
 #pbar #pb-msg{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pbar #pb-msg.ok{color:var(--vt)}
-@media (max-width:640px){#pbar .pb-lab{display:none}#pbar button{padding:8px 10px}}
+@media (max-width:760px){#pbar .pb-lab{display:none}#pbar button{padding:8px 10px}#pbar #pb-msg{display:none}}
 </style>
 </head>
 <body>
@@ -916,7 +916,7 @@ aside.notes{display:none}
 <div id="lightbox" style="position:fixed;inset:0;background:rgba(5,5,6,.92);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out"><img style="max-width:92vw;max-height:92vh;box-shadow:none;border:1px solid #3F3F48"></div>
 <div id="nav"><button id="prev">←</button><span id="pg">1 / 24</span><button id="next">→</button><button id="fs">전체화면 F</button></div>
 <div id="notes" style="display:none!important"><h4 id="ntitle"></h4><div id="ntext"></div></div>
-<div id="pbar"><span class="pb-lab">자리 번호</span><input id="pb-seat" type="number" min="1" max="40" inputmode="numeric" placeholder="번호" aria-label="자리 번호"><button id="pb-done">이 장 완료</button><button id="pb-stuck">막혔어요</button><span id="pb-msg"></span></div>
+<div id="pbar"><span class="pb-lab">자리 번호</span><input id="pb-seat" type="number" min="1" max="40" inputmode="numeric" placeholder="번호" aria-label="자리 번호"><button id="pb-done">다했어요!</button><button id="pb-stuck">잘 모르겠어요, 도와주세요!</button><span id="pb-msg"></span></div>
 <input type="file" id="filepick" accept="image/*" style="display:none">
 
 <script>
@@ -1146,7 +1146,7 @@ if(bld){const pv=()=>{document.getElementById('bld-prev').textContent=buildText(
   }
   function react(slide){
     bar.innerHTML='<span>'+slide+'장 어땠어요?</span><button data-r="fun">재밌음</button><button data-r="ok">보통</button><button data-r="hard">어려움</button><button data-r="dull">지루함</button>';
-    const back=()=>{bar.innerHTML=btns;bind();const m=document.getElementById('pb-msg');m.className='ok';m.textContent=slide+'장 · 완료 보냄'};
+    const back=()=>{bar.innerHTML=btns;bind();const m=document.getElementById('pb-msg');m.className='ok';m.textContent='옆 친구가 막히면 도와줘요'};
     const tm=setTimeout(back,8000);
     bar.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{clearTimeout(tm);add('react',b.dataset.r);post({}).catch(()=>{});back()});
   }
@@ -1156,7 +1156,7 @@ if(bld){const pv=()=>{document.getElementById('bld-prev').textContent=buildText(
     store.set('seat',String(n));
     const slide=cur+1;add(status);
     m.className='';m.textContent='보내는 중';
-    post({slide,status}).then(()=>{if(status==='done')react(slide);else{m.className='ok';m.textContent=slide+'장 · 선생님께 알림'}})
+    post({slide,status}).then(()=>{if(status==='done')react(slide);else{m.className='ok';m.textContent=slide+'장 · 선생님이 곧 와요'}})
       .catch(()=>{m.className='';m.textContent='안 보내짐 · 손을 들어 주세요'});
   }
   bind();

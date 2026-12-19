@@ -26,7 +26,8 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .queue .l{margin:0 0 10px}
 .queue .q{display:flex;gap:8px;flex-wrap:wrap}
 .queue .q span{background:var(--v);color:var(--bg);font:600 18px/1 var(--sans);padding:9px 12px;border-radius:3px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.front{text-align:center;font:600 13px/1 var(--mono);letter-spacing:3px;color:var(--muted);border:1px dashed var(--tick);padding:8px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .t{border:1px solid var(--tick);background:var(--surface);border-radius:4px;padding:12px 14px;min-height:92px;cursor:default;position:relative}
 .t .s{font:600 14px/1 var(--mono);color:var(--muted);letter-spacing:1px}
 .t .p{font:600 26px/1.1 var(--sans);color:var(--strong);margin-top:10px}
@@ -35,6 +36,9 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .t.stuck{background:var(--v);border-color:var(--v);cursor:pointer}
 .t.stuck .s,.t.stuck .p,.t.stuck .x{color:var(--bg)}
 .t.idle{opacity:.45}
+.t.help{border-color:var(--strong);box-shadow:inset 0 0 0 1px var(--strong)}
+.t .hp{position:absolute;right:10px;top:10px;font:600 12px/1 var(--sans);color:var(--bg);background:var(--strong);padding:4px 6px;border-radius:3px}
+.queue .q span small{font:500 14px/1 var(--sans);opacity:.85;margin-left:6px}
 .t.empty .p{color:var(--tick)}
 .dist{margin-top:26px}
 .dist .row{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:90px}
@@ -51,18 +55,21 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
   <span class="k">AI 체험 연수 · 진행 현황판</span>
   <h1 id="room-t">진행 현황판</h1>
   <div class="ctl">
-    <span>자리 수</span><input id="seats" type="number" min="1" max="40" value="24">
+    <span>줄</span><input id="rows" type="number" min="1" max="8" value="4"><span>×</span><span>칸</span><input id="cols" type="number" min="1" max="10" value="6">
+    <button id="print">자리 번호표 인쇄</button>
     <button id="csv">기록 내려받기 (CSV)</button>
     <button id="reset">새 반 시작</button>
   </div>
 </header>
 
 <div class="sum">
-  <div><div class="n v" id="n-stuck">0</div><div class="l">막힘</div></div>
+  <div><div class="n v" id="n-stuck">0</div><div class="l">도움 요청</div></div>
+  <div><div class="n" id="n-help">0</div><div class="l">도우미</div></div>
   <div><div class="n" id="n-in">0</div><div class="l">참여</div></div>
-  <div class="queue"><div class="l" style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">먼저 막힌 순서 · 누르면 해결</div><div class="q" id="queue"></div></div>
+  <div class="queue"><div class="l" style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">먼저 도움 요청한 순서 · 옆은 가까운 도우미 · 누르면 해결</div><div class="q" id="queue"></div></div>
 </div>
 
+<div class="front">앞 · 칠판 · 선생님</div>
 <div class="grid" id="grid"></div>
 
 <div class="dist">
@@ -77,28 +84,41 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 const API='/edu/ai/meister_highschool/api/progress';
 const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32)||'cmh-1221';
 const q='?room='+encodeURIComponent(room);
-const seatsEl=document.getElementById('seats');
-try{seatsEl.value=localStorage.getItem('cmh-board-seats')||24}catch(e){}
-seatsEl.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-seats',seatsEl.value)}catch(e){}render()});
+const rowsEl=document.getElementById('rows'),colsEl=document.getElementById('cols');
+try{rowsEl.value=localStorage.getItem('cmh-board-rows')||4;colsEl.value=localStorage.getItem('cmh-board-cols')||6}catch(e){}
+[rowsEl,colsEl].forEach(el=>el.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-rows',rowsEl.value);localStorage.setItem('cmh-board-cols',colsEl.value)}catch(e){}render()}));
+const RC=()=>[Math.max(1,Math.min(8,parseInt(rowsEl.value,10)||4)),Math.max(1,Math.min(10,parseInt(colsEl.value,10)||6))];
+const pos=n=>{const C=RC()[1];return [Math.floor((n-1)/C),(n-1)%C]};
+const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])};
+document.getElementById('print').onclick=()=>{const [R,C]=RC(),N=Math.min(40,R*C);const w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>자리 번호표</title><style>@page{size:A4;margin:10mm}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.c{border:1.5px solid #111;border-radius:3mm;height:42mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid}.c b{font-size:64px;line-height:1}.c span{font-size:13px;color:#555;margin-top:6px}</style></head><body><div class="g">'+Array.from({length:N},(_,i)=>{const p=pos(i+1);return '<div class="c"><b>'+(i+1)+'</b><span>자리 번호 · '+(p[0]+1)+'줄 '+(p[1]+1)+'번째</span></div>'}).join('')+'</div><script>onload=()=>print()<\/script></body></html>');w.document.close()};
 let rows=[];
 const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:24},(_,i)=>`<span>${i+1}</span>`).join('');
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
 function render(){
-  const N=Math.max(1,Math.min(40,parseInt(seatsEl.value,10)||24));
+  const [R,C]=RC();const N=Math.min(40,R*C);document.getElementById('grid').style.gridTemplateColumns=`repeat(${C},1fr)`;
   const by={};rows.forEach(r=>by[r.seat]=r);
+  const fresh=r=>(Date.now()-new Date(r.updated_at))<=600000;
+  const helpers=rows.filter(r=>r.status==='done'&&fresh(r));
+  const pair={};const used=new Set();
+  rows.filter(r=>r.status==='stuck').sort((a,b)=>new Date(a.updated_at)-new Date(b.updated_at)).forEach(s=>{
+    const c=helpers.filter(h=>h.slide>=s.slide&&!used.has(h.seat)).sort((a,b)=>dist(a.seat,s.seat)-dist(b.seat,s.seat))[0];
+    if(c){pair[s.seat]=c.seat;used.add(c.seat)}});
   let h='';
   for(let i=1;i<=N;i++){const r=by[i];
     if(!r||r.status==='clear'&&!r.slide){h+=`<div class="t empty"><div class="s">${String(i).padStart(2,'0')}</div><div class="p">—</div></div>`;continue}
     const idle=(Date.now()-new Date(r.updated_at))>600000;
     const cls=r.status==='stuck'?'stuck':(r.status==='done'?'done':'');
-    const word=r.status==='stuck'?'막힘':(r.status==='done'?'완료':'해결');
-    h+=`<div class="t ${cls}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${String(i).padStart(2,'0')}</div><div class="p">${r.slide}장</div><div class="x">${word} · ${ago(r.updated_at)}</div></div>`;
+    const word=r.status==='stuck'?'도와주세요':(r.status==='done'?'다했어요':'해결');
+    const isH=used.has(i);
+    h+=`<div class="t ${cls}${isH?' help':''}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${String(i).padStart(2,'0')}</div>${isH?'<span class="hp">도우미</span>':''}<div class="p">${r.slide}장</div><div class="x">${word} · ${ago(r.updated_at)}</div></div>`;
   }
   document.getElementById('grid').innerHTML=h;
   const st=rows.filter(r=>r.status==='stuck').sort((a,b)=>new Date(a.updated_at)-new Date(b.updated_at));
   document.getElementById('n-stuck').textContent=st.length;
   document.getElementById('n-in').textContent=rows.length;
-  document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${r.seat}번 · ${r.slide}장</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
+  document.getElementById('n-help').textContent=helpers.length;
+  document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${r.seat}번 · ${r.slide}장${pair[r.seat]?'<small>← 도우미 '+pair[r.seat]+'번</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
   const cnt=Array(24).fill(0),sc=Array(24).fill(0);rows.forEach(r=>{if(r.slide>=1&&r.slide<=24){cnt[r.slide-1]++;if(r.status==='stuck')sc[r.slide-1]++}});
   const mx=Math.max(1,...cnt);
   document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
