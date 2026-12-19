@@ -127,7 +127,7 @@ u.fill{text-decoration:none;border-bottom:1.5px solid var(--v);padding:0 3px}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* nav + notes */
-#nav{position:fixed;left:50%;transform:translateX(-50%);top:8px;display:flex;gap:6px;align-items:center;font:600 15px/1 var(--mono);color:var(--muted);opacity:.6;transition:opacity .2s;z-index:10}
+#nav{position:fixed;left:50%;transform:translateX(-50%);top:8px;display:flex;gap:6px;align-items:center;font:600 15px/1 var(--mono);color:var(--muted);opacity:0;transition:opacity .3s;z-index:10}body.mv #nav{opacity:.9}
 #nav:hover{opacity:1}
 #nav button{background:#111114;color:var(--text);border:1px solid var(--tick);padding:7px 10px;font:inherit;cursor:pointer}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#111114;border-top:1px solid var(--tick);color:var(--text);font:600 19px/1.6 var(--sans);padding:16px 24px 18px;display:none;z-index:9}
@@ -491,7 +491,7 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <tr><td class="no">E</td><td class="nm">피카소</td><td></td></tr>
       <tr><td class="no">F</td><td class="nm">칸딘스키</td><td></td></tr>
     </table>
-    <div class="p sm" style="margin-top:18px">작은 네모 — 실제 작품<br>큰 그림 — 컴퓨터가 화풍을 모방</div>
+    <div class="p sm" style="margin-top:18px">작은 네모: 실제 작품<br>큰 그림: 컴퓨터가 화풍을 모방</div>
   </div>
   <aside class="notes">글자 없이 그림만 띄우고 질문으로 시작.
 - "A는 실제로 찍은 사진이에요. B부터 F는 누가 그렸을까요?" → 손 들게 하거나 대답 듣기.
@@ -923,9 +923,9 @@ pre.code{font:400 14.5px/1.55 var(--mono);color:var(--strong);background:var(--s
       <div class="tv" style="left:855px;top:95px;height:290px"></div>
       <div class="tn goal" style="left:880px;top:195px;width:246px"><b>코레일 지원</b><span>2028년 8월쯤</span></div>
     </div>
-    <div style="position:absolute;left:0;top:446px;display:flex;gap:10px;align-items:center"><button class="btn" data-reveal="#tb1">자격</button><button class="btn" data-reveal="#tb2">성적 · 추천</button><button class="btn" data-reveal="#tb3">필기</button></div><div class="real" style="width:190px;height:60px;position:absolute;left:936px;top:440px"><img class="zoom" src="../img/real-step4.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
+    <div style="position:absolute;left:0;top:446px;display:flex;gap:10px;align-items:center"><button class="btn" data-reveal="#tb1">자격</button><button class="btn" data-reveal="#tb2">성적 · 추천</button><button class="btn" data-reveal="#tb3">필기</button></div><div class="real" style="width:246px;height:84px;position:absolute;left:880px;top:300px"><img class="zoom" src="../img/real-step4.jpg" alt="제미나이 실제 답 화면"><span class="rtag">제미나이 실제 답 · 클릭</span></div>
   </div>
-  <div class="foot"><em>출처:</em> 한국산업인력공단 2027 국가기술자격 시행공고 · 한국철도공사 채용 공고 · 날짜는 매년 바뀌므로 공고에서 확인</div>
+  <div class="foot"><em>출처:</em> 한국산업인력공단 2027 국가기술자격 시행공고 · 한국철도공사 채용 공고 · 날짜는 매년 공고 확인</div>
   <aside class="notes">버튼으로 갈래를 하나씩 연다. 오른쪽 목표에서 왼쪽으로 손가락으로 따라가며 설명. 보라 테두리 = 공식 날짜 확인, 점선 = 매년 공고에서 확인할 것. 한 방: "목표는 2028년인데, 첫 마감은 2주 뒤 1월 5일이에요." 근거: 2027 정기 기능사 1회 필기 접수 1.5~8, 시험 1.19~23(한국산업인력공단 2027 시행공고). 코레일 고졸 채용 절차: 학교장 추천 → 서류 → 필기(직업기초능력·철도법령) → 면접. 도윤의 기능사 종목은 학교에서 준비하는 학과 기능사로 말한다. (6분)</aside>
 </section>
 
@@ -1470,5 +1470,6 @@ function send(force){const s=document.querySelector('.s.cur');if(!s)return;const
   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deck:'cur',no:n})}).catch(()=>{last=0})}
 setInterval(()=>send(false),1000);setInterval(()=>send(true),30000);})();
 </script>
+<script>(function(){let t;function on(){document.body.classList.add('mv');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('mv'),2500)}addEventListener('mousemove',on);addEventListener('touchstart',on,{passive:true});on()})();</script>
 </body>
 </html>
