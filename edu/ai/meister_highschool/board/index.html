@@ -59,6 +59,17 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .dist .ax{display:grid;grid-template-columns:repeat(23,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
 .foot{margin-top:18px;font:500 14px/1.5 var(--sans);color:var(--muted)}
 #err{color:var(--vt)}
+.gb{background:transparent;color:var(--text);border:1px solid var(--tick);padding:7px 12px;font:600 14px/1 var(--sans);cursor:pointer;border-radius:3px}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#gal figure{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:8px}
+#gal img{width:100%;height:150px;object-fit:cover;border-radius:3px;cursor:zoom-in;display:block;background:#000}
+#gal figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:500 13.5px/1.3 var(--sans);color:var(--text)}
+#gal figcaption a,#gal figcaption button{font:600 12.5px/1 var(--sans);color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:none;margin-left:8px}
+#hist{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--sans);color:var(--text)}
+#hist th{text-align:left;font:600 12.5px/1 var(--mono);letter-spacing:1px;color:var(--muted);padding:6px 10px 8px 0;border-bottom:1px solid var(--tick)}
+#hist td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
+#hist td.now{color:var(--vt);font-weight:600}
+#hist td.mono{font-family:var(--mono);color:var(--strong)}
 </style>
 </head>
 <body>
@@ -75,7 +86,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 </header>
 
 <div class="sum">
-  <div><div class="n v" id="n-stuck">0</div><div class="l">도움 요청</div></div>
+  <div><div class="n v" id="n-stuck">0</div><div class="l">✋ 어려워요</div></div>
   <div><div class="n" id="n-help">0</div><div class="l">도우미</div></div>
   <div><div class="n" id="n-in">0</div><div class="l">참여</div></div>
   <div class="queue"><div class="l" style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">먼저 도움 요청한 순서 · 옆은 도우미(같은 조 먼저) · 누르면 해결</div><div class="q" id="queue"></div></div>
@@ -84,9 +95,21 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 <div class="groups" id="grid"></div>
 
 <div class="dist">
-  <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">장별 인원 (마지막으로 누른 장)</div>
+  <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin-bottom:10px">장별 인원 (지금 보고 있는 장)</div>
   <div class="row" id="dist"></div>
   <div class="ax" id="ax"></div>
+</div>
+<div class="hist">
+  <div style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted);margin:26px 0 10px">✋ 어려워요 기록 (누른 시각 순)</div>
+  <table id="hist"></table>
+</div>
+<div class="gal">
+  <div style="display:flex;align-items:center;gap:12px;margin:30px 0 12px">
+    <span style="font:600 14px/1 var(--mono);letter-spacing:1.5px;color:var(--muted)">📸 올라온 결과물</span>
+    <input id="tkey" type="password" placeholder="선생님 열쇠" style="width:140px;background:var(--surface);color:var(--strong);border:1px solid var(--tick);padding:6px 8px;border-radius:3px">
+    <button id="gload" class="gb">불러오기</button><span id="gmsg" style="font:500 14px/1 var(--sans);color:var(--muted)"></span>
+  </div>
+  <div id="gal"></div>
 </div>
 <div class="foot">15초마다 새로 고칩니다. 누른 뒤 화면에 뜨기까지 길게는 1분쯤 걸릴 수 있습니다. 10분 넘게 소식이 없는 학생은 흐리게 보입니다. 점수는 없습니다. <span id="err"></span></div>
 
@@ -106,6 +129,8 @@ document.getElementById('print').onclick=()=>{const [NG,NM]=GM();const w=window.
 let rows=[];
 const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:23},(_,i)=>`<span>${i+1}</span>`).join('');
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
+const hms=ms=>new Date(ms).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const dur=ms=>{const t=Math.max(0,Math.round(ms/1000));const m=Math.floor(t/60),x=t%60;return m?m+'분 '+x+'초':x+'초'};
 function render(){
   const [NG,NM]=GM();
   const by={};rows.forEach(r=>by[r.seat]=r);
@@ -126,18 +151,21 @@ function render(){
       const idle=!fresh(r);
       if(r.status==='stuck')ns++;else if(r.status==='done')nd++;
       const cls=r.status==='stuck'?'stuck':(r.status==='done'?'done':'');
-      const word=r.status==='stuck'?'✋ 어려워요':(r.status==='done'?'다음으로 넘어감':'해결');
+      const open=(r.st||[]).filter(e=>!e[2]).slice(-1)[0];
+      const word=r.status==='stuck'&&open?`✋ ${open[0]}장 · ${hms(open[1])} · ${dur(Date.now()-open[1])}째`:(r.status==='stuck'?'✋ 어려워요':r.status==='done'?`${r.slide}장 끝 · ${ago(r.updated_at)}`:r.status==='clear'?'해결됨':'보는 중');
       const isH=used.has(i);
-      tiles+=`<div class="t ${cls}${isH?' help':''}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${m}번</div>${isH?'<span class="hp">도우미</span>':''}<div class="p">${r.slide}장</div><div class="x">${word} · ${ago(r.updated_at)}</div></div>`;
+      tiles+=`<div class="t ${cls}${isH?' help':''}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${m}번</div>${isH?'<span class="hp">도우미</span>':''}<div class="p">지금 ${r.cur||r.slide}장</div><div class="x">${word}</div></div>`;
     }
-    h+=`<div class="grp${ns?' has-stuck':''}"><div class="gh"><b>${g}조</b><span>${nd}명 완료</span>${ns?`<span class="st">${ns}명 도움 요청</span>`:''}</div><div class="grid">${tiles}</div></div>`;
+    h+=`<div class="grp${ns?' has-stuck':''}"><div class="gh"><b>${g}조</b><span>${nd}명 완료</span>${ns?`<span class="st">✋ ${ns}명</span>`:''}</div><div class="grid">${tiles}</div></div>`;
   }
   document.getElementById('grid').innerHTML=h;
   document.getElementById('n-stuck').textContent=st.length;
   document.getElementById('n-in').textContent=rows.length;
   document.getElementById('n-help').textContent=helpers.length;
-  document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${lab(r.seat)} · ${r.slide}장${pair[r.seat]?'<small>← 도우미 '+(G(pair[r.seat])===G(r.seat)?M(pair[r.seat])+'번':lab(pair[r.seat]))+'</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
-  const cnt=Array(23).fill(0),sc=Array(23).fill(0);rows.forEach(r=>{if(r.slide>=1&&r.slide<=23){cnt[r.slide-1]++;if(r.status==='stuck')sc[r.slide-1]++}});
+  document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${lab(r.seat)} · ${r.slide}장 · ${(()=>{const o=(r.st||[]).filter(e=>!e[2]).slice(-1)[0];return o?hms(o[1])+' ('+dur(Date.now()-o[1])+'째)':''})()}${pair[r.seat]?'<small>← 도우미 '+(G(pair[r.seat])===G(r.seat)?M(pair[r.seat])+'번':lab(pair[r.seat]))+'</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
+  const ev=[];rows.forEach(r=>(r.st||[]).forEach(e=>ev.push({seat:r.seat,slide:e[0],t:e[1],done:e[2]})));ev.sort((a,b)=>a.t-b.t);
+  document.getElementById('hist').innerHTML=ev.length?'<tr><th>누른 시각</th><th>조·번호</th><th>장</th><th>해결까지</th></tr>'+ev.map(e=>`<tr><td class="mono">${hms(e.t)}</td><td>${lab(e.seat)}</td><td>${e.slide}장</td><td class="${e.done?'':'now'}">${e.done?dur(e.done-e.t):'기다리는 중 '+dur(Date.now()-e.t)}</td></tr>`).join(''):'<tr><td style="color:var(--muted)">아직 없음</td></tr>';
+  const cnt=Array(23).fill(0),sc=Array(23).fill(0);rows.forEach(r=>{const c=r.cur||r.slide;if(c>=1&&c<=23){cnt[c-1]++;if(r.status==='stuck')sc[c-1]++}});
   const mx=Math.max(1,...cnt);
   document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
 }
@@ -148,6 +176,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('.t.stuck,.queue 
 document.getElementById('csv').onclick=()=>{location.href=API+q+'&export=csv'};
 document.getElementById('reset').onclick=()=>{if(confirm('현황판을 비우고 새 반을 시작할까요? (내려받을 기록은 30일 동안 남아요)'))fetch(API+q,{method:'DELETE'}).then(()=>{rows=[];render()})};
 load();setInterval(load,15000);
+/* 결과물: 선생님 열쇠(AI4HS_TEACHER)가 있어야 보인다 */
+const SHOT='/edu/ai/meister_highschool/api/shot';const tk=document.getElementById('tkey');
+try{tk.value=localStorage.getItem('cmh-board-t')||''}catch(e){}
+const gq=()=>q+'&t='+encodeURIComponent(tk.value);
+function gload(){try{localStorage.setItem('cmh-board-t',tk.value)}catch(e){}
+  const m=document.getElementById('gmsg');
+  fetch(SHOT+gq(),{cache:'no-store'}).then(r=>{if(r.status===403){m.textContent='Cloudflare에 AI4HS_TEACHER 열쇠가 아직 없어요';throw 1}if(r.status===401){m.textContent='열쇠가 맞지 않아요';throw 1}if(!r.ok)throw 0;return r.json()})
+  .then(d=>{const it=(d.items||[]).slice().reverse();m.textContent=it.length+'장';
+    document.getElementById('gal').innerHTML=it.map(x=>{const u=SHOT+gq()+'&key='+encodeURIComponent(x.key);return `<figure><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt=""></a><figcaption><span>${lab(x.seat)} · ${x.slide}장 · ${hms(x.ts)}</span><span><a href="${u}" download>받기</a><button data-del="${x.key}">지우기</button></span></figcaption></figure>`}).join('')})
+  .catch(e=>{if(e!==1)m.textContent='불러오지 못했어요'})}
+document.getElementById('gload').onclick=gload;
+document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('이 그림을 지울까요?'))return;fetch(SHOT+gq()+'&key='+encodeURIComponent(b.dataset.del),{method:'DELETE'}).then(gload)});
+if(tk.value){gload();setInterval(gload,60000)}
 })();
 </script>
 </body>

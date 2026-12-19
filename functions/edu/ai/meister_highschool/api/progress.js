@@ -1,5 +1,5 @@
 // 충남기계공고 AI 체험 연수 · 진행 현황판 API (Cloudflare Pages Functions + KV)
-// 학생: POST {seat, slide, status:'done'|'stuck'} / 선생님 현황판: GET, 해결 표시 POST status:'clear', 초기화 DELETE.
+// 학생: POST {seat, slide, cur, status:'done'|'stuck'|'view'} / 선생님 현황판: GET, 해결 표시 POST status:'clear', 초기화 DELETE.
 // 저장: Pages 프로젝트에 KV 네임스페이스를 변수 이름 AI4HS_KV 로 연결해 둔다(대시보드 Settings > Bindings).
 // 키는 자리마다 하나(p:<room>:<seat>), 값은 메타데이터에 둔다. 이름은 받지 않고 3일 뒤 자동으로 지워진다.
 // PoC 기록: 자리마다 lg:<room>:<seat> 하나에 그 학생 화면의 누적 기록(장 이동·누른 곳·한 탭 반응)을 통째로 덮어쓴다.
@@ -58,9 +58,29 @@ export async function onRequestPost({ request, env }) {
   if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
   const jobs = [];
   if (d.status != null) {
+    // status: done(다음으로) · stuck(어려워요) · clear(선생님이 해결 표시) · view(지금 보는 장만 바꿈)
+    // cur = 학생 화면에 지금 떠 있는 장, slide = 버튼을 누른 장. st = 어려워요 기록 [장, 누른 시각(ms), 해결 시각(ms)]
     const slide = parseInt(d.slide, 10), status = String(d.status);
-    if (!(slide >= 1 && slide <= 40) || !['done', 'stuck', 'clear'].includes(status)) return json({ error: 'bad' }, 400);
-    jobs.push(kv.put(`p:${room}:${seat}`, '', { metadata: { slide, status, updated_at: new Date().toISOString() }, expirationTtl: TTL }));
+    const cur = parseInt(d.cur ?? d.slide, 10);
+    if (!(slide >= 1 && slide <= 40) || !(cur >= 1 && cur <= 40) || !['done', 'stuck', 'clear', 'view'].includes(status)) return json({ error: 'bad' }, 400);
+    const key = `p:${room}:${seat}`;
+    const old = (await kv.getWithMetadata(key)).metadata || {};
+    const now = Date.now(), iso = new Date(now).toISOString();
+    let st = Array.isArray(old.st) ? old.st.slice(-12) : [];
+    let meta;
+    if (status === 'view') {
+      meta = { ...old, cur, seen_at: iso };
+      if (!old.slide) meta = { ...meta, slide: cur, status: 'view', updated_at: iso };
+    } else if (status === 'clear') {
+      st = st.map((e, i) => (i === st.length - 1 && !e[2]) ? [e[0], e[1], now] : e);
+      meta = { ...old, slide: old.slide || slide, cur: old.cur || slide, status: 'clear', updated_at: iso };
+    } else {
+      if (status === 'stuck') st.push([slide, now]);
+      else st = st.map(e => (!e[2] && e[0] <= slide) ? [e[0], e[1], now] : e);
+      meta = { slide, cur, status, updated_at: iso, seen_at: iso };
+    }
+    meta.st = st;
+    jobs.push(kv.put(key, '', { metadata: meta, expirationTtl: TTL }));
   }
   const log = cleanLog(d.log);
   if (log && log.length) {
