@@ -52,11 +52,11 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .queue .q span small{font:500 14px/1 var(--sans);opacity:.85;margin-left:6px}
 .t.empty .p{color:var(--tick)}
 .dist{margin-top:26px}
-.dist .row{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;align-items:end;height:90px}
+.dist .row{display:grid;grid-template-columns:repeat(27,1fr);gap:4px;align-items:end;height:90px}
 .dist .bar{background:var(--tick);min-height:2px}
 .dist .bar.has{background:var(--text)}
 .dist .bar.st{background:var(--v)}
-.dist .ax{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
+.dist .ax{display:grid;grid-template-columns:repeat(27,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
 .foot{margin-top:18px;font:500 14px/1.5 var(--sans);color:var(--muted)}
 #err{color:var(--vt)}
 .gb{background:transparent;color:var(--text);border:1px solid var(--tick);padding:7px 12px;font:600 14px/1 var(--sans);cursor:pointer;border-radius:3px}
@@ -70,6 +70,41 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 #hist td{padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
 #hist td.now{color:var(--vt);font-weight:600}
 #hist td.mono{font-family:var(--mono);color:var(--strong)}
+
+#sched{margin:16px 0 4px}
+.sbar-wrap{position:relative}
+.sbar{display:flex;height:58px;margin-top:20px;border:1px solid var(--tick)}
+.sp{display:flex;min-width:0}
+.sp .sg{flex-grow:var(--m);flex-basis:0;min-width:0;border-right:1px solid var(--bg);background:#1C1A2E;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.sp .sg:last-child{border-right:0}
+.sp .sg b{font:600 14px/1.15 var(--sans);color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .sg span{font:600 11.5px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.sp .sg.opt{background:repeating-linear-gradient(135deg,#1C1A2E 0 8px,#24213A 8px 16px)}
+.sp .sg.past{background:#141418}.sp .sg.past b{color:var(--muted)}
+.sp .sg.on{background:var(--v)}.sp .sg.on b,.sp .sg.on span{color:#0E0E11}
+.sbrk{background:repeating-linear-gradient(90deg,#26262C 0 6px,#1A1A1F 6px 12px);display:flex;align-items:center;justify-content:center;font:600 13px/1.2 var(--sans);color:var(--text);text-align:center;min-width:0}
+.sbrk.on{background:#B7791F;color:#0E0E11}
+.sper{position:absolute;top:-17px;font:600 12px/1 var(--mono);letter-spacing:1px;color:var(--vt)}
+.snowm{position:absolute;top:14px;bottom:-6px;width:0;display:none}.snowm i{position:absolute;left:-2px;top:0;bottom:0;width:4px;background:#F87171;border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+.sline{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:10px}
+.snow{font:600 22px/1.35 var(--sans);color:var(--strong)}
+.snow small{font:500 16px/1.3 var(--sans);color:var(--text);margin-left:6px}
+.space{font:600 16px/1.3 var(--sans);padding:6px 10px;border-radius:4px;background:var(--surface);color:var(--text)}
+.space.late{background:#3B1D1D;color:#FCA5A5}.space.ok{background:#12301D;color:#6EE7A0}.space.early{background:#1E1B30;color:var(--vt)}
+.sbtn button{background:transparent;color:var(--strong);border:1px solid var(--tick);padding:10px 14px;font:600 16px/1 var(--sans);cursor:pointer;border-radius:4px}.sbtn button.go{background:var(--v);border-color:var(--v);color:#0E0E11}
+.sgate{margin-left:auto;display:flex;align-items:center;gap:10px;font:500 15px/1.3 var(--sans);color:var(--text)}
+.sgate b{color:var(--strong)}
+.sgate button{background:transparent;color:var(--text);border:1px solid var(--tick);padding:8px 12px;font:600 14px/1 var(--sans);cursor:pointer;border-radius:3px}
+.sgate button.go{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.sgate button:disabled{opacity:.45;cursor:not-allowed}
+.sp .sg.svy{background:#3A2A0F}.sp .sg.svy b{color:#FCD34D}
+.svl{display:inline-block;margin-top:8px;margin-right:18px;font:600 15px/1.4 var(--sans);color:var(--strong);cursor:pointer}.svl input{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.sset{display:inline-block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--muted)}
+.sset summary{cursor:pointer;width:max-content}
+.sset label{margin-right:12px}
+.sset input{background:var(--surface);color:var(--strong);border:1px solid var(--tick);padding:5px 6px;font:600 15px/1 var(--mono);border-radius:3px}
+.sset button{background:transparent;color:var(--strong);border:1px solid var(--tick);padding:6px 10px;font:600 14px/1 var(--sans);cursor:pointer;border-radius:3px;margin-right:10px}
+.sset .sn{display:inline-block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -84,6 +119,21 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
     <button id="reset">새 반 시작</button>
   </div>
 </header>
+
+<section id="sched" aria-label="수업 시간표">
+  <div class="sbar-wrap"><div class="sbar" id="sbar"></div><div class="snowm" id="snowm"><i></i></div></div>
+  <div class="sline">
+    <div class="snow" id="s-now">⏱ 수업을 시작할 때 ▶ 버튼을 눌러 주세요</div>
+    <div class="space" id="s-pace"></div>
+    <div class="sbtn" id="s-btn"></div>
+    <div class="sgate" id="s-gate"></div>
+  </div>
+  <label class="svl"><input type="checkbox" id="s-survey"> 📝 마지막 10분 만족도 조사 (체크하면 7교시 끝 10분을 비우고, 캘린더 보너스는 시간이 남을 때만)</label>
+  <details class="sset"><summary>⏱ 시각 직접 넣기</summary>
+    <label>5교시 <input type="time" id="t1"></label><label>6교시 <input type="time" id="t2"></label><label>7교시 <input type="time" id="t3"></label>
+    <button id="s-clear">시간 지우기</button><span class="sn">시작 시각을 알게 되면 여기 적어도 돼요. 교시마다 50분, 6·7교시를 비우면 앞 교시 + 60분(쉬는 시간 10분)으로 채워요. 쉬는 시간이 일찍·늦게 시작되면 위 버튼으로 맞추면 돼요.</span>
+  </details>
+</section>
 
 <div class="sum">
   <div><div class="n v" id="n-stuck">0</div><div class="l">✋ 어려워요</div></div>
@@ -127,7 +177,84 @@ const dist=(a,b)=>G(a)===G(b)?0:1+Math.abs(G(a)-G(b))/10;
 document.getElementById('print').onclick=()=>{const [NG,NM]=GM();const w=window.open('','_blank');const cards=[];for(let g=1;g<=NG;g++)for(let m=1;m<=NM;m++)cards.push([g,m]);
   w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>조·번호표</title><style>@page{size:A4;margin:10mm}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.c{border:1.5px solid #111;border-radius:3mm;height:42mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid}.c b{font-size:54px;line-height:1;letter-spacing:-1px}.c span{font-size:13px;color:#555;margin-top:8px}</style></head><body><div class="g">'+cards.map(([g,m])=>'<div class="c"><b>'+g+'조 '+m+'번</b><span>학생 화면 아래 칸에서 이 조·번호를 고르세요</span></div>').join('')+'</div><script>onload=()=>print()<\/script></body></html>');w.document.close()};
 let rows=[];
-const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:26},(_,i)=>`<span>${i+1}</span>`).join('');
+
+/* 수업 시간표 막대: 50분 수업 · 10분 쉬는 시간, 장별 계획 시간(수업자료 메모와 같음) */
+const MIN={1:2,2:5,3:5,4:6,5:3,6:3,7:4,8:3,9:7,10:12,11:5,12:4,13:2,14:10,15:6,16:5,17:5,18:6,19:3,20:4,21:15,22:4,23:10,24:6,25:10,26:5};
+const TT={1:'표지·인사',2:'오늘 가져갈 3가지·접속',3:'사진과 화풍',4:'AI가 쓴 글 고르기',5:'단톡방 합성 영상',6:'할 수 있는 3가지',7:'실제 판결',8:'도윤 소개 · GAME START',9:'STEP 1 도윤 인터뷰',10:'STEP 1 내 차례',11:'블록 조립기 (신입 알바생)',12:'같은 AI, 다른 질문',13:'4칸 뜯어 보기',14:'STEP 2 내 차례',15:'틀린 줄 찾기',16:'날짜 1개 확인',17:'거꾸로 짜는 법',18:'도윤의 진로 맵',19:'다른 친구 맵',20:'mermaid 그림',21:'STEP 4 내 진로 맵',22:'Plan B',23:'📅 캘린더 보너스 (잠기면 여유 시간)',24:'To Do 예시',25:'To Do 내 차례',26:'마무리',27:'부록'};
+const PER=[[1,10,[['👋 시작',1,2],['🖼️ 워밍업',3,4],['⚠️ 딥페이크',5,7],['🎤 STAGE 1',8,10]]],
+  [11,20,[['🧱 STAGE 2',11,14],['✅ STAGE 3',15,16],['🌳 맵 보기',17,20]]],
+  [21,26,[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['📅 보너스·여유',23,23,1],['✅ To Do',24,25],['🏁 마무리',26,26]]]];
+let MM=MIN;const sum=(a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=MM[i]||0;return t};
+TT[99]='📝 만족도 조사';
+const svBox=document.getElementById('s-survey');try{svBox.checked=localStorage.getItem('cmh-board-survey')==='1'}catch(e){}
+svBox.addEventListener('change',()=>{try{localStorage.setItem('cmh-board-survey',svBox.checked?'1':'0')}catch(e){}schedule()});
+const tIn=[1,2,3].map(i=>document.getElementById('t'+i));
+const hm=v=>{if(!v)return null;const [h,m]=v.split(':').map(Number);return h*60+m};
+const fmt=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+let EN=[null,null,null];
+try{const sv=JSON.parse(localStorage.getItem('cmh-board-times')||'{}');(sv.s||[]).forEach((v,i)=>tIn[i].value=v||'');EN=sv.e||EN}catch(e){}
+function starts(){const a=tIn.map(x=>hm(x.value));if(a[0]==null)return null;if(a[1]==null)a[1]=a[0]+60;if(a[2]==null)a[2]=a[1]+60;return a}
+const ends=S=>S.map((v,k)=>EN[k]!=null?EN[k]:v+50);
+const saveT=()=>{try{localStorage.setItem('cmh-board-times',JSON.stringify({s:tIn.map(x=>x.value),e:EN}))}catch(e){}schedule()};
+tIn.forEach((x,i)=>x.addEventListener('change',()=>{EN[i]=null;saveT()}));
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+document.getElementById('s-clear').onclick=()=>{if(!confirm('시간을 지울까요?'))return;tIn.forEach(x=>x.value='');EN=[null,null,null];saveT()};
+document.getElementById('s-btn').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const n=nowM(),k=+b.dataset.k;
+  if(b.dataset.act==='start'){tIn[0].value=fmt(n);tIn[1].value='';tIn[2].value='';EN=[null,null,null]}
+  else if(b.dataset.act==='brk'){EN[k]=n;tIn[k+1].value=fmt(n+10);for(let j=k+2;j<3;j++){tIn[j].value='';EN[j]=null}}
+  else if(b.dataset.act==='next'){tIn[k].value=fmt(n);EN[k]=null;for(let j=k+1;j<3;j++){tIn[j].value='';EN[j]=null}}
+  saveT()});
+let calOpen=false;
+function schedule(){
+  const SV=svBox.checked;MM=Object.assign({},MIN,SV?{23:0,99:10}:{});
+  const PL=[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],SV?[21,22,24,25,26,99]:[21,22,23,24,25,26]];
+  const PG=[PER[0][2],PER[1][2],SV?[['🌳 내 맵',21,21],['🔀 Plan B',22,22],['✅ To Do',24,25],['🏁 마무리',26,26],['📝 만족도 조사',99,99,2]]:PER[2][2]];
+  const st=starts();const d=new Date();const now=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+  const bar=document.getElementById('sbar'),mk=document.getElementById('snowm'),nowEl=document.getElementById('s-now'),pace=document.getElementById('s-pace');
+  const S=st||[0,60,120];const E=ends(S);const span=E[2]-S[0];
+  let h='';let planned=null,state=null;
+  PER.forEach((p,k)=>{
+    if(k){const gap=Math.max(0,S[k]-E[k-1]);const on=st&&now>=E[k-1]&&now<S[k];h+=`<div class="sbrk${on?' on':''}" style="flex:${Math.max(gap,1)} 0 0">☕ 쉬는 시간<br>${gap}분</div>`}
+    let t=S[k];
+    h+=`<div class="sp" style="flex:${Math.max(E[k]-S[k],5)} 0 0;position:relative"><span class="sper">${k+5}교시${st?' · '+fmt(S[k]):''}</span>`+PG[k].map(g=>{const m=sum(g[1],g[2]);const a=t,b=t+m;t=b;
+      const on=st&&now>=a&&now<b,past=st&&now>=b;
+      return `<div class="sg${g[3]===1?' opt':g[3]===2?' svy':''}${on?' on':past?' past':''}" style="--m:${m}"><b>${g[0]}</b><span>${g[1]===99?'설문':g[1]===g[2]?g[1]+'장':g[1]+'–'+g[2]+'장'} · ${m}분</span></div>`}).join('')+'</div>';
+    if(st&&now>=S[k]&&now<E[k]){let c=S[k];for(const i of PL[k]){const m=MM[i];if(!m)continue;if(now<c+m){planned=i;state={k,i,left:c+m-now,toEnd:S[k]+50-now};break}c+=m}
+      if(!state)state={k,i:null,toEnd:E[k]-now};state.toEnd=E[k]-now}
+    if(k&&st&&now>=E[k-1]&&now<S[k])state={brk:k,left:S[k]-now};
+  });
+  bar.innerHTML=h;
+  if(st&&now>=S[0]&&now<=E[2]){mk.style.display='block';mk.style.left=((now-S[0])/span*100)+'%'}else mk.style.display='none';
+  const r=x=>Math.max(0,Math.ceil(x));
+  if(!st){nowEl.innerHTML='⏱ 수업을 시작할 때 ▶ 버튼을 눌러 주세요 <small>그때부터 50분 수업 · 10분 쉬는 시간으로 셉니다</small>'}
+  else if(now<S[0]){nowEl.innerHTML=`수업 시작 전 <small>5교시 ${fmt(S[0])} 시작까지 ${r(S[0]-now)}분 · 첫 장: 1장 ${TT[1]}</small>`}
+  else if(now>=E[2]){nowEl.innerHTML='🏁 오늘 수업 끝 <small>수고하셨어요</small>'}
+  else if(state&&state.brk){planned=PER[state.brk][0];nowEl.innerHTML=`☕ 쉬는 시간 <small>${state.brk+5}교시까지 ${r(state.left)}분 · 다음: ${PER[state.brk][0]}장 ${TT[PER[state.brk][0]]}</small>`}
+  else if(state&&state.i){const cal=state.i===23&&!calOpen?' (잠겨 있으면 막힌 학생 돕기·밀린 장 따라잡기)':'';
+    nowEl.innerHTML=state.i===99?`📝 만족도 조사 <small>끝까지 ${r(state.toEnd)}분</small>`:`${state.k+5}교시 · <b>${state.i}장</b> ${TT[state.i]}${cal} <small>이 장 ${r(state.left)}분 남음 · 쉬는 시간까지 ${r(state.toEnd)}분</small>`}
+  else if(state){nowEl.innerHTML=`${state.k+5}교시 마무리 <small>남은 ${r(state.toEnd)}분 · 부록이나 밀린 장</small>`}
+  const sb=document.getElementById('s-btn');
+  if(!st)sb.innerHTML='<button data-act="start" class="go">▶ 5교시 수업 시작</button>';
+  else if(state&&state.brk)sb.innerHTML=`<button data-act="next" data-k="${state.brk}" class="go">▶ ${state.brk+5}교시 지금 시작</button>`;
+  else if(state&&state.k!=null&&state.k<2)sb.innerHTML=`<button data-act="brk" data-k="${state.k}">☕ 지금 쉬는 시간 시작</button>`;
+  else if(now<S[0])sb.innerHTML='<button data-act="start" class="go">▶ 5교시 지금 시작</button>';
+  else sb.innerHTML='';
+  /* 학생 대부분이 보는 장과 계획 비교 */
+  const fr=rows.filter(x=>(Date.now()-new Date(x.seen_at||x.updated_at))<=600000);const cnt={};fr.forEach(x=>{const c=x.cur||x.slide;cnt[c]=(cnt[c]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&planned&&planned!==99){const m=+top[0],df=m-planned;pace.className='space '+(df<0?'late':df>0?'early':'ok');
+    pace.textContent=`학생 대부분 ${m}장 (${top[1]}명) · `+(df<0?`계획보다 ${-df}장 늦어요`:df>0?`계획보다 ${df}장 빨라요`:'계획대로')}
+  else{pace.className='space';pace.textContent=top?`학생 대부분 ${top[0]}장 (${top[1]}명)`:''}
+  /* 캘린더 보너스: 22장(Plan B)까지 끝냈고 지금 ✋ 없는 학생 ÷ 접속한 학생 */
+  const ok=rows.filter(x=>x.slide>=22&&x.status!=='stuck'&&!(x.st||[]).some(e=>!e[2])).length,tot=rows.length,pc=tot?ok/tot:0;
+  const g=document.getElementById('s-gate');
+  g.innerHTML=calOpen?'📅 캘린더 보너스 <b>열림</b><button data-gate="0">다시 잠그기</button>'
+    :`📅 캘린더 보너스 · 22장까지 막힘 없이 끝낸 학생 <b>${ok}/${tot}명</b>${tot?' ('+Math.round(pc*100)+'%)':''}<button data-gate="1" ${pc>=0.9&&tot?'class="go"':'disabled'} title="90%가 되면 누를 수 있어요">${pc>=0.9&&tot?'열기':'90%부터 열 수 있어요'}</button>`;
+}
+document.getElementById('s-gate').addEventListener('click',e=>{const b=e.target.closest('[data-gate]');if(!b||b.disabled)return;const open=b.dataset.gate==='1';
+  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gate:'cal',open})}).then(r=>r.json()).then(d=>{calOpen=!!d.cal;schedule()})});
+setInterval(schedule,15000);
+const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:27},(_,i)=>`<span>${i+1}</span>`).join('');
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
 const hms=ms=>new Date(ms).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const dur=ms=>{const t=Math.max(0,Math.round(ms/1000));const m=Math.floor(t/60),x=t%60;return m?m+'분 '+x+'초':x+'초'};
@@ -165,11 +292,12 @@ function render(){
   document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${lab(r.seat)} · ${r.slide}장 · ${(()=>{const o=(r.st||[]).filter(e=>!e[2]).slice(-1)[0];return o?hms(o[1])+' ('+dur(Date.now()-o[1])+'째)':''})()}${pair[r.seat]?'<small>← 도우미 '+(G(pair[r.seat])===G(r.seat)?M(pair[r.seat])+'번':lab(pair[r.seat]))+'</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
   const ev=[];rows.forEach(r=>(r.st||[]).forEach(e=>ev.push({seat:r.seat,slide:e[0],t:e[1],done:e[2]})));ev.sort((a,b)=>a.t-b.t);
   document.getElementById('hist').innerHTML=ev.length?'<tr><th>누른 시각</th><th>조·번호</th><th>장</th><th>해결까지</th></tr>'+ev.map(e=>`<tr><td class="mono">${hms(e.t)}</td><td>${lab(e.seat)}</td><td>${e.slide}장</td><td class="${e.done?'':'now'}">${e.done?dur(e.done-e.t):'기다리는 중 '+dur(Date.now()-e.t)}</td></tr>`).join(''):'<tr><td style="color:var(--muted)">아직 없음</td></tr>';
-  const cnt=Array(26).fill(0),sc=Array(26).fill(0);rows.forEach(r=>{const c=r.cur||r.slide;if(c>=1&&c<=26){cnt[c-1]++;if(r.status==='stuck')sc[c-1]++}});
+  const cnt=Array(27).fill(0),sc=Array(27).fill(0);rows.forEach(r=>{const c=r.cur||r.slide;if(c>=1&&c<=27){cnt[c-1]++;if(r.status==='stuck')sc[c-1]++}});
   const mx=Math.max(1,...cnt);
+  schedule();
   document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
 }
-function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(r.status===503){document.getElementById('err').textContent='· 저장소(D1 AI4HS_DB)가 아직 연결되지 않았어요';throw 1}if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];document.getElementById('err').textContent='';render()}).catch(e=>{if(e!==1)document.getElementById('err').textContent='· 연결이 안 돼요. 다시 시도하는 중'})}
+function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(r.status===503){document.getElementById('err').textContent='· 저장소(D1 AI4HS_DB)가 아직 연결되지 않았어요';throw 1}if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];calOpen=!!d.cal;document.getElementById('err').textContent='';render()}).catch(e=>{if(e!==1)document.getElementById('err').textContent='· 연결이 안 돼요. 다시 시도하는 중'})}
 document.addEventListener('click',e=>{const t=e.target.closest('.t.stuck,.queue span[data-seat]');if(!t)return;
   fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})});
   const r=rows.find(x=>x.seat===+t.dataset.seat);if(r){r.status='clear';r.updated_at=new Date().toISOString()}render()});

@@ -361,6 +361,79 @@ main{padding-bottom:64px}
 body.front{--v:#0F766E;--vt:#0B5E58;--vrow:rgba(15,118,110,.10)}
 body.front .c .no::after{content:' · PART 1 진짜일까 가짜일까 🕵️';color:var(--muted);font-weight:500}
 body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110,.30)}
+/* 프롬프트 블록 조립기 */
+.sim{--r:#E5484D;--rd:#A8323A;--c:#F5A524;--cd:#B9770A;--t:#0071EC;--td:#0050A8;--f:#2E9E4F;--fd:#1E7039}
+.sim button{font:inherit;cursor:pointer}
+.sim-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sim-tabs{display:flex;gap:4px;padding:4px;border-radius:999px}
+.sim-tabs button{border:0;border-radius:999px;padding:8px 14px;background:transparent;white-space:nowrap}
+.sim-ctl{display:flex;gap:6px}
+.sim-ctl button{border-radius:999px;padding:7px 14px}
+.sim-grid{display:grid;gap:12px;margin-top:12px}
+.sim-blocks{display:grid;gap:10px}
+.sim-b{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border-radius:12px;padding:16px 14px 12px;border:2px dashed var(--bc);background:transparent;transition:background .15s,transform .15s,box-shadow .15s}
+.sim-b .studs{position:absolute;top:-9px;left:16px;display:flex;gap:10px;opacity:.35}
+.sim-b .studs i{width:22px;height:9px;border-radius:5px 5px 0 0;background:var(--bc)}
+.sim-b .bn{font-family:'Jua',var(--sans);font-size:1.15em;line-height:1.1;color:var(--bc)}
+.sim-b .bq{font-size:.82em;opacity:.8}
+.sim-b.on{border:2px solid var(--bc);background:var(--bc);color:#fff;box-shadow:0 5px 0 var(--bd)}
+.sim-b.on .bn{color:#fff}.sim-b.on .studs{opacity:1}
+.sim-b.b-r{--bc:var(--r);--bd:var(--rd)}.sim-b.b-c{--bc:var(--c);--bd:var(--cd)}.sim-b.b-t{--bc:var(--t);--bd:var(--td)}.sim-b.b-f{--bc:var(--f);--bd:var(--fd)}
+.sim-b.b-c.on,.sim-b.b-c.on .bn{color:#3B2600}
+.sim-b.snap{animation:simSnap .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes simSnap{0%{transform:translateY(-10px) scale(1.04)}100%{transform:none}}
+.sim-bot{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"face who" "face think" "meter meter" "mtx mtx";column-gap:12px;row-gap:4px;align-items:center;border-radius:16px;padding:12px 14px}
+.sim-bot .face{grid-area:face;font-size:46px;line-height:1}
+.sim-bot .who{grid-area:who;font-weight:800;font-size:1.05em}
+.sim-bot .think{grid-area:think;font-size:.9em;opacity:.85}
+.sim-bot .meter{grid-area:meter;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.sim-bot .meter i{height:10px;border-radius:5px;background:var(--off,#D5D8DE);transition:background .2s}
+.sim-bot .meter i.on.m-r{background:var(--r)}.sim-bot .meter i.on.m-c{background:var(--c)}.sim-bot .meter i.on.m-t{background:var(--t)}.sim-bot .meter i.on.m-f{background:var(--f)}
+.sim-bot .mtx{grid-area:mtx;font-size:.85em}
+.sim.full .face{animation:simJoy .6s ease-out}
+@keyframes simJoy{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.2)}100%{transform:none}}
+.sim-lab{font-size:.78em;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.sim-lab span{font-weight:500;opacity:.7;margin-left:6px}
+.sim-pr,.sim-an{border-radius:16px;padding:12px 14px}
+.sim-ptxt{line-height:1.9}
+.seg{padding:3px 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg.s-r{background:color-mix(in srgb,var(--r) 22%,transparent);box-shadow:inset 3px 0 0 var(--r)}
+.seg.s-c{background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.seg.s-t{background:color-mix(in srgb,var(--t) 22%,transparent);box-shadow:inset 3px 0 0 var(--t)}
+.seg.s-f{background:color-mix(in srgb,var(--f) 22%,transparent);box-shadow:inset 3px 0 0 var(--f)}
+.seg.ghost{border:1.5px dashed currentColor;opacity:.4;font-size:.85em}
+.sim-atxt p{margin:0 0 6px}.sim-atxt ol{margin:4px 0;padding-left:1.3em}.sim-atxt li{margin:2px 0}
+.sim-atxt table{border-collapse:collapse;margin:6px 0}.sim-atxt td{padding:3px 10px 3px 0;border-top:1px solid var(--border)}
+.sim-atxt code{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:6px;font-family:var(--mono)}
+.sim-lead{font-weight:700}
+.sim-wait{opacity:.6}
+.sim-hint{margin-top:8px;font-weight:700;color:var(--f);min-height:1.3em}
+.sim-hint:not(:empty)::before{content:'✨ '}
+@media (prefers-reduced-motion: reduce){.sim *{animation:none!important;transition:none!important}}
+.sim{background:var(--surface);border-radius:22px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);margin:6px 0 10px;font-size:15px;color:var(--strong)}
+.sim-tabs{background:var(--fill2,#EEF0F3)}
+.sim-tabs button{color:var(--text);font-size:14px;padding:8px 11px}
+.sim-tabs button[aria-selected="true"]{background:#fff;color:var(--strong);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sim-ctl button{border:1px solid var(--border);background:#fff;color:var(--strong);font-size:13px}
+.sim-blocks{grid-template-columns:1fr 1fr;margin-top:6px}
+.sim-bot{background:linear-gradient(135deg,#F4F1FF,#EAF3FF)}
+.sim-pr,.sim-an{background:var(--fill2,#F2F3F5)}
+.sim-lab{color:var(--muted)}
+.sim-atxt{font-size:14.5px;line-height:1.6}
+.sim-atxt code{background:#fff}
+@media (min-width:980px){.sim-grid{grid-template-columns:1fr 1fr}.sim-blocks{grid-column:1}.sim-bot{grid-column:2}}
+.retry{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:#EAF7EE;display:flex;flex-direction:column;gap:6px}.retry b{font-size:14.5px;color:#1E7039}.retry span{font-size:14px;color:var(--strong);background:#fff;border-radius:999px;padding:6px 12px;align-self:flex-start}
+
+/* 캘린더 보너스 잠금 */
+body:not(.cal-open) [data-cal] .calbody,body.cal-open [data-cal] .lockbox{display:none}
+body:not(.cal-open) .calonly,body.cal-open .nocal{display:none}
+.lockbox{display:flex;gap:14px;align-items:center;background:var(--fill2);border-radius:18px;padding:18px}
+.lockbox .lk{font-size:40px;line-height:1}.lockbox>div>b{display:block;font-size:17px;color:var(--strong);margin-bottom:4px}.lockbox span{font-size:14.5px;color:var(--text);line-height:1.55}
+.onestep{background:var(--surface);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.onestep>b{display:block;font-size:17px;color:var(--strong)}.onestep>span{display:block;font-size:14px;color:var(--text);margin:4px 0 8px}
+details.alt{margin-top:12px;background:var(--fill2);border-radius:14px;padding:10px 14px}details.alt summary{cursor:pointer;font-weight:600;color:var(--strong)}
+.nocal{display:flex;flex-direction:column;gap:8px;background:#EAF7EE;border-radius:18px;padding:14px;margin:12px 0}.nocal>b{color:#1E7039;font-size:16px}
+#smap .nd.lock{opacity:.55}#smap .nd.lock::before{content:'🔒';position:absolute;right:-5px;top:-6px;font-size:11px}
 </style>
 </head>
 <body>
@@ -388,7 +461,7 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
 <section class="c" data-n="2"><div class="hd"><span class="no">02</span><h2>🎁 오늘 끝나면 내 손에 남는 것</h2><span class="done-mark">완료</span></div>
   <div class="takes">
     <div><span class="em">🗺️</span><b>내 진로 맵 그림 1장</b><span>목표에서 거꾸로 짠 테크 트리</span></div>
-    <div><span class="em">📅</span><b>소목표마다 날짜가 박힌 캘린더</b><span>공식 날짜는 누리집에서 확인한 뒤에</span></div>
+    <div><span class="em">📅</span><b>내 다음 마감 날짜</b><span>반 전체가 잘 따라오면 캘린더 보너스까지</span></div>
     <div><span class="em">✅</span><b>이번 주 할 일 목록(To Do)</b><span>제미나이가 정리, 매주 일요일 점검</span></div>
   </div>
 </section>
@@ -460,7 +533,7 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
     <tr><td>고민</td><td>"하고 싶은 게 딱히 없는데…"</td></tr>
   </table>
   <div class="lab">도윤이 오늘 하는 7단계 · 나도 똑같이</div>
-  <div class="steps7"><span>🎤 인터뷰</span><span>🔍 파고들기</span><span>✅ 확인</span><span>🌳 진로 맵</span><span>🔀 Plan B</span><span>📅 캘린더</span><span>✅ To Do</span></div>
+  <div class="steps7"><span>🎤 인터뷰</span><span>🔍 파고들기</span><span>✅ 확인</span><span>🌳 진로 맵</span><span>🔀 Plan B</span><span>📅 캘린더 (보너스)</span><span>✅ To Do</span></div>
 </section>
 
 <section class="c" data-n="9"><div class="hd"><span class="no">09</span><h2>🎤 STEP 1 · 도윤은 AI한테 이렇게 물었다</h2><span class="done-mark">완료</span></div>
@@ -503,8 +576,14 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
 
 <div class="part">6교시 · STEP 2 🔍 직업 파고들기</div>
 
-<section class="c" data-n="11"><div class="hd"><span class="no">11</span><h2>🔍 STEP 2 · 같은 AI, 다른 질문</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="11"><div class="hd"><span class="no">11</span><h2>🧱 AI는 눈치 없는 신입 알바생</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 2</span><span class="stt">파고들기</span><span class="se">🔍</span></div>
+  <p class="todo">배달 앱 요청사항에 "맛있는 거 주세요"만 쓰면 사장님은 뭘 보낼까? AI도 똑같아. 엄청 똑똑한데 눈치가 없어서, 대충 물으면 대충 답해. 블록 4개를 하나씩 켜 보면서 답이 어떻게 바뀌나 봐.</p>
+  <div class="sim"></div>
+  <p class="note">AI 답은 수업용 예시야. 진짜 AI는 물을 때마다 답이 조금씩 달라.</p>
+</section>
+
+<section class="c" data-n="12"><div class="hd"><span class="no">12</span><h2>🔍 STEP 2 · 같은 AI, 다른 질문</h2><span class="done-mark">완료</span></div>
   <p class="todo">오늘 바로 할 일이 보이는 답이 나오는 프롬프트는?</p>
   <div class="q1" data-q="duel">
     <button class="ch" data-a="0"><span class="k">A</span>코레일 정비사 되는 법 알려줘</button>
@@ -514,33 +593,34 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
   <details class="real"><summary>👀 제미나이 실제 화면 (선생님 설명 듣고 열기)</summary><img class="pic" src="img/real-step2.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
 </section>
 
-<section class="c" data-n="12"><div class="hd"><span class="no">12</span><h2>🔬 도윤의 프롬프트, 4칸으로 뜯어 보기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="13"><div class="hd"><span class="no">13</span><h2>🔬 도윤의 프롬프트, 4칸으로 뜯어 보기</h2><span class="done-mark">완료</span></div>
   <div class="four">
     <div><b>① 역할</b><span>너는 공기업 채용 담당자야.</span></div>
     <div><b>② 상황</b><span>나는 고1이고 졸업하고 바로 코레일 차량 정비 일을 하고 싶어.</span></div>
-    <div class="must"><b>③ 요청 · 제일 중요</b><span>채용 절차와 지금부터 할 일을</span></div>
+    <div class="must"><b>③ 지시 · 제일 중요</b><span>채용 절차와 지금부터 할 일을</span></div>
     <div><b>④ 형식</b><span>학년별 표로 알려 줘.</span></div>
   </div>
   <p class="note">② 상황이 빠지면 AI는 대학 얘기부터 해. ④ 표로 받으면 STEP 4 진로 맵으로 옮기기 쉬워.</p>
 </section>
 
-<section class="c" data-n="13"><div class="hd"><span class="no">13</span><h2>🔍 내 차례 · 내 후보를 4칸으로 파고들기</h2><span class="done-mark">완료</span></div>
-  <p class="todo">10장에서 ⭐한 후보로 칸을 채워 봐. 비워 두면 예시(웹툰)가 들어가.</p>
+<section class="c" data-n="14"><div class="hd"><span class="no">14</span><h2>🔍 내 차례 · 내 후보를 4칸으로 파고들기</h2><span class="done-mark">완료</span></div>
+  <p class="todo">10장에서 ⭐한 후보로 칸을 채워 봐. 비워 두면 예시(코레일)가 들어가.</p>
   <div id="bld">
-    <label class="fld"><span>① 역할 · 누구처럼 답할까</span><input data-k="r" placeholder="웹툰 PD"></label>
-    <label class="fld"><span>② 상황 · 나는 누구, 무엇을 원하나</span><input data-k="s" placeholder="나는 고1이고 웹툰 작가가 되고 싶어"></label>
-    <label class="fld"><span>③ 요청 · 정확히 무엇을</span><input data-k="q" placeholder="데뷔하는 길과 지금부터 할 일을"></label>
+    <label class="fld"><span>① 역할 · 누구처럼 답할까</span><input data-k="r" placeholder="코레일 인사 담당자"></label>
+    <label class="fld"><span>② 상황 · 나는 누구, 무엇을 원하나</span><input data-k="s" placeholder="나는 고1이고 졸업하고 코레일 공채로 입사하고 싶어"></label>
+    <label class="fld"><span>③ 지시 · 정확히 무엇을</span><input data-k="q" placeholder="공채 절차와 지금부터 할 일을"></label>
     <label class="fld"><span>④ 형식 · 어떤 모양으로</span><input data-k="f" placeholder="학년별 표로"></label>
   </div>
   <div class="lab">합쳐진 프롬프트</div>
   <div class="prev" id="bld-prev"></div>
   <div class="cprow"><button class="cp" data-copy-build="#bld">합쳐서 복사</button></div>
+  <div class="retry"><b>💬 한 번에 딱 맞는 답이 안 나와도 괜찮아. 이어서 이렇게 물어봐</b><span>"너무 어려워. 중학생도 알게 다시 써 줘"</span><span>"2번만 더 자세히 알려 줘"</span><span>"표에 날짜 칸도 넣어 줘"</span></div>
   <p class="note">AI 답의 표에서 <b>날짜나 조건 1개</b>를 골라 두면 다음 STEP에서 써.</p>
 </section>
 
 <div class="part">6교시 · STEP 3 ✅ AI 답 확인</div>
 
-<section class="c" data-n="14"><div class="hd"><span class="no">14</span><h2>✅ STEP 3 · 도윤이 받은 답, 틀린 줄 찾기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="15"><div class="hd"><span class="no">15</span><h2>✅ STEP 3 · 도윤이 받은 답, 틀린 줄 찾기</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 3</span><span class="stt">확인</span><span class="se">✅</span></div>
   <p class="todo">수상한 줄을 눌러서 표시해 봐. 정답은 선생님 화면에서 같이 보자 👀 (수업용 예시 답)</p>
   <div id="g13">
@@ -552,9 +632,9 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
   </div>
 </section>
 
-<section class="c" data-n="15"><div class="hd"><span class="no">15</span><h2>🔎 내 차례 · 날짜 1개, 공식 누리집에서 확인</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="16"><div class="hd"><span class="no">16</span><h2>🔎 내 차례 · 날짜 1개, 공식 누리집에서 확인</h2><span class="done-mark">완료</span></div>
   <figure class="fig" data-ph><img class="pic" src="img/d-step3.jpg" alt="노트북과 휴대폰으로 날짜를 확인하는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
-  <p class="todo">13장 AI 답에서 날짜나 조건 하나를 골라서 아래 누리집에서 찾아봐. AI끼리 답이 똑같아도 둘 다 틀릴 수 있거든.</p>
+  <p class="todo">14장 AI 답에서 날짜나 조건 하나를 골라서 아래 누리집에서 찾아봐. AI끼리 답이 똑같아도 둘 다 틀릴 수 있거든.</p>
   <div class="links"><a class="link" href="https://www.q-net.or.kr" target="_blank" rel="noopener">🪪 큐넷 · 자격증</a><a class="link" href="https://www.work24.go.kr" target="_blank" rel="noopener">💼 고용24 · 채용</a><a class="link" href="https://www.career.go.kr" target="_blank" rel="noopener">🧭 커리어넷 · 직업 정보</a></div>
   <label class="fld" style="margin-top:12px"><span>AI가 말한 것</span><input data-save="ai-said" placeholder="예: 제과기능사 필기 접수 2월 중순"></label>
   <label class="fld"><span>공식 누리집에서 확인한 것</span><input data-save="checked" placeholder="예: 2027.1.5~8 (큐넷) · 못 찾으면 '확인 필요'"></label>
@@ -563,7 +643,7 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
 
 <div class="part">6교시 · STEP 4 🌳 진로 맵 그리기</div>
 
-<section class="c" data-n="16"><div class="hd"><span class="no">16</span><h2>🌳 STEP 4 · 목표에서 거꾸로, 스킬 트리처럼</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>🌳 STEP 4 · 목표에서 거꾸로, 스킬 트리처럼</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 4</span><span class="stt">진로 맵</span><span class="se">🌳</span></div>
   <figure class="fig" data-ph><img class="pic" src="img/d-step4.jpg" alt="화이트보드에 진로 맵을 그리는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
   <ol class="st">
@@ -572,17 +652,17 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
     <li><b>반복</b> · 이번 달에 할 일이 나올 때까지</li>
     <li><b>색칠</b> · 확인한 날짜만 보라, 나머지는 회색</li>
   </ol>
-  <div class="pr" id="p16">너는 진로 상담 선생님이야. 나는 고1이고, 오늘은 2026년 12월 21일이야. 내 목표: <input class="pin" style="width:10em" placeholder="웹툰 작가 데뷔">, 언제까지: <input class="pin" placeholder="2029년 2월">. 그 목표를 이루려면 먼저 갖춰야 할 것 3가지와, 각각 그 전에 필요한 것을 한 단계씩 더 알려 줘. 날짜가 있는 건 날짜도 적어서 표로.</div>
+  <div class="pr" id="p16">너는 진로 상담 선생님이야. 나는 고1이고, 오늘은 2026년 12월 21일이야. 내 목표: <input class="pin" style="width:10em" placeholder="코레일 공채 입사">, 언제까지: <input class="pin" placeholder="2029년 2월">. 그 목표를 이루려면 먼저 갖춰야 할 것 3가지와, 각각 그 전에 필요한 것을 한 단계씩 더 알려 줘. 날짜가 있는 건 날짜도 적어서 표로.</div>
   <div class="cprow"><button class="cp" data-copy-from="#p16">프롬프트 복사</button></div>
 </section>
 
-<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>🚄 도윤의 진로 맵</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="18"><div class="hd"><span class="no">18</span><h2>🚄 도윤의 진로 맵</h2><span class="done-mark">완료</span></div>
   <div class="merout" data-mer="doyun"></div>
-    <details class="real"><summary>👀 16장 문장을 제미나이에 넣은 실제 화면</summary><img class="pic" src="img/real-step4.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
+    <details class="real"><summary>👀 17장 문장을 제미나이에 넣은 실제 화면</summary><img class="pic" src="img/real-step4.jpg" alt="제미나이 실제 답 화면" loading="lazy"></details>
   <p class="note">보라 = 큐넷에서 확인한 날짜. 나머지는 매년 공고에서 확인할 것. 목표는 2028년인데 첫 마감은 2주 뒤 1월 5일.</p>
 </section>
 
-<section class="c" data-n="18"><div class="hd"><span class="no">18</span><h2>🎨🍰🎮 목표가 달라도 짜는 법은 같다</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="19"><div class="hd"><span class="no">19</span><h2>🎨🍰🎮 목표가 달라도 짜는 법은 같다</h2><span class="done-mark">완료</span></div>
   <div class="mtrees">
     <div><b>🎨 웹툰 작가 데뷔</b><ol><li>플랫폼 도전 연재</li><li>포트폴리오 20컷</li><li>공모전 1번 도전</li><li>매주 1편 SNS 연재</li><li class="now">이번 달 · 4컷 1편 그리기</li></ol></div>
     <div><b>🍰 내 이름 걸린 빵</b><ol><li>베이커리 취업</li><li>실기 합격</li><li>실기 연습 · 동네 빵집 견학</li><li>제과기능사 필기 (큐넷 확인)</li><li class="now">이번 달 · 머핀 굽는 영상 1개</li></ol></div>
@@ -591,9 +671,9 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
   <p class="note">세 명 다 가상 인물이야. 맨 아래 칸은 이번 달 안에 할 수 있는 일로 채워야 해.</p>
 </section>
 
-<section class="c" data-n="19"><div class="hd"><span class="no">19</span><h2>✨ 표를 그림으로 · mermaid 코드 붙여 넣기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>✨ 표를 그림으로 · mermaid 코드 붙여 넣기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li>16장 표가 나온 AI 창에 아래 문장을 붙여 넣어.</li>
+    <li>17장 표가 나온 AI 창에 아래 문장을 붙여 넣어.</li>
     <li>AI가 준 코드만 복사해서 아래 칸에 붙여.</li>
     <li><b>그림 그리기</b>를 누른다. 오류가 나면 "오류 난 부분 고쳐서 다시 줘"</li>
   </ol>
@@ -604,12 +684,12 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
   <div class="merout" id="mer-out"></div>
 </section>
 
-<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>🌳 내 차례 · 내 진로 맵 완성하고 올리기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>🌳 내 차례 · 내 진로 맵 완성하고 올리기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li>끝 칸에 목표 하나와 대충의 날짜</li>
-    <li>16장 프롬프트로 AI에게 묻기 · 빈칸만 바꿔서</li>
-    <li>확인한 날짜만 보라로 (15장에서 확인한 것)</li>
-    <li>19장에서 그림으로 바꾸기 · 안 되면 표 그대로</li>
+    <li>17장 프롬프트로 AI에게 묻기 · 빈칸만 바꿔서</li>
+    <li>확인한 날짜만 보라로 (16장에서 확인한 것)</li>
+    <li>20장에서 그림으로 바꾸기 · 안 되면 표 그대로</li>
   </ol>
   <div class="shot" tabindex="0" data-shot>
     <div class="big">📸 내 진로 맵 캡처해서 올리기</div>
@@ -622,41 +702,43 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
 
 <div class="part">7교시 · STEP 5–7 🔀📅✅</div>
 
-<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>🔀 STEP 5 · Plan B 하나 붙이기</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="22"><div class="hd"><span class="no">22</span><h2>🔀 STEP 5 · Plan B 하나 붙이기</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 5</span><span class="stt">Plan B</span><span class="se">🔀</span></div>
   <figure class="fig" data-ph><img class="pic" src="img/d-step5.jpg" alt="갈림길을 내려다보는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
   <p class="todo">도윤: 코레일이 그해 고졸을 안 뽑으면? 기능사·NCS·내신은 국가철도공단, 코레일테크에도 그대로 쓰인다. 그래서 여러 길에 같이 쓰이는 칸부터 찍는 거야.</p>
-  <div class="pr" id="p21">내 진로 목표: <input class="pin" style="width:10em" placeholder="웹툰 작가 데뷔">. 이 목표를 위한 진로 맵의 칸을 2개 이상 같이 쓰는 다른 목표 2개를 알려 주고, 어느 칸이 겹치는지 표로 보여 줘.</div>
+  <div class="pr" id="p21">내 진로 목표: <input class="pin" style="width:10em" placeholder="코레일 공채 입사">. 이 목표를 위한 진로 맵의 칸을 2개 이상 같이 쓰는 다른 목표 2개를 알려 주고, 어느 칸이 겹치는지 표로 보여 줘.</div>
   <div class="cprow"><button class="cp" data-copy-from="#p21">프롬프트 복사</button></div>
-  <label class="fld" style="margin-top:10px"><span>내 Plan B</span><input data-save="planb" placeholder="예: 웹툰 배경 어시스턴트"></label>
+  <label class="fld" style="margin-top:10px"><span>내 Plan B</span><input data-save="planb" placeholder="예: 국가철도공단 기계 분야"></label>
 </section>
 
-<section class="c" data-n="22"><div class="hd"><span class="no">22</span><h2>📅 STEP 6 · 소목표마다 "언제까지"를 캘린더로</h2><span class="done-mark">완료</span></div>
-  <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 6</span><span class="stt">캘린더</span><span class="se">📅</span></div>
-  <ol class="st">
-    <li>20장 진로 맵이 나온 AI 창에 아래 문장을 붙여 넣어. 소목표마다 날짜표가 나와.</li>
-    <li>시험·접수처럼 공식 날짜가 있는 건 15장처럼 누리집에서 꼭 확인해.</li>
-    <li>제미나이라면 두 번째 문장으로 <b>구글 캘린더에 바로</b> 넣어.</li>
-  </ol>
-  <div class="pr" id="p22a">오늘은 2026년 12월 21일이야. 방금 만든 진로 맵의 소목표마다 언제까지 끝낼지 날짜를 정해서 표로 만들어 줘. 시험·접수처럼 공식 날짜가 있는 건 '공식 확인 필요'라고 표시해 줘.</div>
-  <div class="cprow"><button class="cp" data-copy-from="#p22a">① 날짜표 문장 복사</button></div>
-  <div class="pr" id="p22b" style="margin-top:8px">확인한 날짜로 고친 이 표의 소목표를 내 구글 캘린더에 종일 일정으로 넣어 줘. 일정 이름 앞에 🌳를 붙여 줘.</div>
-  <div class="cprow"><button class="cp" data-copy-from="#p22b">② 캘린더에 넣기 문장 복사</button></div>
-  <p class="note">제미나이가 "캘린더 연결"을 물으면 허락하면 돼(만 13세 이상). 학교 계정이라 막히면 아래 칸에 직접 적자.</p>
-  <div class="lab">직접 넣기 · 소목표와 날짜 (서버로 가지 않음)</div>
+<section class="c" data-n="23" data-cal><div class="hd"><span class="no">23</span><h2>📅 보너스 STAGE · 소목표를 캘린더에</h2><span class="done-mark">완료</span></div>
+  <div class="stage-card" aria-hidden="true"><span class="sn">BONUS</span><span class="stt">캘린더</span><span class="se">📅</span></div>
+  <div class="lockbox"><span class="lk">🔒</span><div><b>아직 잠긴 보너스 스테이지</b><span>반 친구들 90%가 막힘 없이 여기까지 오면 선생님이 열어 줘. 지금은 <b>다음으로 ➡️</b> 눌러서 To Do부터 하자.</span></div></div>
+  <div class="calbody">
+    <p class="todo">할 일은 딱 두 개. 하나 끝나면 다음 거.</p>
+    <div class="onestep"><b>1️⃣ 날짜표 받기</b><span>진로 맵이 나온 AI 창에 붙여 넣어.</span>
+    <div class="pr" id="p22a">오늘은 2026년 12월 21일이야. 방금 만든 진로 맵의 소목표마다 언제까지 끝낼지 날짜를 정해서 표로 만들어 줘. 시험·접수처럼 공식 날짜가 있는 건 '공식 확인 필요'라고 표시해 줘.</div>
+    <div class="cprow"><button class="cp" data-copy-from="#p22a">문장 복사</button></div></div>
+    <div class="onestep"><b>2️⃣ 캘린더에 넣기</b><span>시험·접수 날짜는 누리집에서 한 번 더 보고 붙여 넣어. 제미나이가 캘린더 연결을 물으면 허락하면 돼(만 13세 이상).</span>
+    <div class="pr" id="p22b">확인한 날짜로 고친 이 표의 소목표를 내 구글 캘린더에 종일 일정으로 넣어 줘. 일정 이름 앞에 🌳를 붙여 줘.</div>
+    <div class="cprow"><button class="cp" data-copy-from="#p22b">문장 복사</button></div></div>
+    <details class="alt"><summary>🙋 학교 계정이라 막혔어? 직접 적어서 넣기</summary>
+    <p class="note">여기 적은 건 이 노트북에만 남아.</p>
   <div id="cal">
-    <label class="fld"><span>🏁 내 목표</span><input data-save="goal" placeholder="예: 웹툰 작가 데뷔"></label>
-    <div class="row2"><input data-save="g1" placeholder="소목표 1 · 예: 4컷 1편 완성"><input type="date" data-save="d1"></div>
-    <div class="row2"><input data-save="g2" placeholder="소목표 2 · 예: 공모전 1번 도전"><input type="date" data-save="d2"></div>
+    <label class="fld"><span>🏁 내 목표</span><input data-save="goal" placeholder="예: 코레일 공채 입사"></label>
+    <div class="row2"><input data-save="g1" placeholder="소목표 1 · 예: 기능사 필기 접수"><input type="date" data-save="d1"></div>
+    <div class="row2"><input data-save="g2" placeholder="소목표 2 · 예: 기능사 필기 시험"><input type="date" data-save="d2"></div>
     <div class="row2"><input data-save="g3" placeholder="소목표 3"><input type="date" data-save="d3"></div>
     <div class="row2"><input data-save="g4" placeholder="소목표 4"><input type="date" data-save="d4"></div>
   </div>
   <div class="calbtn" id="gc-list"></div>
   <div class="calbtn"><button class="cp" id="ics-1">📥 소목표 일정 파일(.ics) 한꺼번에 받기</button></div>
-  <p class="note">.ics 파일은 휴대폰으로 보내서 열면 휴대폰 캘린더에 들어가.</p>
+    <p class="note">.ics 파일은 휴대폰으로 보내서 열면 휴대폰 캘린더에 들어가.</p>
+    </details>
+  </div>
 </section>
 
-<section class="c" data-n="23"><div class="hd"><span class="no">23</span><h2>✅ STEP 7 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ STEP 7 · 제미나이가 할 일 목록(To Do)까지</h2><span class="done-mark">완료</span></div>
   <div class="stage-card" aria-hidden="true"><span class="sn">STAGE 7</span><span class="stt">To Do</span><span class="se">✅</span></div>
   <figure class="fig" data-ph><img class="pic" src="img/d-step6.jpg" alt="휴대폰 알림을 보고 웃는 도윤" loading="lazy"><figcaption>AI 생성 이미지 · 가상 인물</figcaption></figure>
   <p class="todo">도윤: 첫 소목표 "기능사 필기 접수(1월 5일)"를 위해 이번 주에 할 일을 쪼개 달라고 했어.</p>
@@ -666,11 +748,16 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
   <p class="note">이 루프를 제미나이 <b>예약 작업</b>이 저절로 돌리게 하려면 만 18세 이상 개인 계정이 필요해. 그래서 지금은 일요일 알림 오면 붙여 넣기로 직접 돌리자.</p>
 </section>
 
-<section class="c" data-n="24"><div class="hd"><span class="no">24</span><h2>✅ 내 차례 · To Do 만들고 일요일 점검 걸기</h2><span class="done-mark">완료</span></div>
-  <div class="pr" id="p24a">내 첫 번째 소목표: <input class="pin" style="width:10em" placeholder="4컷 1편 완성">. 이걸 위해 이번 주에 할 일을 30분 안에 끝나는 크기로 5개 쪼개서, 내 구글 할 일(Google Tasks)에 '진로 맵' 목록으로 넣어 줘.</div>
+<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 내 차례 · 이번 주 To Do 만들기</h2><span class="done-mark">완료</span></div>
+  <div class="pr" id="p24a">내 첫 번째 소목표: <input class="pin" style="width:10em" placeholder="기능사 필기 접수">. 이걸 위해 이번 주에 할 일을 30분 안에 끝나는 크기로 5개 쪼개서, 내 구글 할 일(Google Tasks)에 '진로 맵' 목록으로 넣어 줘.</div>
   <div class="cprow"><button class="cp" data-copy-from="#p24a">① To Do 문장 복사</button></div>
   <p class="note">구글 할 일이 연결되지 않으면 "체크박스 목록으로 보여 줘"로 바꿔서 휴대폰 메모에 붙여.</p>
-  <div class="lab">② 매주 일요일 점검 문장 (22장 목표·소목표로 자동 완성)</div>
+  <div class="nocal"><b>📝 오늘의 마무리 · 두 줄만 적자</b>
+    <label class="fld"><span>⏰ 내 다음 마감 날짜</span><input data-save="next-dl" placeholder="예: 1월 5일 기능사 필기 접수"></label>
+    <label class="fld"><span>✅ 이번 주에 꼭 할 일 1개</span><input data-save="week1" placeholder="예: 큐넷 회원가입"></label>
+    <span class="note">활동지 마지막 칸이나 휴대폰 메모에도 옮겨 적어 두자.</span></div>
+  <div class="calonly">
+  <div class="lab">② 매주 일요일 점검 문장 (23장 목표·소목표로 자동 완성)</div>
   <div class="pr" id="p24"></div>
   <div class="cprow"><button class="cp" data-copy-from="#p24">점검 문장 복사</button></div>
   <div class="calbtn">
@@ -678,6 +765,7 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
     <button class="cp" id="ics-2">📥 점검 일정 파일(.ics)</button>
   </div>
   <p class="note">일정 메모에 점검 문장이 같이 들어가. 알림 오면 메모 복사해서 AI 창에 붙이면 끝!</p>
+  </div>
   <div class="shot" tabindex="0" data-shot>
     <div class="big">📸 내 To Do 목록이나 캘린더 캡처해서 올리기</div>
     <div class="how"><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 캡처 → 이 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 또는 눌러서 파일 고르기</div>
@@ -688,17 +776,17 @@ body.front .glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(15,118,110
 
 <div class="part">마무리 ✅</div>
 
-<section class="c" data-n="25"><div class="hd"><span class="no">25</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="26"><div class="hd"><span class="no">26</span><h2>✅ 오늘 만든 것 3개</h2><span class="done-mark">완료</span></div>
   <label class="chk"><input type="checkbox" data-save="ok1"> 🗺️ 내 진로 맵 (확인한 날짜만 보라)</label>
-  <label class="chk"><input type="checkbox" data-save="ok2"> 📅 소목표마다 날짜가 들어간 캘린더</label>
-  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록 + 일요일 점검 알림</label>
-  <label class="fld" style="margin-top:12px"><span>💬 다음 일요일 알림을 받을 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
+  <label class="chk"><input type="checkbox" data-save="ok2"> ⏰ 내 다음 마감 날짜 (보너스까지 했으면 캘린더에)</label>
+  <label class="chk"><input type="checkbox" data-save="ok3"> ✅ 이번 주 To Do 목록</label>
+  <label class="fld" style="margin-top:12px"><span>💬 다음 주 일요일의 나에게 한 줄</span><input data-save="last" placeholder="한 줄로 적는다"></label>
   <p class="note">이 노트북에만 남아.</p>
 </section>
 
 <div class="part">부록 · 시간이 남으면</div>
 
-<section class="c ap" data-n="26"><div class="hd"><span class="no">26</span><h2>🧩 GitHub에서 AI 작업 설명서(스킬) 찾아 쓰기</h2><span class="done-mark">완료</span></div>
+<section class="c ap" data-n="27"><div class="hd"><span class="no">27</span><h2>🧩 GitHub에서 AI 작업 설명서(스킬) 찾아 쓰기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li>github.com/anthropics/skills에 들어가</li>
     <li>skills 폴더에서 마음에 드는 스킬을 열어</li>
@@ -759,7 +847,7 @@ $$('.q1').forEach(q=>{
 $$('#g4 .txt').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('mine')));
 $$('[data-after]').forEach(p=>p.style.display='none');
 $$('[data-show]').forEach(b=>b.addEventListener('click',()=>{const box=$(b.dataset.show);box.classList.add('shown');const p=$('[data-after="'+b.dataset.show+'"]');if(p)p.style.display='block'}));
-/* 13장 오류 */
+/* 14장 오류 */
 $$('#g13 .el').forEach(l=>l.addEventListener('click',()=>l.classList.toggle('mark')));
 $('[data-errs]')&&$('[data-errs]').addEventListener('click',()=>{const box=$('#g13');const ls=$$('.el',box);let hit=0,wrong=0;ls.forEach(l=>{const m=l.classList.contains('mark'),bad=l.classList.contains('bad');if(m&&bad)hit++;if(m&&!bad)wrong++});box.classList.add('shown');$('#g13-res').innerHTML='틀린 줄 '+$$('.el.bad',box).length+'개 중 <b>'+hit+'개</b>를 찾았다'+(wrong?', 맞는 줄 '+wrong+'개를 틀렸다고 골랐다':'')+'.'});
 $$('#g15 .ox').forEach(r=>$$('.bt button',r).forEach(b=>b.addEventListener('click',()=>{$$('.bt button',r).forEach(x=>x.classList.remove('mine'));b.classList.add('mine');const ok=b.textContent===r.dataset.a;const o=$('.r',r);o.className='r '+(ok?'ok':'no');o.textContent=ok?'맞음':'정답 '+r.dataset.a})));
@@ -819,7 +907,7 @@ function bind(){
   $('#pb-done').onclick=()=>send('done');$('#pb-stuck').onclick=()=>send('stuck');
 }
 /* 반응 묻기는 활동 끝 몇 곳에서만, 장마다 한 번 */
-const RATE=[4,15,20,24];
+const RATE=[4,16,21,25];
 function react(n){
   pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">😆<small>재밌어</small></button><button data-r="ok">🙂<small>그럭저럭</small></button><button data-r="hard">😵<small>어려워</small></button><button data-r="dull">😴<small>지루해</small></button></div>';
   const back=()=>{pbin.innerHTML=btns;bind();say('같은 조 친구가 막히면 도와줘요')};
@@ -910,8 +998,8 @@ calPaint();
 
 /* 다음에 누를 곳 빛내기 + 안내 캐릭터 */
 (function(){
-const SEL='.q1,#g4,#jobs,#g13,.cp,#bld,.pin,[data-save],[data-shot],#mer-go,.calbtn';
-const SAY=[['.q1','하나 골라 봐 👇'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','아래 버튼으로 복사해서 AI 창에 붙여 넣어 📋'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
+const SEL='.sim-blocks,.q1,#g4,#jobs,#g13,.cp,#bld,.pin,[data-save],[data-shot],#mer-go,.calbtn';
+const SAY=[['.sim-blocks','블록을 하나씩 눌러 봐 🧱'],['.q1','하나 골라 봐 👇'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','아래 버튼으로 복사해서 AI 창에 붙여 넣어 📋'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
 const done=new Set(store.get('glow',[]));
 const keyOf=el=>{const c=el.closest('section.c');const all=$$(SEL,c).filter(x=>!x.parentElement.closest(SEL));return c.dataset.n+':'+all.indexOf(el)};
 const top=el=>{let t=el;while(t.parentElement&&t.parentElement.closest(SEL))t=t.parentElement.closest(SEL);return t};
@@ -939,7 +1027,7 @@ function paint(){
   /* 할 일을 다 끝낸 장: 글을 가려도 되니 크게, 아래 막대 바로 위에 */
   const fin=!next&&steps.length>0;if(fin&&!bigAt[cur])bigAt[cur]=Date.now();if(!fin)delete bigAt[cur];
   const big=fin&&Date.now()-bigAt[cur]>=3000;
-  if(fin&&window.__missionClear)window.__missionClear(cur);
+  if(fin&&window.__missionClear&&!(c.hasAttribute('data-cal')&&!document.body.classList.contains('cal-open')))window.__missionClear(cur);
   g.classList.toggle('big',big);
   if(big){g.style.bottom=($('#pbar').offsetHeight+10)+'px';if(g.parentElement!==document.body){document.body.appendChild(g);g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}
     if(say!==lastSay){$('.gb',g).textContent=say;lastSay=say}setPose(cur>=N-1||c.querySelector('[data-shot]')?'cheer':'thumb');return}
@@ -960,7 +1048,7 @@ setInterval(paint,500);
 
 /* 게임 층: 스테이지 지도, 타이틀 연출, 미션 클리어 (점수·순위 없음) */
 (function(){
-const ST=[[1, 9, 10, "🎤", "인터뷰", 10], [2, 11, 13, "🔍", "파고들기", 13], [3, 14, 15, "✅", "확인", 15], [4, 16, 20, "🌳", "진로 맵", 20], [5, 21, 21, "🔀", "Plan B", 21], [6, 22, 22, "📅", "캘린더", 22], [7, 23, 24, "✅", "To Do", 24]];
+const ST=[[1, 9, 10, "🎤", "인터뷰", 10], [2, 11, 14, "🔍", "파고들기", 14], [3, 15, 16, "✅", "확인", 16], [4, 17, 21, "🌳", "진로 맵", 21], [5, 22, 22, "🔀", "Plan B", 22], [6, 23, 23, "📅", "캘린더 (보너스)", 23], [7, 24, 25, "✅", "To Do", 25]];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=$('#smap');
 sm.innerHTML='<span class="st0">STAGE</span>'+ST.map((s,i)=>(i?'<span class="ln"></span>':'')+'<span class="nd" title="STAGE '+s[0]+' '+s[4]+'">'+s[3]+'</span>').join('');
@@ -970,7 +1058,7 @@ const seen=new Set(),cleared=new Set(store.get('clear',[]));let lastCur=0;
 function stageOf(n){let k=-1;ST.forEach((s,i)=>{if(n>=s[1])k=i});return k}
 function upd(){
   const d=store.get('done',[]);const k=stageOf(cur);const inGame=k>=0&&cur<=ST[6][2];
-  nds.forEach((nd,i)=>{const s=ST[i];const ok=d.includes(s[5])||cleared.has(s[5]);nd.classList.toggle('ok',ok);nd.classList.toggle('now',inGame&&i===k);if(i<lns.length)lns[i].classList.toggle('ok',ok)});
+  nds.forEach((nd,i)=>{const s=ST[i];const ok=d.includes(s[5])||cleared.has(s[5]);nd.classList.toggle('ok',ok);nd.classList.toggle('now',inGame&&i===k);if(i<lns.length)lns[i].classList.toggle('ok',ok)});nds[5].classList.toggle('lock',!document.body.classList.contains('cal-open'));
   if(inGame){if(me.parentElement!==nds[k])nds[k].appendChild(me)}else if(me.parentElement)me.remove();
   sm.style.display=cur>=8&&cur<=ST[6][2]+1?'':'none';document.body.classList.toggle('front',cur<=7);
   if(cur!==lastCur){lastCur=cur;const c=cards.find(x=>+x.dataset.n===cur);
@@ -982,10 +1070,94 @@ window.__missionClear=function(n){const i=ST.findIndex(s=>s[5]===n);if(i<0||clea
 setInterval(upd,400);upd();
 })();
 
+/* 캘린더 보너스: 선생님이 현황판에서 열면 열린다 */
+(function(){const ck=()=>fetch(API+'?gate=1&room='+encodeURIComponent(room),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d)document.body.classList.toggle('cal-open',!!d.cal)}).catch(()=>{});
+  ck();setInterval(()=>{if(cur>=20)ck()},15000)})();
 $('#pb-prev').addEventListener('click',()=>{if(cur>1)setCur(cur-1,true)});
 bind();paintDone();
 cur=0;setCur(store.get('cur',1),false);
 if(cur>1)setTimeout(()=>cards[cur-1].scrollIntoView({block:'start'}),50);
+})();
+</script>
+<script>
+/* 프롬프트 블록 조립기: 블록 4개(역할·상황·지시·형식)를 켜고 끄면 보낸 말과 AI 답(예시)이 바뀐다. 점수·퍼센트 없음 */
+(function(){
+const B=[['r','역할','너는 누구야?','🎭'],['c','상황','나는 지금 어떤 상태?','📍'],['t','지시','정확히 뭘 해 줘?','🎯'],['f','형식','어떤 모양으로 줘?','📐']];
+const HINT={r:['역할을 주니 말투와 보는 눈이 바뀌었어','역할을 빼니 누구 입장인지 흐려졌어'],
+  c:['내 상황을 알려 주니 내 수준에 맞춰졌어','상황을 빼니 다시 남 얘기 같아졌어'],
+  t:['뭘 해 줄지 알려 주니 드디어 본론이 나왔어','지시를 빼니 AI가 뭘 할지 몰라 되물어'],
+  f:['모양을 정해 주니 바로 쓸 수 있게 정리됐어','형식을 빼니 다시 길게 늘어놓아']};
+const S=[
+ {k:'cert',tab:'📗 자격증 공부',
+  p:{r:'너는 컴활 2급 족집게 강사야.',c:'나는 고1이고 엑셀 함수를 처음 배워.',t:'VLOOKUP 함수 쓰는 법을 알려 줘.',f:'비유 1개랑 예시 표로 정리해 줘.'},
+  lead:'컴활 시험에 자주 나오는 함수예요. 시험장 기준으로 갈게요.',
+  hi:['컴활 강사로서 도와드릴게요.','엑셀 함수 처음이면 막막하죠.'],
+  g:'VLOOKUP은 표의 첫 번째 열에서 값을 찾아 같은 행의 다른 열 값을 돌려주는 함수입니다. 구문은 =VLOOKUP(찾을 값, 범위, 열 번호, 일치 옵션)이며, 일치 옵션에는 TRUE(유사 일치)와 FALSE(정확히 일치)가 있습니다. 찾을 값이 첫 열에 없으면 #N/A 오류가 발생하며…',
+  m:'처음이면 출석부를 떠올려 봐요. 번호를 알면 그 줄에서 이름을 찾잖아요? VLOOKUP도 똑같아요. 찾을 값, 표 범위, 몇 번째 칸, 0(정확히) 네 개만 넣으면 돼요.',
+  gf:'<b>VLOOKUP 3줄 정리</b><ol><li>표 첫 열에서 값을 찾아 옆 칸 값을 가져온다</li><li>=VLOOKUP(찾을값, 범위, 열번호, 0)</li><li>범위는 F4로 고정</li></ol>',
+  mf:'<b>📒 비유: 출석부에서 번호로 이름 찾기</b><table><tr><td>찾을 값</td><td>A2 (번호)</td></tr><tr><td>범위</td><td>$D$2:$E$30 (F4로 고정)</td></tr><tr><td>몇 번째 칸</td><td>2 (이름 칸)</td></tr><tr><td>일치</td><td>0 (정확히)</td></tr></table><code>=VLOOKUP(A2,$D$2:$E$30,2,0)</code>'},
+ {k:'talk',tab:'🎤 수행평가 발표',
+  p:{r:'너는 발표 코치야.',c:'나는 고1이고 다음 주에 3분 수행평가 발표가 있어. 주제는 하루 스마트폰 사용 시간이야.',t:'첫 30초 도입 멘트를 써 줘.',f:'질문으로 시작하는 버전 3개, 한 줄씩.'},
+  lead:'발표 코치로서 말하면, 처음 15초에 듣는 사람을 붙잡는 게 반이에요.',
+  hi:['발표 코치로서 도와드릴게요.','3분 발표라니, 준비할 게 많겠네요.'],
+  g:'안녕하세요. 오늘 발표를 맡은 ○○○입니다. 지금부터 제가 준비한 주제에 대해 말씀드리겠습니다. 이 주제를 고른 이유는 평소에 관심이 있었기 때문이며, 발표는 크게 세 부분으로 나누어…',
+  m:'여러분, 어제 스마트폰 몇 시간 썼어요? 저는 확인해 보고 깜짝 놀랐어요. 오늘 3분 동안 고1 하루 사용 시간과, 그 시간을 줄여 본 방법을 이야기할게요.',
+  gf:'<ol><li>여러분, 이 주제 생각해 본 적 있나요?</li><li>오늘 주제가 왜 중요할까요?</li><li>혹시 이런 경험 있으신가요?</li></ol>',
+  mf:'<ol><li>어제 스마트폰 몇 시간 썼는지 아는 사람?</li><li>하루 4시간이면 1년에 며칠일까요? 61일이에요.</li><li>알림 하나 끄면 하루가 얼마나 달라질까요?</li></ol>'},
+ {k:'job',tab:'☕ 알바 지원서',
+  p:{r:'너는 카페 점장님이야.',c:'나는 주말 알바에 처음 지원하는 고1이야. 경험은 없지만 시간 약속은 잘 지켜.',t:'지원 동기를 써 줘.',f:'200자 안으로, 성실함이 보이게.'},
+  lead:'점장 입장에서 보면, 첫 알바생한테 제일 바라는 건 안 늦고 빨리 배우는 거예요.',
+  hi:['점장 입장에서 도와드릴게요.','첫 알바 지원이군요, 떨리겠어요.'],
+  g:'저는 평소 카페에 관심이 많아 지원하게 되었습니다. 카페는 다양한 사람을 만날 수 있는 곳이라고 생각합니다. 열심히 배우고 최선을 다하겠습니다. 뽑아 주신다면 실망시키지 않는 직원이 되기 위해 노력하겠으며…',
+  m:'알바는 처음이지만 학교에서 지각 없이 지냈어요. 주말 오픈 시간도 늦지 않을 자신이 있습니다. 처음 배우는 일은 메모해 두고 같은 걸 두 번 묻지 않게 할게요.',
+  gf:'평소 카페 분위기를 좋아해 지원했습니다. 밝은 태도로 손님을 맞고, 맡은 일은 끝까지 책임지겠습니다.',
+  mf:'알바는 처음이지만 학교에서 지각 없이 지냈고, 주말 오픈 시간도 지킬 자신이 있습니다. 처음 배우는 일은 메모해 두고 같은 걸 두 번 묻지 않겠습니다. 바쁜 시간에도 웃으며 손님을 맞는 직원이 되겠습니다.',
+  count:true}
+];
+const FACE=['😶','🤔','🙂','😀','😎'];
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function answer(s,on){
+  const n=B.filter(b=>on[b[0]]).length;
+  if(!n)return {html:'<span class="sim-wait">블록을 눌러서 AI한테 보낼 말을 만들어 봐 👆</span>',think:'…'};
+  if(!on.t){const h=(on.r?s.hi[0]+' ':'')+(on.c?s.hi[1]+' ':'');return {html:esc(h)+'그런데 뭘 해 드리면 될까요? 🤔',think:'그래서… 뭘 하면 돼요?'}}
+  let body=on.f?(on.c?s.mf:s.gf):esc(on.c?s.m:s.g);
+  if(s.count&&on.f){const len=(on.c?s.mf:s.gf).replace(/<[^>]+>/g,'').length;body='<b>('+len+'자)</b> '+body}
+  const lead=on.r?'<p class="sim-lead">'+esc(s.lead)+'</p>':'';
+  return {html:lead+(on.f?body:'<p>'+body+'</p>'),think:n===4?'이제 딱 알겠어요!':(on.c?'오, 내 얘기네':'일단 아는 대로…')};
+}
+function mount(root){
+  let si=0;const on={r:false,c:false,t:false,f:false};let last=null;
+  root.innerHTML='<div class="sim-top"><div class="sim-tabs" role="tablist">'+S.map((s,i)=>'<button type="button" role="tab" data-i="'+i+'">'+s.tab+'</button>').join('')+'</div>'
+   +'<div class="sim-ctl"><button type="button" data-all>전체 켜기</button><button type="button" data-reset>초기화</button></div></div>'
+   +'<div class="sim-grid"><div class="sim-blocks">'+B.map((b,i)=>'<button type="button" class="sim-b b-'+b[0]+'" data-b="'+b[0]+'" aria-pressed="false"><span class="studs"><i></i><i></i></span><span class="bn">'+b[3]+' '+b[1]+'</span><span class="bq">'+b[2]+'</span></button>').join('')+'</div>'
+   +'<div class="sim-bot"><div class="face" aria-hidden="true"></div><div class="who">눈치 없는 신입 알바생 AI</div><div class="think"></div><div class="meter">'+B.map(b=>'<i class="m-'+b[0]+'"></i>').join('')+'</div><div class="mtx"></div></div>'
+   +'<div class="sim-pr"><div class="sim-lab">내가 보낸 말</div><div class="sim-ptxt"></div></div>'
+   +'<div class="sim-an"><div class="sim-lab">AI 답 <span>예시 · 실제 답은 매번 달라</span></div><div class="sim-atxt" aria-live="polite"></div><div class="sim-hint"></div></div></div>';
+  const $=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)];
+  function paint(){
+    const s=S[si];const n=B.filter(b=>on[b[0]]).length;
+    $$('.sim-tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===si));
+    $$('.sim-b').forEach(b=>{const k=b.dataset.b;b.classList.toggle('on',on[k]);b.setAttribute('aria-pressed',on[k])});
+    $$('.meter i').forEach((m,i)=>m.classList.toggle('on',on[B[i][0]]));
+    const miss=B.filter(b=>!on[b[0]]).map(b=>b[1]);
+    $('.mtx').innerHTML='AI가 아는 것 <b>'+n+'/4</b>'+(miss.length&&n?' · 빠진 것: '+miss.join(', '):'');
+    $('.face').textContent=n&&!on.t?'🤔':FACE[n];
+    $('.sim-ptxt').innerHTML=B.map(b=>on[b[0]]?'<span class="seg s-'+b[0]+'">'+esc(s.p[b[0]])+'</span>':'<span class="seg ghost">＋ '+b[1]+'</span>').join(' ');
+    const a=answer(s,on);$('.sim-atxt').innerHTML=a.html;$('.think').textContent=a.think;
+    $('.sim-hint').textContent=!last?'':(n&&!on.t&&last[0]!=='t'?'지시가 없으면 다른 블록을 켜도 AI는 뭘 할지 몰라':HINT[last[0]][last[1]?0:1]);
+    root.classList.toggle('full',n===4);
+  }
+  root.addEventListener('click',e=>{
+    const t=e.target.closest('button');if(!t||!root.contains(t))return;
+    if(t.dataset.i!=null){si=+t.dataset.i;last=null}
+    else if(t.dataset.b){const k=t.dataset.b;on[k]=!on[k];last=[k,on[k]];
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){t.classList.remove('snap');void t.offsetWidth;t.classList.add('snap')}}
+    else if(t.hasAttribute('data-all')){B.forEach(b=>on[b[0]]=true);last=null}
+    else if(t.hasAttribute('data-reset')){B.forEach(b=>on[b[0]]=false);last=null}
+    paint()});
+  paint();
+}
+document.querySelectorAll('.sim').forEach(mount);
 })();
 </script>
 </body>

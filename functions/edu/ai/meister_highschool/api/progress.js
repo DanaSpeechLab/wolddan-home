@@ -2,7 +2,8 @@
 // 저장: Pages 프로젝트에 D1 데이터베이스 ai4hs 를 변수 이름 AI4HS_DB 로 연결한다(설정 > 바인딩). 표 구조는 db/ai4hs.sql.
 // 회원 DB(Supabase)와 따로 둔다. 이름은 받지 않고 조·번호(seat = 조×10 + 번호)만 쓴다.
 // 학생: POST {seat, slide, cur, status:'done'|'stuck'|'view'} · PoC 기록 POST {seat, start, log}
-// 선생님 현황판: GET → 지금 상태 + 어려워요 기록, POST status:'clear'(해결), DELETE(새 반), GET ?export=csv
+// 선생님 현황판: GET → 지금 상태 + 어려워요 기록 + 캘린더 단계 열림(cal), POST status:'clear'(해결), POST {gate:'cal', open}(캘린더 보너스 열기·닫기), DELETE(새 반), GET ?export=csv
+// 학생: GET ?gate=1 → {cal} 만 (캘린더 단계가 열렸는지). 열림 표시는 progress 의 seat 0 줄(slide 없음, cur 1=열림)에 둔다.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
 const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
@@ -33,20 +34,30 @@ export async function onRequestGet({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   const url = new URL(request.url), room = roomOf(url);
   if (url.searchParams.get('export') === 'csv') return exportCsv(db, room);
+  if (url.searchParams.get('gate')) {
+    const g = await db.prepare('SELECT cur FROM progress WHERE room = ? AND seat = 0').bind(room).first();
+    return json({ cal: !!(g && g.cur === 1) });
+  }
   const [p, s] = await db.batch([
     db.prepare('SELECT seat, slide, cur, status, updated_at, seen_at FROM progress WHERE room = ? ORDER BY seat').bind(room),
     db.prepare('SELECT seat, slide, t, done_t FROM stuck WHERE room = ? ORDER BY t').bind(room),
   ]);
   const st = {};
   for (const e of s.results) (st[e.seat] = st[e.seat] || []).push(e.done_t ? [e.slide, e.t, e.done_t] : [e.slide, e.t]);
-  const rows = p.results.filter(r => r.slide).map(r => ({ seat: r.seat, slide: r.slide, cur: r.cur || r.slide, status: r.status, updated_at: iso(r.updated_at), seen_at: iso(r.seen_at), st: st[r.seat] || [] }));
-  return json({ rows });
+  const gate = p.results.find(r => r.seat === 0);
+  const rows = p.results.filter(r => r.slide && r.seat !== 0).map(r => ({ seat: r.seat, slide: r.slide, cur: r.cur || r.slide, status: r.status, updated_at: iso(r.updated_at), seen_at: iso(r.seen_at), st: st[r.seat] || [] }));
+  return json({ rows, cal: !!(gate && gate.cur === 1) });
 }
 
 export async function onRequestPost({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
   const room = roomOf(new URL(request.url));
+  if (d.gate === 'cal') {
+    await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, 0, NULL, ?2, 'gate', ?3)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3`).bind(room, d.open ? 1 : 0, Date.now()).run();
+    return json({ ok: true, cal: !!d.open });
+  }
   const seat = parseInt(d.seat, 10);
   if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
   const now = Date.now(), q = [];
