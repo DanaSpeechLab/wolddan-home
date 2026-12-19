@@ -533,6 +533,8 @@ function bind(){
   $('#pb-cur').textContent=cur;
   $('#pb-done').onclick=()=>send('done');$('#pb-stuck').onclick=()=>send('stuck');
 }
+/* 반응 묻기는 활동 끝 몇 곳에서만, 장마다 한 번 */
+const RATE=[8,15,20];
 function react(n){
   pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">재밌음</button><button data-r="ok">보통</button><button data-r="hard">어려움</button><button data-r="dull">지루함</button></div>';
   const back=()=>{pbin.innerHTML=btns;bind();say('같은 조 친구가 막히면 도와줘요')};
@@ -545,7 +547,7 @@ function send(status){
   store.set('seat',n);
   const slide=cur;log(status);
   say('보내는 중',8000);
-  post({slide,status}).then(()=>{if(status==='done'){markDone(slide);say(slide+'장 다했어요');react(slide)}else say(slide+'장 · 선생님이 곧 와요',4000)})
+  post({slide,status}).then(()=>{if(status==='done'){markDone(slide);say(slide+'장 다했어요');if(RATE.includes(slide)&&!store.get('rated',[]).includes(slide)){store.set('rated',store.get('rated',[]).concat(slide));react(slide)}}else say(slide+'장 · 선생님이 곧 와요',4000)})
     .catch(()=>say('안 보내졌어요 · 손을 들어 주세요',4000));
 }
 bind();paintDone();
