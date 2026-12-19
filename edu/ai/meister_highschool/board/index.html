@@ -52,11 +52,11 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
 .queue .q span small{font:500 14px/1 var(--sans);opacity:.85;margin-left:6px}
 .t.empty .p{color:var(--tick)}
 .dist{margin-top:26px}
-.dist .row{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:90px}
+.dist .row{display:grid;grid-template-columns:repeat(23,1fr);gap:4px;align-items:end;height:90px}
 .dist .bar{background:var(--tick);min-height:2px}
 .dist .bar.has{background:var(--text)}
 .dist .bar.st{background:var(--v)}
-.dist .ax{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
+.dist .ax{display:grid;grid-template-columns:repeat(23,1fr);gap:4px;margin-top:6px;font:600 12px/1 var(--mono);color:var(--muted);text-align:center}
 .foot{margin-top:18px;font:500 14px/1.5 var(--sans);color:var(--muted)}
 #err{color:var(--vt)}
 </style>
@@ -104,7 +104,7 @@ const dist=(a,b)=>G(a)===G(b)?0:1+Math.abs(G(a)-G(b))/10;
 document.getElementById('print').onclick=()=>{const [NG,NM]=GM();const w=window.open('','_blank');const cards=[];for(let g=1;g<=NG;g++)for(let m=1;m<=NM;m++)cards.push([g,m]);
   w.document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>조·번호표</title><style>@page{size:A4;margin:10mm}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.c{border:1.5px solid #111;border-radius:3mm;height:42mm;display:flex;flex-direction:column;align-items:center;justify-content:center;break-inside:avoid}.c b{font-size:54px;line-height:1;letter-spacing:-1px}.c span{font-size:13px;color:#555;margin-top:8px}</style></head><body><div class="g">'+cards.map(([g,m])=>'<div class="c"><b>'+g+'조 '+m+'번</b><span>학생 화면 아래 칸에서 이 조·번호를 고르세요</span></div>').join('')+'</div><script>onload=()=>print()<\/script></body></html>');w.document.close()};
 let rows=[];
-const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:24},(_,i)=>`<span>${i+1}</span>`).join('');
+const ax=document.getElementById('ax');ax.innerHTML=Array.from({length:23},(_,i)=>`<span>${i+1}</span>`).join('');
 function ago(t){const m=Math.floor((Date.now()-new Date(t))/60000);return m<1?'방금':m+'분 전'}
 function render(){
   const [NG,NM]=GM();
@@ -137,7 +137,7 @@ function render(){
   document.getElementById('n-in').textContent=rows.length;
   document.getElementById('n-help').textContent=helpers.length;
   document.getElementById('queue').innerHTML=st.map(r=>`<span data-seat="${r.seat}" data-slide="${r.slide}">${lab(r.seat)} · ${r.slide}장${pair[r.seat]?'<small>← 도우미 '+(G(pair[r.seat])===G(r.seat)?M(pair[r.seat])+'번':lab(pair[r.seat]))+'</small>':''}</span>`).join('')||'<span style="background:transparent;color:var(--muted);cursor:default;padding-left:0">없음</span>';
-  const cnt=Array(24).fill(0),sc=Array(24).fill(0);rows.forEach(r=>{if(r.slide>=1&&r.slide<=24){cnt[r.slide-1]++;if(r.status==='stuck')sc[r.slide-1]++}});
+  const cnt=Array(23).fill(0),sc=Array(23).fill(0);rows.forEach(r=>{if(r.slide>=1&&r.slide<=23){cnt[r.slide-1]++;if(r.status==='stuck')sc[r.slide-1]++}});
   const mx=Math.max(1,...cnt);
   document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
 }

@@ -157,7 +157,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   <ol class="st">
     <li><b>AI 판별</b> · AI가 만들었을까, 사람이 만들었을까 <span class="mono note">03–08</span></li>
     <li><b>AI 똑똑하게 쓰기</b> · 좋은 질문, 틀린 답 잡아내기 <span class="mono note">09–15</span></li>
-    <li><b>AI 네 컷 진로 로드맵</b> · AI로 그리는 10년 후의 나 <span class="mono note">16–21</span></li>
+    <li><b>AI 네 컷 진로 로드맵</b> · AI로 그리는 10년 후의 나 <span class="mono note">16–20</span></li>
   </ol>
 </section>
 
@@ -332,11 +332,15 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   <p class="note">기획 없이 물으면 AI가 정한 방향으로 끌려간다.</p>
 </section>
 
-<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>좋아하는 것 3가지 → 직업 추천</h2><span class="done-mark">완료</span></div>
-  <p class="todo">빈칸을 채우고 복사해서 AI이솦에 넣는다. 이름·전화번호는 넣지 않는다.</p>
-  <div class="pr" id="job-p">너는 진로 상담 선생님이야. 나는 기계공고 <input class="pin" placeholder="학과">학과 1학년 학생이야. 나는 <input class="pin" placeholder="게임">, <input class="pin" placeholder="자동차">, <input class="pin" placeholder="만들기">을 좋아해. 이 세 가지가 어울리는 직업 3개를 추천하고, 직업마다 고등학교 3년 동안 할 준비를 표로 알려줘.</div>
+<section class="c" data-n="17"><div class="hd"><span class="no">17</span><h2>좋아하는 것 + 친구 추천 → 직업 추천</h2><span class="done-mark">완료</span></div>
+  <ol class="st">
+    <li>좋아하는 것 3개를 적는다. 떠오르지 않으면 <b>요즘 유튜브에서 자주 보는 것</b>, <b>시간 가는 줄 모르는 것</b>을 적는다.</li>
+    <li>같은 조 친구에게 “나 뭐 잘하는 것 같아?” 하고 묻고, 친구가 말해 준 것 하나를 적는다.</li>
+    <li>복사해서 AI이솦에 붙여 넣는다. 이름·전화번호는 넣지 않는다.</li>
+  </ol>
+  <div class="pr" id="job-p" style="margin-top:8px">너는 진로 상담 선생님이야. 나는 기계공고 1학년 <input class="pin" placeholder="학과"> 학생이야. 나는 <input class="pin" placeholder="게임">, <input class="pin" placeholder="자동차">, <input class="pin" placeholder="만들기">을 좋아해. 친구들은 내가 <input class="pin" placeholder="고치는 것">을 잘한대. 이것들과 어울리는 직업 3개를 추천하고, 직업마다 고등학교 3년 동안 할 준비를 표로 알려줘.</div>
   <div class="cprow"><button class="cp" data-copy-from="#job-p">프롬프트 복사</button></div>
-  <p class="note">추천 직업 중 하나를 고르고, 그 직업 정보 1개를 확인한다.</p>
+  <p class="note">추천 직업 중 하나를 고르고, 그 직업 정보 1개를 확인한다. 정답 진로를 정하는 게 아니라 상상해 볼 길 하나를 고르는 것이다.</p>
 </section>
 
 <section class="c" data-n="18"><div class="hd"><span class="no">18</span><h2>네 컷 진로 로드맵</h2><span class="done-mark">완료</span></div>
@@ -346,7 +350,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
     <div><b>컷 3 · 첫 출근</b><span>부품 검사팀 첫 주. 불량 하나를 찾아냈다</span></div>
     <div class="must"><b>컷 4 · 10년 후 · 필수</b><span>스마트공장 라인을 책임지는 엔지니어</span></div>
   </div>
-  <p class="note">예시 그림은 칠판 화면에 있다. 모두 AI 생성 이미지다.</p>
+  <p class="note">17장에서 고른 길 하나를 상상해서 그린다. 정답 진로가 아니어도 된다. 예시 그림은 칠판 화면에 있고, 모두 AI 생성 이미지다.</p>
 </section>
 
 <section class="c" data-n="19"><div class="hd"><span class="no">19</span><h2>칸마다 한 줄 쓰기</h2><span class="done-mark">완료</span></div>
@@ -360,7 +364,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   <p class="note">여기 쓴 글은 이 노트북에만 남는다. 선생님에게 보내지 않는다.</p>
 </section>
 
-<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>한 줄을 그림 프롬프트로</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>한 줄을 그림으로 · 미션 3 완료</h2><span class="done-mark">완료</span></div>
   <p class="todo">10년 후 컷을 네 칸으로 나눠 적고 복사한다. AI이솦에서 그림을 만든다.</p>
   <div id="img">
     <label class="fld"><span>누가</span><input data-k="who" placeholder="30살 한국인 엔지니어가"></label>
@@ -380,23 +384,9 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   </ol>
 </section>
 
-<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>고쳐서 다시 만들기 · 미션 3 완료</h2><span class="done-mark">완료</span></div>
-  <div class="lab">V1 → V2 예시</div>
-  <div class="pr" style="color:var(--muted);text-decoration:line-through;border-left-color:var(--tick)">공장에서 일하는 사람, 멋있게</div>
-  <div class="pr" id="v2" style="margin-top:6px">30살 한국인 여성 엔지니어가 자동차 부품 공장 조립 라인에서 태블릿으로 로봇 팔 상태를 확인한다, 파란 작업복, 안전모, 웹툰 그림체, 글자 없이</div>
-  <div class="cprow"><button class="cp" data-copy-from="#v2">V2 복사</button></div>
-  <div class="lab">이게 이상하면 이렇게 고친다</div>
-  <table class="t">
-    <tr><td>장소가 다르다</td><td>공장 이름·라인 종류까지 쓴다</td></tr>
-    <tr><td>장비가 엉뚱하다</td><td>기계 이름을 정확히 쓴다</td></tr>
-    <tr><td>표정이 어색하다</td><td>“웃으며”, “집중한 표정”</td></tr>
-    <tr><td>글자가 깨졌다</td><td>“글자 없이”를 붙인다</td></tr>
-  </table>
-</section>
-
 <div class="part">마무리</div>
 
-<section class="c" data-n="22"><div class="hd"><span class="no">22</span><h2>2039년의 나에게 한 줄</h2><span class="done-mark">완료</span></div>
+<section class="c" data-n="21"><div class="hd"><span class="no">21</span><h2>2039년의 나에게 한 줄</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li><b>AI 판별</b> · AI를 썼다면 AI 생성물이라고 표시한다</li>
     <li><b>AI 똑똑하게 쓰기</b> · 역할·상황·요청·형식을 담아 묻고, 답은 공식 자료·사람·직접 측정으로 확인한다</li>
@@ -408,7 +398,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 
 <div class="part">부록 · 시간이 남으면</div>
 
-<section class="c ap" data-n="23"><div class="hd"><span class="no">23</span><h2>글로 그리는 도식, Mermaid</h2><span class="done-mark">완료</span></div>
+<section class="c ap" data-n="22"><div class="hd"><span class="no">22</span><h2>글로 그리는 도식, Mermaid</h2><span class="done-mark">완료</span></div>
   <ol class="st">
     <li>아래 프롬프트를 복사해 AI이솦에 넣는다</li>
     <li>AI가 준 mermaid 코드만 복사한다</li>
@@ -424,7 +414,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   C --> D[10년 후]</div>
 </section>
 
-<section class="c ap" data-n="24"><div class="hd"><span class="no">24</span><h2>GitHub에서 스킬 찾아 쓰기</h2><span class="done-mark">완료</span></div>
+<section class="c ap" data-n="23"><div class="hd"><span class="no">23</span><h2>GitHub에서 스킬 찾아 쓰기</h2><span class="done-mark">완료</span></div>
   <p class="todo">스킬은 남이 만든 AI 작업 설명서다.</p>
   <ol class="st">
     <li>github.com/anthropics/skills에 들어간다</li>
