@@ -132,8 +132,10 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 #pbar .cur{font:600 13px/1.25 var(--mono);color:var(--muted);width:44px;text-align:center;flex:none}
 #pbar .cur b{display:block;font-size:19px;color:var(--strong)}
 #pbar button{flex:1;font:600 15px/1.2 var(--sans);padding:11px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--tick);background:transparent;color:var(--strong);min-width:0}
-#pb-done{background:var(--strong)!important;color:var(--bg)!important;border-color:var(--strong)!important}
-#pb-stuck{border-color:var(--v)!important;color:var(--vt)!important}
+#pb-done{background:#1F9D55!important;color:#fff!important;border-color:#1F9D55!important;font-size:16px!important}
+#pb-stuck{background:#D64545!important;color:#fff!important;border-color:#D64545!important;font-size:16px!important}
+#pbar .rx button{font-size:24px!important;line-height:1!important;padding:7px 4px!important}
+#pbar .rx button small{display:block;font-size:11px;margin-top:3px;color:var(--text)}
 #pbar .rx button{flex:1}
 #pbar .rx{display:flex;gap:6px;flex:1;align-items:center}
 #pbar .rx span{font:600 13px/1.3 var(--sans);color:var(--strong);flex:none}
@@ -165,7 +167,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   <ol class="st">
     <li>아래 칸에서 <b>우리 조</b>와 <b>조 안의 내 번호</b>를 고른다. 선생님이 정해 준다.</li>
     <li>칠판 화면이 넘어가면 맨 위에서 <b>같은 장 번호</b>를 누른다.</li>
-    <li>한 장을 다 하면 <b>다했어요!</b>, 막히면 <b>도와주세요!</b>를 누른다. 다한 사람은 같은 조 친구를 먼저 도와준다.</li>
+    <li>한 장을 다 하면 <b>다음으로 ➡️</b>, 막히면 <b>✋ 어려워요</b>를 누른다. 다한 사람은 같은 조 친구를 먼저 도와준다.</li>
     <li>노트북은 각자 쓴다. 왼쪽에는 이 화면, 오른쪽에는 <b>AI이솦</b>을 띄운다. 프롬프트는 여기서 복사해 붙여 넣는다.</li>
   </ol>
   <p class="note">이름은 적지 않는다. 선생님 화면에는 조·번호와 몇 장인지만 보인다. 점수는 없다.</p>
@@ -281,7 +283,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
   <ol class="st">
     <li>11장에서 만든 프롬프트를 복사한다 (빈칸이면 예시 문장이 들어간다).</li>
     <li>AI이솦에서 선생님이 정해 준 AI에 붙여 넣는다.</li>
-    <li>부품·제품명·가격 표가 나오면 <b>다했어요!</b></li>
+    <li>부품·제품명·가격 표가 나오면 <b>다음으로 ➡️</b></li>
     <li>칠판 토너먼트에서 1등 견적을 고른다.</li>
   </ol>
   <div class="cprow"><button class="cp" data-copy-build="#bld">11장 프롬프트 복사</button></div>
@@ -435,8 +437,8 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 <div id="pbar"><div class="in" id="pbin">
   <label class="seat"><span>조</span><select id="pb-g" aria-label="조"></select></label><label class="seat"><span>번호</span><select id="pb-m" aria-label="조 안 번호"></select></label>
   <div class="cur">장<b id="pb-cur">1</b></div>
-  <button id="pb-done">다했어요!</button>
-  <button id="pb-stuck">도와주세요!</button>
+  <button id="pb-stuck">✋ 어려워요</button>
+  <button id="pb-done">다음으로 ➡️</button>
 </div></div>
 
 <script>
@@ -536,7 +538,7 @@ function bind(){
 /* 반응 묻기는 활동 끝 몇 곳에서만, 장마다 한 번 */
 const RATE=[8,15,20];
 function react(n){
-  pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">재밌음</button><button data-r="ok">보통</button><button data-r="hard">어려움</button><button data-r="dull">지루함</button></div>';
+  pbin.innerHTML='<div class="rx"><span>'+n+'장<br>어땠어요?</span><button data-r="fun">😆<small>재밌어</small></button><button data-r="ok">🙂<small>그럭저럭</small></button><button data-r="hard">😵<small>어려워</small></button><button data-r="dull">😴<small>지루해</small></button></div>';
   const back=()=>{pbin.innerHTML=btns;bind();say('같은 조 친구가 막히면 도와줘요')};
   const tm=setTimeout(back,8000);
   $$('[data-r]',pbin).forEach(b=>b.onclick=()=>{clearTimeout(tm);log('react',b.dataset.r);post({}).catch(()=>{});back()});
@@ -547,7 +549,7 @@ function send(status){
   store.set('seat',n);
   const slide=cur;log(status);
   say('보내는 중',8000);
-  post({slide,status}).then(()=>{if(status==='done'){markDone(slide);say(slide+'장 다했어요');if(RATE.includes(slide)&&!store.get('rated',[]).includes(slide)){store.set('rated',store.get('rated',[]).concat(slide));react(slide)}}else say(slide+'장 · 선생님이 곧 와요',4000)})
+  post({slide,status}).then(()=>{if(status==='done'){markDone(slide);if(slide<N)setCur(slide+1,true);say('👍 '+slide+'장 끝');if(RATE.includes(slide)&&!store.get('rated',[]).includes(slide)){store.set('rated',store.get('rated',[]).concat(slide));react(slide)}}else say('✋ 선생님이나 같은 조 친구가 곧 와요',4000)})
     .catch(()=>say('안 보내졌어요 · 손을 들어 주세요',4000));
 }
 bind();paintDone();

@@ -126,7 +126,7 @@ function render(){
       const idle=!fresh(r);
       if(r.status==='stuck')ns++;else if(r.status==='done')nd++;
       const cls=r.status==='stuck'?'stuck':(r.status==='done'?'done':'');
-      const word=r.status==='stuck'?'도와주세요':(r.status==='done'?'다했어요':'해결');
+      const word=r.status==='stuck'?'✋ 어려워요':(r.status==='done'?'다음으로 넘어감':'해결');
       const isH=used.has(i);
       tiles+=`<div class="t ${cls}${isH?' help':''}${idle&&r.status!=='stuck'?' idle':''}" data-seat="${i}" data-slide="${r.slide}"><div class="s">${m}번</div>${isH?'<span class="hp">도우미</span>':''}<div class="p">${r.slide}장</div><div class="x">${word} · ${ago(r.updated_at)}</div></div>`;
     }
