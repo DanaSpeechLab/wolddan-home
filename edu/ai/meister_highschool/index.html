@@ -333,6 +333,15 @@ main{padding-bottom:64px}
 .gs-start{font-family:'Jua',var(--sans);font-size:clamp(30px,7vw,54px);line-height:1;color:#fff;letter-spacing:.06em;paint-order:stroke fill;-webkit-text-stroke:4px #0062CE;text-shadow:0 4px 0 #0062CE,0 8px 0 #003F86,0 12px 22px rgba(0,0,0,.45)}
 .gs-title{font-size:clamp(26px,6vw,44px);line-height:1.15;text-align:center;padding:0 10px;-webkit-text-stroke:5px #7A2E00}
 .gs-title span{display:inline-block}
+.c.on:not(.fx) .gs-start{animation:gsFloat 2.6s ease-in-out infinite}
+.c.on:not(.fx) .gs-title span{animation:gsWave 3s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+.gs-start{position:relative;overflow:hidden}
+.gs::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
+.c.on .gs::after{animation:gsShine 3.4s ease-in-out 1.6s infinite}
+@keyframes gsFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+@keyframes gsWave{0%,70%,100%{transform:translateY(0)}35%{transform:translateY(-8px)}}
+@keyframes gsShine{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.c.on .gs-start,.c.on .gs-title span,.c.on .gs::after{animation:none!important}}
 .fx .gs-start{animation:gsPop .7s cubic-bezier(.2,1.6,.4,1) both}
 .fx .gs-title span{animation:gsBounce .55s cubic-bezier(.2,1.7,.4,1) both;animation-delay:calc(.75s + var(--i)*.05s)}
 @keyframes gsPop{0%{opacity:0;transform:scale(2.4) rotate(-6deg)}60%{opacity:1;transform:scale(.92)}100%{transform:scale(1)}}
@@ -388,6 +397,19 @@ section.c[data-n="5"] #guide{margin:-18px 0 -52px;z-index:3!important}
 section.c[data-n="5"] .q1{position:relative;z-index:1}
 section.c[data-n="5"] .q1 .ch{padding-right:96px}
 .st small.sub{display:block;margin-top:4px;font:500 14px/1.5 var(--sans);color:#6E6E73;word-break:keep-all}
+/* 복사 버튼: 캐릭터가 버튼 오른쪽 아래에서 버튼을 가리킨다 */
+.cprow{position:relative;align-items:flex-start}
+#guide.inrow{flex-direction:row-reverse;justify-content:flex-start;margin:14px 0 0 -6px;flex:none}
+#guide.inrow .gm img{transform:scaleX(-1)}
+#guide.inrow .gb{border-radius:16px 16px 16px 4px;max-width:200px}
+/* 제미나이 주소 */
+.gem{margin:14px 0 4px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#EEF4FF,#F5EEFF);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.gem-l{font:700 14px/1 var(--sans);color:#6E6E73;flex-basis:100%}
+.gem-u{font:800 clamp(22px,4vw,30px)/1.1 var(--sans);color:#1D1D1F;letter-spacing:-.5px}
+.gem-b{display:flex;gap:8px;margin-left:auto}
+.gem-go{font:700 15px/1 var(--sans);color:#fff;background:#0071E3;border-radius:999px;padding:12px 16px;text-decoration:none}
+.gem-cp{font:700 15px/1 var(--sans);color:#0071E3;background:#fff;border:1px solid rgba(0,113,227,.3);border-radius:999px;padding:11px 14px;cursor:pointer}
+.gemtop{margin-left:8px;font-weight:700;color:#0071E3;text-decoration:none;white-space:nowrap}
 #clear{position:fixed;left:0;right:0;top:30%;z-index:8;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 #clear.on{display:flex}
 #clear .c1{font-size:clamp(40px,9vw,72px);-webkit-text-stroke:6px #7A2E00;animation:gsPop .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -493,7 +515,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
 <body>
 
 <header id="top"><div class="in">
-  <div class="row"><h1>🗺️ AI 진로 맵 · 학생 화면</h1><span class="hint">칠판에 나온 장 번호를 눌러요</span></div>
+  <div class="row"><h1>🗺️ AI 진로 맵 · 학생 화면</h1><span class="hint">칠판에 나온 장 번호를 눌러요 <a class="gemtop" href="https://gemini.google.com" target="_blank" rel="noopener">✨ 제미나이 열기</a></span></div>
   <div id="smap" aria-label="진행 지도"></div>
 <nav id="jump" aria-label="장 번호"></nav>
 </div></header>
@@ -507,8 +529,9 @@ body:not(.cal-open) section.c.bn{display:none!important}
     <li>맨 아래 칸에서 <b>우리 조</b>와 <b>조 안의 내 번호</b>를 고른다. 선생님이 정해 줄 거야.</li>
     <li>칠판 화면이 넘어가면 맨 위에서 <b>같은 장 번호</b>를 누른다.</li>
     <li>한 장을 다 하면 <span class="grn">다음으로 ➡️</span>, 막히면 <span class="red">✋ 어려워요</span>. 다 한 사람은 같은 조 친구부터 도와줘.</li>
-    <li>노트북 왼쪽엔 이 화면, 오른쪽엔 <b>AI 창</b>(제미나이 또는 AI이솦). 프롬프트는 여기서 복사해서 붙여 넣으면 돼.</li>
+    <li>노트북 왼쪽엔 이 화면, 오른쪽엔 <b>제미나이 창</b>. 프롬프트는 여기서 복사해서 붙여 넣으면 돼.</li>
   </ol>
+  <div class="gem"><span class="gem-l">✨ 오늘 쓰는 AI</span><b class="gem-u">gemini.google.com</b><div class="gem-b"><a class="gem-go" href="https://gemini.google.com" target="_blank" rel="noopener">제미나이 열기 ↗</a><button type="button" class="gem-cp">주소 복사</button></div></div>
   <p class="note">이름은 안 적어도 돼. 선생님 화면엔 조·번호랑 몇 장인지만 보여. 점수 같은 건 없어.</p>
 </section>
 
@@ -607,7 +630,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
 
 <section class="c" data-n="10"><div class="hd"><span class="no">10</span><h2>🎤 내 차례 · 질문 5개에 답하고 후보 3개 받기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li>아래 프롬프트를 <b>복사</b>해서 AI 창에 붙여 넣어.</li>
+    <li>아래 프롬프트를 <b>복사</b>해서 제미나이 창에 붙여 넣어.</li>
     <li>질문에 하나씩 답해. "몰라"도 괜찮은 답이야.</li>
     <li>조원 한 명에게 "나 뭐 잘하는 것 같아?" 묻고, 들은 말을 6번째 답으로 넣어 봐.</li>
     <li>후보 3개를 받으면 아래에 적고, 마음 가는 1개에 ⭐</li>
@@ -727,7 +750,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
 
 <section class="c" data-n="20"><div class="hd"><span class="no">20</span><h2>✨ 표를 그림으로 · mermaid 코드 붙여 넣기</h2><span class="done-mark">완료</span></div>
   <ol class="st">
-    <li>17장 표가 나온 AI 창에 아래 문장을 붙여 넣어.</li>
+    <li>17장 표가 나온 제미나이 창에 아래 문장을 붙여 넣어.</li>
     <li>AI가 준 코드만 복사해서 아래 칸에 붙여.</li>
     <li><b>그림 그리기</b>를 누른다. 오류가 나면 "오류 난 부분 고쳐서 다시 줘"</li>
   </ol>
@@ -791,7 +814,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
     <a class="link" id="gc-ck" target="_blank" rel="noopener">🔁 매주 일요일 저녁 7시 → 구글 캘린더</a>
     <button class="cp" id="ics-2">📥 점검 일정 파일(.ics)</button>
   </div>
-  <p class="note">일정 메모에 점검 문장이 같이 들어가. 알림 오면 메모 복사해서 AI 창에 붙이면 끝!</p>
+  <p class="note">일정 메모에 점검 문장이 같이 들어가. 알림 오면 메모 복사해서 제미나이 창에 붙이면 끝!</p>
   </div>
   <div class="shot" tabindex="0" data-shot>
     <div class="big">📸 내 To Do 목록 캡처해서 올리기</div>
@@ -820,7 +843,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
   <div class="stage-card" aria-hidden="true"><span class="sn">BONUS</span><span class="stt">캘린더</span><span class="se">📅</span></div>
   <div class="calbody">
     <p class="todo">할 일은 딱 두 개. 하나 끝나면 다음 거.</p>
-    <div class="onestep"><b>1️⃣ 날짜표 받기</b><span>진로 맵이 나온 AI 창에 붙여 넣어.</span>
+    <div class="onestep"><b>1️⃣ 날짜표 받기</b><span>진로 맵이 나온 제미나이 창에 붙여 넣어.</span>
     <div class="pr" id="p22a">오늘은 2026년 12월 21일이야. 방금 만든 진로 맵의 소목표마다 언제까지 끝낼지 날짜를 정해서 표로 만들어 줘. 시험·접수처럼 공식 날짜가 있는 건 '공식 확인 필요'라고 표시해 줘.</div>
     <div class="cprow"><button class="cp" data-copy-from="#p22a">문장 복사</button></div></div>
     <div class="onestep"><b>2️⃣ 캘린더에 넣기</b><span>시험·접수 날짜는 누리집에서 한 번 더 보고 붙여 넣어. 제미나이가 캘린더 연결을 물으면 허락하면 돼(만 13세 이상).</span>
@@ -847,7 +870,7 @@ body:not(.cal-open) section.c.bn{display:none!important}
     <li>github.com/anthropics/skills에 들어가</li>
     <li>skills 폴더에서 마음에 드는 스킬을 열어</li>
     <li>SKILL.md 내용을 복사해</li>
-    <li>아래 문장을 복사해 AI 창 첫 메시지에 붙이고, 그 밑에 SKILL.md 내용을 붙여</li>
+    <li>아래 문장을 복사해 제미나이 창 첫 메시지에 붙이고, 그 밑에 SKILL.md 내용을 붙여</li>
     <li>결과에 출처(스킬 주소)를 적어</li>
   </ol>
   <div class="pr" id="p26" style="margin-top:8px">아래는 작업 설명서야. 이 규칙대로 내 부탁을 처리해 줘.<br>부탁: <input class="pin" style="width:12em" placeholder="여기에 할 일 한 줄"></div>
@@ -1054,6 +1077,8 @@ $('#ics-2').addEventListener('click',()=>ics([ev(evCk())],'weekly-check.ics'));
 calPaint();
 
 
+/* 제미나이 주소 복사 */
+$$('.gem-cp').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText('https://gemini.google.com').then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='주소 복사',1500)}).catch(()=>{})}));
 /* 25장: 그 장으로 가기 */
 $$('.go[data-go]').forEach(b=>b.addEventListener('click',()=>setCur(+b.dataset.go,true)));
 /* 쉬어 가기 문장: 이 장에 처음 들어올 때 한 번 */
@@ -1061,7 +1086,7 @@ const QT={8:['AI가 당신을 대체하지는 않을 것이다. 하지만 AI를 
  11:['나는 특별한 재능이 없다. 다만 열정적으로 호기심이 많을 뿐이다.','알베르트 아인슈타인 · 1952년 편지에서','정답은 AI가 금방 내. 뭘 물어볼지는 네가 정하는 거야.'],
  22:['21세기의 문맹은 글을 못 읽는 사람이 아니라, 배우고 잊고 다시 배우지 못하는 사람이다.','『미래 쇼크』(1970)에서 앨빈 토플러가 옮긴 심리학자 허버트 거주이의 말을 줄인 문장','길이 막히면 다시 배우면 돼. 그게 바로 Plan B야.']};
 (function(){const box=$('#qt');if(!box)return;const seen=new Set(store.get('qt',[]));
-  $('.qt-go',box).addEventListener('click',()=>{box.hidden=true});
+  $('.qt-go',box).addEventListener('click',()=>{box.hidden=true;const c=cards.find(x=>+x.dataset.n===cur);if(c&&c.querySelector('.gs')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.remove('fx');void c.offsetWidth;c.classList.add('fx');setTimeout(()=>c.classList.remove('fx'),3200)}});
   const _set=setCur;setCur=function(n,scroll){const before=cur;_set(n,scroll);const q=QT[cur];
     if(q&&cur!==before&&!seen.has(cur)){seen.add(cur);store.set('qt',[...seen]);$('.qt-q',box).textContent='“'+q[0]+'”';$('.qt-w',box).textContent='— '+q[1];const im=$('.qt-p',box);if(q[3]){im.src=q[3];im.alt='';im.hidden=false}else im.hidden=true;box.hidden=false;$('.qt-go',box).focus()}}})();
 /* 5장 밸런스 게임 투표: 선생님 화면 시간에 맞춰 1분 30초. 조·번호만 저장 */
@@ -1079,7 +1104,7 @@ const QT={8:['AI가 당신을 대체하지는 않을 것이다. 하지만 AI를 
 /* 다음에 누를 곳 빛내기 + 안내 캐릭터 */
 (function(){
 const SEL='.sim-blocks,.q1,#g4,#jobs,#g13,.cp,#bld,.pin,[data-save],[data-shot],#mer-go,.calbtn';
-const SAY=[['.sim-blocks','블록을 하나씩 눌러 봐 🧱'],['.q1','하나 골라 봐 👇'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','아래 버튼으로 복사해서 AI 창에 붙여 넣어 📋'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
+const SAY=[['.sim-blocks','블록을 하나씩 눌러 봐 🧱'],['.q1','하나 골라 봐 👇'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','이 버튼을 눌러서 제미나이 창에 검색해보자!'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
 const done=new Set(store.get('glow',[]));
 const keyOf=el=>{const c=el.closest('section.c');const all=$$(SEL,c).filter(x=>!x.parentElement.closest(SEL));return c.dataset.n+':'+all.indexOf(el)};
 const top=el=>{let t=el;while(t.parentElement&&t.parentElement.closest(SEL))t=t.parentElement.closest(SEL);return t};
@@ -1115,10 +1140,12 @@ function paint(){
   let anchor=null,after=false;
   if(next){anchor=next;if(anchor.parentElement.classList.contains('cprow'))anchor=anchor.parentElement;if(next.matches('.pin'))anchor=next.closest('p,li,div')||next;}
   else{anchor=c;after=true}
-  const want=after?c.lastElementChild:anchor.previousElementSibling;
+  const inrow=!after&&anchor.classList.contains('cprow');g.classList.toggle('inrow',inrow);
+  if(inrow){if(g.parentElement!==anchor){anchor.appendChild(g);g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}}
+  else{const want=after?c.lastElementChild:anchor.previousElementSibling;
   if(!(after?g.parentElement===c&&g===c.lastElementChild:want===g)){
     if(after)c.appendChild(g);else anchor.parentElement.insertBefore(g,anchor);
-    g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}
+    g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}}
   if(say!==lastSay){$('.gb',g).textContent=say;lastSay=say}
   const isShot=!next&&c.querySelector('[data-shot]');
   setPose(next?(next.matches('.q1,#g4,#jobs,#g13')?'think':'point'):(cur>=N-1||isShot?'cheer':'thumb'))
