@@ -208,8 +208,8 @@ details.real{margin-top:10px;border:1px solid var(--tick);border-radius:4px;back
 #guide{position:absolute;z-index:60;display:flex;align-items:flex-end;gap:6px;pointer-events:none;transition:left .45s ease,top .45s ease;max-width:min(320px,90vw)}
 #guide.fx{position:fixed}
 #guide .gb{background:#17181C;color:#fff;font:700 14px/1.35 var(--sans,sans-serif);padding:7px 11px;border-radius:12px 12px 2px 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);word-break:keep-all}
-#guide .gm{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:30px;animation:bob 1.8s ease-in-out infinite}
-#guide .gm img{width:40px;height:40px;object-fit:contain}#guide .gm img+i{display:none}
+#guide .gm{width:56px;height:56px;flex:none;display:grid;place-items:center;font-size:30px;animation:bob 1.8s ease-in-out infinite}
+#guide .gm img{width:56px;height:56px;object-fit:contain}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.glow-next,#guide .gm{animation:none}#guide{transition:none}}
 /* 한 장씩 보기 */
@@ -220,6 +220,102 @@ main section.c.on{animation:slin .35s ease-out}
 #pbar #pb-prev{flex:none;width:46px;font-size:18px}
 #pb-prev:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion:reduce){main section.c.on{animation:none}}
+/* ===== HIG 스타일 층 (apple-design-skill 토큰 참고, 라이선스 폰트·로고 없음) ===== */
+:root{
+  --bg:#F2F2F7;--surface:#FFFFFF;--border:rgba(60,60,67,.16);--tick:rgba(60,60,67,.29);
+  --text:rgba(60,60,67,.80);--strong:#000000;--muted:rgba(60,60,67,.73);
+  --v:#0071EC;--vt:#0062CE;--vrow:rgba(0,113,236,.10);
+  --fill2:rgba(120,120,128,.12);--fill:rgba(120,120,128,.20);
+  --red:#D70015;--green:#248A3D;
+  --sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+body{background:linear-gradient(180deg,#F7F7FA 0%,#F2F2F7 45%,#E6E6EB 100%) fixed;color:var(--strong);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+b,strong{color:var(--strong)}
+/* 위·아래 막대: 유리 재질(조작 층만) */
+#top{background:rgba(247,247,250,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:.5px solid var(--tick)}
+#top h1{font:700 17px/1.3 var(--sans);letter-spacing:-.02em}
+#top .hint{font:400 13px/1.3 var(--sans);color:var(--muted)}
+#jump{gap:6px}
+#jump button{font:500 13px/1 var(--sans);color:var(--strong);background:var(--fill2);border:0;border-radius:999px;padding:8px 0;min-height:30px}
+#jump button.on{background:var(--v);color:#fff}
+#jump button.dn{background:rgba(36,138,61,.14);color:var(--green)}
+#jump button.dn.on{background:var(--v);color:#fff}
+main{padding:20px 16px 0}
+/* 카드: 흰 셀, 큰 둥근 모서리, 그림자 거의 없음 */
+.c{background:var(--surface);border:0;border-radius:22px;padding:22px 20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+.c.on{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+.c .hd{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+.c .no,.c.on .no{font:600 13px/1 var(--sans);color:var(--v);letter-spacing:0}
+.c h2{font:700 22px/1.32 var(--sans);letter-spacing:-.025em}
+.c .todo{font:400 17px/1.5 var(--sans);color:var(--text);margin-bottom:14px}
+.done-mark{font:600 13px/1 var(--sans);color:var(--green)}
+.lab{font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);margin:18px 0 8px}
+.fld span{font:600 13px/1.3 var(--sans);letter-spacing:0;color:var(--muted)}
+.note{font:400 13px/1.45 var(--sans);color:var(--muted)}
+ol.st li{font-size:16px;padding:10px 0 10px 34px;border-top:.5px solid var(--border)}
+ol.st li::before{font:600 13px/1.9 var(--sans);color:var(--v)}
+/* 고르기: 묶음 목록 셀 */
+.ch{font:500 17px/1.45 var(--sans);background:var(--fill2);border:0;border-radius:14px;padding:13px 16px;margin-bottom:8px;min-height:48px;transition:background .15s}
+.ch:hover{background:var(--fill)}
+.ch .k{font:600 14px/1 var(--sans);color:var(--muted)}
+.ch.mine{background:var(--vrow);box-shadow:inset 0 0 0 2px var(--v)}
+.ch.mine::after{content:'✓';float:right;color:var(--v);font-weight:700}
+.fb{font:400 16px/1.55 var(--sans);color:var(--strong);background:var(--fill2);border-radius:14px;padding:12px 14px;margin-top:10px}
+.txt{background:var(--fill2);border:0;border-radius:14px;padding:13px 16px;margin-bottom:8px;font-size:16px}
+.txt .k{font:600 13px/1 var(--sans);color:var(--muted)}
+.txt.mine{box-shadow:inset 0 0 0 2px var(--v);background:var(--vrow)}
+.el{padding:12px 6px;border-top:.5px solid var(--border);font-size:16px;border-radius:12px}
+.el .n{font:600 13px/1.8 var(--sans);color:var(--muted)}
+.el.mark{background:var(--vrow);outline:0;box-shadow:inset 0 0 0 2px var(--v)}
+/* 프롬프트 상자·버튼 */
+.pr{background:var(--fill2);border:0;border-radius:14px;padding:14px 16px;font:400 16px/1.6 var(--sans);color:var(--strong)}
+.cp{font:600 16px/1 var(--sans);color:#fff;background:var(--v);border-radius:999px;padding:13px 20px;min-height:44px}
+.cp:hover{background:#0062CE}
+.cp.ok{background:var(--green)}
+.btn,.link{font:600 15px/1 var(--sans);color:var(--vt);background:var(--fill2);border:0;border-radius:999px;padding:13px 18px;min-height:44px}
+.btn:hover,.link:hover{background:var(--fill)}
+.fld input,input,textarea,select{font-family:var(--sans)}
+.fld input,.cal input,.cal textarea{background:var(--fill2);border:0;border-radius:10px;padding:12px;font-size:16px;min-height:44px}
+.fld input:focus{box-shadow:0 0 0 2px var(--v)}
+.pin{background:transparent;border-bottom:1.5px solid var(--v)}
+.prev{background:var(--fill2);border:0;border-radius:14px}
+.four div{background:var(--fill2);border:0;border-radius:14px}
+.four div.must{box-shadow:inset 0 0 0 2px var(--v)}
+.t td{border-top:.5px solid var(--border);padding:10px 8px 10px 0}
+.fig{border-radius:16px;overflow:hidden}
+.fig figcaption{font:600 11px/1 var(--sans);border:0;border-radius:6px}
+.shot{border-radius:16px}
+.merout{border-radius:14px}
+/* 아래 막대 */
+#pbar{background:rgba(247,247,250,.78);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-top:.5px solid var(--tick);box-shadow:none}
+#pbar .in{padding:10px 14px 12px;gap:10px}
+#pbar .seat span,#pbar .cur{font:500 11px/1.25 var(--sans);color:var(--muted)}
+#pbar select{font:600 17px/1 var(--sans);background:var(--fill2);border:0;border-radius:10px;min-height:40px}
+#pbar .cur b{font:700 20px/1.1 var(--sans)}
+#pbar button{border-radius:999px;min-height:48px;font:600 16px/1.2 var(--sans);border:0;background:var(--fill2)}
+#pb-done{background:var(--green)!important;border-color:var(--green)!important}
+#pb-stuck{background:var(--red)!important;border-color:var(--red)!important}
+#pbar #pb-prev{width:48px;background:var(--fill2)}
+/* 다음 할 곳 */
+.glow-next{box-shadow:0 0 0 3px var(--v),0 0 18px 4px rgba(0,113,236,.30);animation:glw 1.6s ease-in-out infinite}
+@keyframes glw{50%{box-shadow:0 0 0 3px var(--v),0 0 28px 9px rgba(0,113,236,.45)}}
+#pb-done.glow-next{box-shadow:0 0 0 3px rgba(36,138,61,.55),0 0 22px 6px rgba(36,138,61,.40);animation-name:glwg}
+@keyframes glwg{50%{box-shadow:0 0 0 3px rgba(36,138,61,.55),0 0 34px 12px rgba(36,138,61,.55)}}
+#guide{transition:left .35s var(--ease),top .35s var(--ease)}
+#guide .gb{background:rgba(0,0,0,.86);color:#fff;font:600 14px/1.35 var(--sans);border-radius:16px 16px 4px 16px;padding:8px 12px}
+main section.c.on{animation:slin .35s var(--ease)}
+@media (prefers-reduced-motion:reduce){.glow-next,#guide .gm,main section.c.on{animation:none}#guide{transition:none}}
+.news .pic{aspect-ratio:auto!important;object-fit:contain!important;background:#fff}
+.news a.link{display:block;padding:0;margin:0;background:none;border-radius:0;min-height:0}.news .pic{border-radius:10px}
+#jump button.ap{color:var(--strong)}
+.q1,#g4,#jobs,#g13,#bld,.calbtn{padding:8px;margin-left:-8px;margin-right:-8px;border-radius:18px}
+#guide{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:4px 0 10px;max-width:none;left:auto!important;top:auto!important;pointer-events:none}
+#guide.fx{position:fixed;left:auto!important;right:14px;top:auto!important;bottom:84px;margin:0;z-index:7}
+#guide.pop{animation:gpop .35s var(--ease)}
+@keyframes gpop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+main{padding-bottom:64px}
+@media (prefers-reduced-motion:reduce){#guide.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -333,11 +429,11 @@ main section.c.on{animation:slin .35s ease-out}
 
 <section class="c" data-n="9"><div class="hd"><span class="no">09</span><h2>🫂 둘 다 쉽지 않다, 그래도 할 수 있는 3가지</h2><span class="done-mark">완료</span></div>
   <p class="todo">A 골랐어도 괜찮아. 대신 이 3가지만 기억하자.</p>
-  <table class="t">
-    <tr><td>1 🚫</td><td><b>저장·전달 안 하기</b> 반응도, 저장도, 다른 방에 돌리는 것도 하지 마. 성적인 합성물이면 저장하거나 보기만 해도 처벌받아</td></tr>
-    <tr><td>2 🧑‍🏫</td><td><b>믿는 어른 한 명한테 따로 말하기</b> 담임·상담 선생님·보호자</td></tr>
-    <tr><td>3 📱</td><td><b>얼굴 보고 말하기 어려우면</b> 문자 #0117, 전화 117</td></tr>
-  </table>
+  <ol class="st">
+    <li>🚫 <b>저장·전달 안 하기</b> · 반응도, 저장도, 다른 방에 돌리는 것도 하지 마. 성적인 합성물이면 저장하거나 보기만 해도 처벌받아</li>
+    <li>🧑‍🏫 <b>믿는 어른 한 명한테 따로 말하기</b> · 담임·상담 선생님·보호자</li>
+    <li>📱 <b>얼굴 보고 말하기 어려우면</b> · 문자 #0117, 전화 117</li>
+  </ol>
   <p class="todo">신고했다고 불이익 주는 건 법으로 금지돼 있어 (학교폭력예방법 제20조)</p>
 </section>
 
@@ -345,8 +441,8 @@ main section.c.on{animation:slin .35s ease-out}
   <table class="t">
     <tr><td>처벌 나이</td><td>만 14세부터 형사처벌</td></tr>
     <tr><td>처벌 행위</td><td>성적인 합성물은 만들기·퍼뜨리기는 물론 갖고 있기·사기·저장·보기까지 (2024.10 법 개정)</td></tr>
-    <tr><td>2025.12 인천 고교생</td><td>여교사 2명 얼굴 합성, SNS 유포 → 징역 3년, 퇴학</td></tr>
-    <tr><td>2026.09 인천</td><td>교사 5명·학원 여중생 6명, 35차례 제작 → 징역 장기 2년·단기 1년 6개월, 법정구속</td></tr>
+    <tr><td>2025.12 고교생</td><td>교사 얼굴로 딥페이크 성착취물 제작·유포 → 2심 징역 3년</td></tr>
+    <tr><td>2026.09 10대</td><td>교사·학생 등 11명 딥페이크 성착취물 → 징역 장기 2년</td></tr>
   </table>
   <div class="lab">📰 실제 뉴스·판결문 (누르면 원문)</div>
   <div class="news">
@@ -763,7 +859,7 @@ calPaint();
 /* 다음에 누를 곳 빛내기 + 안내 캐릭터 */
 (function(){
 const SEL='.q1,#g4,#jobs,#g13,.cp,#bld,.pin,[data-save],[data-shot],#mer-go,.calbtn';
-const SAY=[['.q1','하나 골라 봐 👆'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','이거 복사해서 AI 창에 붙여 넣어 📋'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
+const SAY=[['.q1','하나 골라 봐 👇'],['#g4','AI가 쓴 것 같은 글을 눌러 봐 🕵️'],['#jobs','AI가 고른 직업 3개, 맞혀 봐 🎯'],['#g13','수상한 줄을 눌러 봐 🔎'],['.cp','아래 버튼으로 복사해서 AI 창에 붙여 넣어 📋'],['#bld','칸을 채워 봐 ✏️'],['.pin','빈칸 채워 봐 ✏️'],['[data-save]','여기 적어 봐 ✏️'],['[data-shot]','캡처해서 여기 올려 줘 📸'],['#mer-go','눌러서 맵 그려 봐 🌳'],['.calbtn','캘린더에 넣어 보자 📅']];
 const done=new Set(store.get('glow',[]));
 const keyOf=el=>{const c=el.closest('section.c');const all=$$(SEL,c).filter(x=>!x.parentElement.closest(SEL));return c.dataset.n+':'+all.indexOf(el)};
 const top=el=>{let t=el;while(t.parentElement&&t.parentElement.closest(SEL))t=t.parentElement.closest(SEL);return t};
@@ -771,26 +867,29 @@ const mark=e=>{const t=e.target.closest&&e.target.closest(SEL);if(!t)return;cons
   if(s.matches('[data-save],.pin')&&!(s.value||'').trim()&&e.type!=='click')return;
   done.add(keyOf(s));store.set('glow',[...done]);setTimeout(paint,50)};
 ['click','input','change','paste'].forEach(ev=>document.addEventListener(ev,mark,true));
-const g=document.createElement('div');g.id='guide';g.innerHTML='<span class="gb"></span><span class="gm"><img alt="" src="img/mascot-point.png" onerror="this.remove()"><i>🧑‍🔧</i></span>';document.body.appendChild(g);
-let last=null;
+const g=document.createElement('div');g.id='guide';g.setAttribute('aria-live','polite');g.innerHTML='<span class="gb"></span><span class="gm"><img alt="" hidden><i>🧑‍🔧</i></span>';
+const gi=$('img',g),gEm=$('i',g);let pose='';
+function setPose(k){if(k===pose)return;pose=k;const t=new Image();t.onload=()=>{gi.src=t.src;gi.hidden=false;gEm.style.display='none'};t.onerror=()=>{gi.hidden=true;gEm.style.display=''};t.src='img/mascot-'+k+'.png'}
+let last=null,lastSay='';
 function paint(){
   const c=cards.find(x=>+x.dataset.n===cur);if(!c)return;
   const steps=$$(SEL,c).filter(x=>!x.parentElement.closest(SEL)&&x.offsetParent!==null);
   let next=steps.find(x=>!done.has(keyOf(x)));const nb=$('#pb-done');
-  if(!next)next=nb;
-  if(next!==last){$$('.glow-next').forEach(x=>x.classList.remove('glow-next'));next.classList.add('glow-next');last=next;
-    const say=next===nb?(cur<N?'다 했으면 다음으로 눌러 ➡️':'오늘 끝! 수고했어 🎉'):(SAY.find(([s])=>next.matches(s))||[0,'여기!'])[1];
-    $('.gb',g).textContent=say}
-  place(next,nb)}
-function place(el,nb){
-  const r=el.getBoundingClientRect();const W=document.documentElement.clientWidth;
-  if(el===nb){g.classList.add('fx');g.style.left=Math.max(8,Math.min(W-g.offsetWidth-8,r.left+r.width/2-g.offsetWidth/2))+'px';g.style.top=(r.top-g.offsetHeight-10)+'px';return}
-  g.classList.remove('fx');
-  if(r.left>g.offsetWidth+16){g.style.left=(r.left-g.offsetWidth-10)+'px';g.style.top=(r.top+scrollY+r.height/2-g.offsetHeight/2)+'px';return}
-  const x=Math.max(8,Math.min(W-g.offsetWidth-8,r.right-g.offsetWidth));
-  g.style.left=x+'px';g.style.top=(r.top+scrollY-g.offsetHeight-6)+'px'}
-addEventListener('scroll',()=>last&&place(last,$('#pb-done')),{passive:true});
-addEventListener('resize',()=>last&&place(last,$('#pb-done')));
+  const say=next?(SAY.find(([s])=>next.matches(s))||[0,'여기!'])[1]:(cur<N?'다 했으면 아래 다음으로 눌러 👇':'오늘 끝! 수고했어 🎉');
+  const tgt=next||nb;
+  if(tgt!==last){$$('.glow-next').forEach(x=>x.classList.remove('glow-next'));tgt.classList.add('glow-next');last=tgt}
+  /* 캐릭터는 가릴 일 없게 글 흐름 안, 다음 할 곳 바로 위 줄에 들어간다 */
+  let anchor=null,after=false;
+  if(next){anchor=next;if(anchor.parentElement.classList.contains('cprow'))anchor=anchor.parentElement;if(next.matches('.pin'))anchor=next.closest('p,li,div')||next;}
+  else{anchor=c;after=true}
+  const want=after?c.lastElementChild:anchor.previousElementSibling;
+  if(!(after?g.parentElement===c&&g===c.lastElementChild:want===g)){
+    if(after)c.appendChild(g);else anchor.parentElement.insertBefore(g,anchor);
+    g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}
+  if(say!==lastSay){$('.gb',g).textContent=say;lastSay=say}
+  const isShot=!next&&c.querySelector('[data-shot]');
+  setPose(next?(next.matches('.q1,#g4,#jobs,#g13')?'think':'point'):(cur>=N-1||isShot?'cheer':'thumb'))
+}
 setInterval(paint,500);
 })();
 
