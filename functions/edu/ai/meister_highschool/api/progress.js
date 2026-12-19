@@ -1,37 +1,79 @@
-// 충남기계공고 AI 체험 연수 · 진행 현황판 API (Cloudflare Pages Functions)
+// 충남기계공고 AI 체험 연수 · 진행 현황판 API (Cloudflare Pages Functions + KV)
 // 학생: POST {seat, slide, status:'done'|'stuck'} / 선생님 현황판: GET, 해결 표시 POST status:'clear', 초기화 DELETE.
-// 저장은 Supabase(wolddan) 표 hs_progress. 자리 번호·장 번호·상태만 두고 이름은 받지 않는다. supabase/hs_progress.sql 참고.
+// 저장: Pages 프로젝트에 KV 네임스페이스를 변수 이름 AI4HS_KV 로 연결해 둔다(대시보드 Settings > Bindings).
+// 키는 자리마다 하나(p:<room>:<seat>), 값은 메타데이터에 둔다. 이름은 받지 않고 3일 뒤 자동으로 지워진다.
+// PoC 기록: 자리마다 lg:<room>:<seat> 하나에 그 학생 화면의 누적 기록(장 이동·누른 곳·한 탭 반응)을 통째로 덮어쓴다.
+//   입력한 글자는 기록하지 않는다. 30일 뒤 자동 삭제. 현황판의 CSV 버튼(GET ?export=csv)으로 내려받는다.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
-import { SB_URL, SB_KEY } from '../../../../_edu-auth.js';
 
+const TTL = 60 * 60 * 24 * 3;
+const LOG_TTL = 60 * 60 * 24 * 30;
+const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
 const roomOf = url => ((url.searchParams.get('room') || 'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32)) || 'cmh-1221';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+const noKV = () => json({ error: 'no_kv' }, 503);
 
-async function rpc(fn, args) {
-  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
-    method: 'POST',
-    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(args)
-  });
-  const t = await r.text();
-  let b = null; try { b = JSON.parse(t); } catch (e) {}
-  return { ok: r.ok, body: b };
+async function listAll(kv, prefix) {
+  const out = []; let cursor;
+  do { const r = await kv.list({ prefix, cursor }); out.push(...r.keys); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+  return out;
 }
 
-export async function onRequestGet({ request }) {
-  const r = await rpc('hs_progress_board', { p_room: roomOf(new URL(request.url)) });
-  return r.ok ? json({ rows: r.body || [] }) : json({ error: 'board' }, 502);
+function cleanLog(log) {
+  if (!Array.isArray(log)) return null;
+  return log.slice(-2000).map(e => Array.isArray(e) ? [Math.max(0, Math.floor(+e[0] || 0)), String(e[1] || ''), Math.max(0, Math.min(40, parseInt(e[2], 10) || 0)), String(e[3] || '').replace(/[^\w\-가-힣 .#·]/g, '').slice(0, 40)] : null)
+    .filter(e => e && TYPES.has(e[1]));
 }
 
-export async function onRequestPost({ request }) {
-  let d; try { d = JSON.parse((await request.text()).slice(0, 500)); } catch (e) { return json({ error: 'bad' }, 400); }
-  const seat = parseInt(d.seat, 10), slide = parseInt(d.slide, 10), status = String(d.status || '');
-  if (!(seat >= 1 && seat <= 40) || !(slide >= 1 && slide <= 40) || !['done', 'stuck', 'clear'].includes(status)) return json({ error: 'bad' }, 400);
-  const r = await rpc('hs_progress_set', { p_room: roomOf(new URL(request.url)), p_seat: seat, p_slide: slide, p_status: status });
-  return r.ok ? json({ ok: true }) : json({ error: 'save' }, 502);
+async function exportCsv(kv, room) {
+  const keys = await listAll(kv, `lg:${room}:`);
+  const lines = ['room,seat,time_iso,ms_from_start,type,slide,target'];
+  for (const k of keys) {
+    const seat = k.name.split(':')[2];
+    const v = await kv.get(k.name, 'json');
+    if (!v || !Array.isArray(v.log)) continue;
+    for (const [t, type, slide, target] of v.log) {
+      lines.push([room, seat, new Date((v.start || 0) + t).toISOString(), t, type, slide, '"' + String(target).replace(/"/g, '""') + '"'].join(','));
+    }
+  }
+  return new Response('\ufeff' + lines.join('\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="ai4hs-${room}.csv"`, 'cache-control': 'no-store' } });
 }
 
-export async function onRequestDelete({ request }) {
-  const r = await rpc('hs_progress_reset', { p_room: roomOf(new URL(request.url)) });
-  return r.ok ? json({ ok: true }) : json({ error: 'reset' }, 502);
+export async function onRequestGet({ request, env }) {
+  const kv = env.AI4HS_KV; if (!kv) return noKV();
+  const url = new URL(request.url);
+  const room = roomOf(url);
+  if (url.searchParams.get('export') === 'csv') return exportCsv(kv, room);
+  const keys = await listAll(kv, `p:${room}:`);
+  const rows = keys.map(k => ({ seat: +k.name.split(':')[2], ...(k.metadata || {}) })).filter(r => r.slide).sort((a, b) => a.seat - b.seat);
+  return json({ rows });
+}
+
+export async function onRequestPost({ request, env }) {
+  const kv = env.AI4HS_KV; if (!kv) return noKV();
+  let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
+  const room = roomOf(new URL(request.url));
+  const seat = parseInt(d.seat, 10);
+  if (!(seat >= 1 && seat <= 40)) return json({ error: 'bad' }, 400);
+  const jobs = [];
+  if (d.status != null) {
+    const slide = parseInt(d.slide, 10), status = String(d.status);
+    if (!(slide >= 1 && slide <= 40) || !['done', 'stuck', 'clear'].includes(status)) return json({ error: 'bad' }, 400);
+    jobs.push(kv.put(`p:${room}:${seat}`, '', { metadata: { slide, status, updated_at: new Date().toISOString() }, expirationTtl: TTL }));
+  }
+  const log = cleanLog(d.log);
+  if (log && log.length) {
+    const start = Math.max(0, Math.floor(+d.start || 0));
+    jobs.push(kv.put(`lg:${room}:${seat}`, JSON.stringify({ start, log }), { expirationTtl: LOG_TTL }));
+  }
+  await Promise.all(jobs);
+  return json({ ok: true });
+}
+
+export async function onRequestDelete({ request, env }) {
+  const kv = env.AI4HS_KV; if (!kv) return noKV();
+  const room = roomOf(new URL(request.url));
+  const keys = await listAll(kv, `p:${room}:`);
+  await Promise.all(keys.map(k => kv.delete(k.name)));
+  return json({ ok: true });
 }

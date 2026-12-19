@@ -1116,25 +1116,50 @@ document.addEventListener('click',e=>{
 const bld=document.getElementById('bld');
 if(bld){const pv=()=>{document.getElementById('bld-prev').textContent=buildText(bld)};bld.addEventListener('input',pv);pv();}
 
-/* progress board (student side) */
+/* progress board (student side) + PoC 기록(이름 없음, 입력한 글자 없음) */
 (function(){
   const API='/edu/ai/meister_highschool/api/progress';
   const room=(new URLSearchParams(location.search).get('room')||'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,32)||'cmh-1221';
-  const seat=document.getElementById('pb-seat'),msg=document.getElementById('pb-msg');
+  const seat=document.getElementById('pb-seat'),msg=document.getElementById('pb-msg'),bar=document.getElementById('pbar');
   seat.value=store.get('seat','')||'';
   seat.addEventListener('change',()=>store.set('seat',seat.value));
-  function send(status){
-    const n=parseInt(seat.value,10);
-    if(!(n>=1&&n<=40)){msg.className='';msg.textContent='자리 번호를 먼저 적어요';seat.focus();return}
-    store.set('seat',String(n));
-    const slide=cur+1;
-    msg.className='';msg.textContent='보내는 중';
-    fetch(API+'?room='+encodeURIComponent(room),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:n,slide,status})})
-      .then(r=>{if(!r.ok)throw 0;msg.className='ok';msg.textContent=slide+'장 · '+(status==='done'?'완료 보냄':'선생님께 알림')})
-      .catch(()=>{msg.className='';msg.textContent='안 보내짐 · 손을 들어 주세요'});
+  /* 기록 */
+  if(store.get('logroom','')!==room){store.set('logroom',room);store.set('log',[]);store.set('start',Date.now())}
+  let log=store.get('log',[]);const start=store.get('start',Date.now());
+  const add=(type,target)=>{log.push([Date.now()-start,type,cur+1,target||'']);if(log.length>1500)log=log.slice(-1500);store.set('log',log)};
+  let last=-1;new MutationObserver(()=>{if(cur!==last){last=cur;add('view')}}).observe(document.getElementById('pg'),{childList:true,characterData:true,subtree:true});
+  add('view');last=cur;
+  const TAP=[['.cp','copy'],['#parse-next','parse'],['[data-reveal]','reveal'],['[data-errs]','errs'],['.oxb .opt','ox'],['.sel','pick'],['.sel1','duel'],['.guess','nextword'],['.pick3 tr','deepfake'],['.line-ai','errline'],['.wc-s','worldcup'],['img.zoom','zoom'],['.timer','timer'],['.pin','fill'],['#bld input','build']];
+  document.addEventListener('click',e=>{if(e.target.closest('#pbar'))return;for(const [sel,name] of TAP){const el=e.target.closest(sel);if(el){add('tap',name+(el.dataset.k?'-'+el.dataset.k:el.dataset.a?'-'+el.dataset.a:''));break}}},true);
+  const seatNo=()=>{const n=parseInt(seat.value,10);return n>=1&&n<=40?n:0};
+  function post(body,keep){const n=seatNo();if(!n)return Promise.reject(0);
+    return fetch(API+'?room='+encodeURIComponent(room),{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({seat:n,start,log},body))}).then(r=>{if(!r.ok)throw 0})}
+  setInterval(()=>{post({}).catch(()=>{})},600000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')post({},true).catch(()=>{})});
+  /* 버튼 */
+  const btns=bar.innerHTML;
+  function bind(){
+    document.getElementById('pb-seat').value=store.get('seat','')||'';
+    document.getElementById('pb-seat').addEventListener('change',e=>store.set('seat',e.target.value));
+    document.getElementById('pb-done').onclick=()=>send('done');
+    document.getElementById('pb-stuck').onclick=()=>send('stuck');
   }
-  document.getElementById('pb-done').onclick=()=>send('done');
-  document.getElementById('pb-stuck').onclick=()=>send('stuck');
+  function react(slide){
+    bar.innerHTML='<span>'+slide+'장 어땠어요?</span><button data-r="fun">재밌음</button><button data-r="ok">보통</button><button data-r="hard">어려움</button><button data-r="dull">지루함</button>';
+    const back=()=>{bar.innerHTML=btns;bind();const m=document.getElementById('pb-msg');m.className='ok';m.textContent=slide+'장 · 완료 보냄'};
+    const tm=setTimeout(back,8000);
+    bar.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{clearTimeout(tm);add('react',b.dataset.r);post({}).catch(()=>{});back()});
+  }
+  function send(status){
+    const m=document.getElementById('pb-msg');const n=seatNo();
+    if(!n){m.className='';m.textContent='자리 번호를 먼저 적어요';document.getElementById('pb-seat').focus();return}
+    store.set('seat',String(n));
+    const slide=cur+1;add(status);
+    m.className='';m.textContent='보내는 중';
+    post({slide,status}).then(()=>{if(status==='done')react(slide);else{m.className='ok';m.textContent=slide+'장 · 선생님께 알림'}})
+      .catch(()=>{m.className='';m.textContent='안 보내짐 · 손을 들어 주세요'});
+  }
+  bind();
 })();
 
 

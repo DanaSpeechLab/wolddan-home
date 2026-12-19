@@ -52,6 +52,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
   <h1 id="room-t">진행 현황판</h1>
   <div class="ctl">
     <span>자리 수</span><input id="seats" type="number" min="1" max="40" value="24">
+    <button id="csv">기록 내려받기 (CSV)</button>
     <button id="reset">새 반 시작</button>
   </div>
 </header>
@@ -69,7 +70,7 @@ h1{font:600 30px/1.2 var(--sans);color:var(--strong);letter-spacing:-.5px}
   <div class="row" id="dist"></div>
   <div class="ax" id="ax"></div>
 </div>
-<div class="foot">3초마다 새로 고칩니다. 10분 넘게 소식이 없는 자리는 흐리게 보입니다. <span id="err"></span></div>
+<div class="foot">15초마다 새로 고칩니다. 누른 뒤 화면에 뜨기까지 길게는 1분쯤 걸릴 수 있습니다. 10분 넘게 소식이 없는 자리는 흐리게 보입니다. <span id="err"></span></div>
 
 <script>
 (function(){
@@ -102,11 +103,13 @@ function render(){
   const mx=Math.max(1,...cnt);
   document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="bar${sc[i]?' st':c?' has':''}" style="height:${c/mx*100}%" title="${i+1}장 ${c}명"></div>`).join('');
 }
-function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];document.getElementById('err').textContent='';render()}).catch(()=>{document.getElementById('err').textContent='· 연결이 끊겼어요. 다시 시도하는 중'})}
+function load(){fetch(API+q,{cache:'no-store'}).then(r=>{if(r.status===503){document.getElementById('err').textContent='· 저장소(KV)가 아직 연결되지 않았어요';throw 1}if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.rows||[];document.getElementById('err').textContent='';render()}).catch(e=>{if(e!==1)document.getElementById('err').textContent='· 연결이 안 돼요. 다시 시도하는 중'})}
 document.addEventListener('click',e=>{const t=e.target.closest('.t.stuck,.queue span[data-seat]');if(!t)return;
-  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})}).then(load)});
-document.getElementById('reset').onclick=()=>{if(confirm('이 현황판을 비우고 새 반을 시작할까요?'))fetch(API+q,{method:'DELETE'}).then(load)};
-load();setInterval(load,3000);
+  fetch(API+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat:+t.dataset.seat,slide:+t.dataset.slide,status:'clear'})});
+  const r=rows.find(x=>x.seat===+t.dataset.seat);if(r){r.status='clear';r.updated_at=new Date().toISOString()}render()});
+document.getElementById('csv').onclick=()=>{location.href=API+q+'&export=csv'};
+document.getElementById('reset').onclick=()=>{if(confirm('현황판을 비우고 새 반을 시작할까요? (내려받을 기록은 30일 동안 남아요)'))fetch(API+q,{method:'DELETE'}).then(()=>{rows=[];render()})};
+load();setInterval(load,15000);
 })();
 </script>
 </body>
