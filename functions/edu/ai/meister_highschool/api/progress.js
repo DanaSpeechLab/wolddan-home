@@ -7,6 +7,7 @@
 // 밸런스 게임 투표(5장): 학생 POST {vote:'dp', seat, choice:0|1} · 수업자료 POST {vtimer:'dp', action:'start'|'reveal'|'reset'} · GET ?vote=dp → {now, dur, start, shown, a, b}
 //   타이머는 progress 의 seat 1 줄(cur 1=진행, 2=결과 공개, seen_at=시작 시각), 표는 seat 1000+조번호 줄(cur 1=A, 2=B). 이름 없음.
 // 수업자료 진도: 수업자료 POST {deck:'cur', no} → seat 2 줄(cur=장 번호). 학생 GET ?deck=1 → {no}. 학생 화면은 이 장보다 앞으로 못 간다.
+// 고르기 결과(4·9·12·15장): 학생 POST {poll:1~9, seat, picks:[보기 번호]} → seat 2000+poll×100+조번호 줄(cur=고른 보기 비트). 수업자료 GET ?poll=k → {n, c:[보기별 인원]}. 이름 없음.
 // 이 경로는 상위 _middleware.js 의 선택형 비밀번호 잠금을 그대로 탄다.
 
 const VOTE_SEC = 90;
@@ -14,6 +15,9 @@ const TYPES = new Set(['view', 'done', 'stuck', 'react', 'tap']);
 const roomOf = url => ((url.searchParams.get('room') || 'cmh-1221').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32)) || 'cmh-1221';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const noDB = () => json({ error: 'no_db' }, 503);
+// 선생님 기능(진도·보너스·투표 타이머·해결 표시·새 반·CSV)은 선생님 열쇠(?t=)가 AI4HS_TEACHER 와 같아야 한다. 열쇠가 설정되지 않은 곳(미리보기·로컬)에서는 열어 둔다.
+const teacherOk = (env, url) => !env.AI4HS_TEACHER || url.searchParams.get('t') === env.AI4HS_TEACHER;
+const denied = () => json({ error: 'teacher_only' }, 401);
 const iso = t => t ? new Date(t).toISOString() : null;
 
 function cleanLog(log) {
@@ -37,7 +41,7 @@ async function exportCsv(db, room) {
 export async function onRequestGet({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   const url = new URL(request.url), room = roomOf(url);
-  if (url.searchParams.get('export') === 'csv') return exportCsv(db, room);
+  if (url.searchParams.get('export') === 'csv') return teacherOk(env, url) ? exportCsv(db, room) : denied();
   if (url.searchParams.get('vote') === 'dp') {
     const [t, v] = await db.batch([
       db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 1').bind(room),
@@ -45,6 +49,16 @@ export async function onRequestGet({ request, env }) {
     ]);
     const tr = t.results[0], cnt = k => (v.results.find(r => r.cur === k) || { n: 0 }).n;
     return json({ now: Date.now(), dur: VOTE_SEC, start: tr && tr.seen_at || null, shown: !!(tr && tr.cur === 2), a: cnt(1), b: cnt(2) });
+  }
+  if (url.searchParams.get('poll')) {
+    const k = parseInt(url.searchParams.get('poll'), 10);
+    if (!(k >= 1 && k <= 9)) return json({ error: 'bad' }, 400);
+    const base = 2000 + k * 100;
+    const { results } = await db.prepare("SELECT cur FROM progress WHERE room = ? AND seat > ? AND seat < ? AND status = 'poll'").bind(room, base, base + 100).all();
+    const c = [0, 0, 0, 0, 0, 0, 0, 0];
+    let n = 0;
+    for (const r of results) { if (!r.cur) continue; n++; for (let i = 0; i < 8; i++) if (r.cur & (1 << i)) c[i]++; }
+    return json({ n, c });
   }
   if (url.searchParams.get('deck')) {
     const t = await db.prepare('SELECT cur, seen_at FROM progress WHERE room = ? AND seat = 2').bind(room).first();
@@ -68,7 +82,8 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
   let d; try { d = JSON.parse((await request.text()).slice(0, 200000)); } catch (e) { return json({ error: 'bad' }, 400); }
-  const room = roomOf(new URL(request.url));
+  const url = new URL(request.url), room = roomOf(url);
+  if ((d.gate != null || d.deck != null || d.vtimer != null || d.status === 'clear') && !teacherOk(env, url)) return denied();
   if (d.gate === 'cal') {
     await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, 0, NULL, ?2, 'gate', ?3)
       ON CONFLICT(room, seat) DO UPDATE SET cur = ?2, updated_at = ?3`).bind(room, d.open ? 1 : 0, Date.now()).run();
@@ -87,13 +102,24 @@ export async function onRequestPost({ request, env }) {
         ON CONFLICT(room, seat) DO UPDATE SET cur = 1, updated_at = ?2, seen_at = ?2`).bind(room, now).run();
     else if (d.action === 'reveal') await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at, seen_at) VALUES (?1, 1, NULL, 2, 'vtimer', ?2, NULL)
         ON CONFLICT(room, seat) DO UPDATE SET cur = 2, updated_at = ?2`).bind(room, now).run();
-    else if (d.action === 'reset') await db.prepare('DELETE FROM progress WHERE room = ? AND (seat = 1 OR seat > 1000)').bind(room).run();
+    else if (d.action === 'reset') await db.prepare('DELETE FROM progress WHERE room = ? AND (seat = 1 OR (seat > 1000 AND seat < 2000))').bind(room).run();
     else return json({ error: 'bad' }, 400);
     return json({ ok: true });
   }
   const seat = parseInt(d.seat, 10);
   if (!(seat >= 11 && seat <= 99 && seat % 10 !== 0)) return json({ error: 'bad' }, 400);
   const now = Date.now(), q = [];
+  if (d.poll != null) {
+    const k = parseInt(d.poll, 10);
+    if (!(k >= 1 && k <= 9) || !Array.isArray(d.picks)) return json({ error: 'bad' }, 400);
+    let mask = 0;
+    for (const x of d.picks.slice(0, 8)) { const i = parseInt(x, 10); if (i >= 0 && i < 8) mask |= 1 << i; }
+    const ps = 2000 + k * 100 + seat;
+    if (!mask) await db.prepare('DELETE FROM progress WHERE room = ? AND seat = ?').bind(room, ps).run();
+    else await db.prepare(`INSERT INTO progress (room, seat, slide, cur, status, updated_at) VALUES (?1, ?2, NULL, ?3, 'poll', ?4)
+      ON CONFLICT(room, seat) DO UPDATE SET cur = ?3, updated_at = ?4`).bind(room, ps, mask, now).run();
+    return json({ ok: true });
+  }
   if (d.vote === 'dp') {
     const ch = parseInt(d.choice, 10);
     if (ch !== 0 && ch !== 1) return json({ error: 'bad' }, 400);
@@ -133,7 +159,8 @@ export async function onRequestPost({ request, env }) {
 
 export async function onRequestDelete({ request, env }) {
   const db = env.AI4HS_DB; if (!db) return noDB();
-  const room = roomOf(new URL(request.url));
+  const url = new URL(request.url), room = roomOf(url);
+  if (!teacherOk(env, url)) return denied();
   // 새 반: 현황판(지금 상태·어려워요 기록)만 비운다. PoC 기록(logs)은 남긴다.
   await db.batch([
     db.prepare('DELETE FROM progress WHERE room = ?').bind(room),
